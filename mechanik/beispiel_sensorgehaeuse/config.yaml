@@ -1,0 +1,35 @@
+# Beispielprojekt (Vorlage): Gehäuse aus dem Bibliotheksbaustein cadlib.gehaeuse
+teil: sensorgehaeuse
+titel: Sensorgehäuse für Platine 100 x 60
+projekt: Beispiel
+revision: 2
+bibliothek: gehaeuse
+params:
+  L: 116
+  B: 76
+  H: 34
+  wand: 2.0
+  boden: 2.0
+  r_aussen: 5.0
+  deckel_hoehe: 9.0
+  falz_breite: 2.0                    # Rev. 2: Standard 1,5 mm < A1 (1,6 mm)
+  schraube: M3
+  loch: einsatz
+  platinen_dome:                      # Platinenbohrungen 92 x 52, Dome 5 mm hoch, M3-Einsatz
+    - {x: -46, y: -26, hoehe: 5}
+    - {x: 46, y: -26, hoehe: 5}
+    - {x: -46, y: 26, hoehe: 5}
+    - {x: 46, y: 26, hoehe: 5}
+  ausschnitte:
+    - {wand: links, form: rechteck, b: 10, h: 4.5, r: 1.5, u: 0, v: -6.5}   # USB-C an der Stirnseite (-x)
+    - {wand: rechts, form: kreis, d: 12.5, u: 0, v: -2}                     # Kabelverschraubung M12
+einbauteile:                          # Platzhalter: Platine 100 x 60 x 1,6 auf den Domen, Bauteile oben max. 15 mm
+  - {name: Platine, quader: [100, 60, 1.6], mitte: [0, 0, 7.8]}
+  - {name: Bauteile, quader: [96, 56, 15], mitte: [0, 0, 16.1]}
+werkstoff: PA6GF30
+anforderungen:
+  min_wandstaerke_mm: 1.6
+  huelle_max_mm: [120, 80, 40]
+  max_masse_kg: 0.15
+ausgabe:
+  explosion_mm: 20

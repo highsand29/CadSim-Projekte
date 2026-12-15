@@ -1,0 +1,516 @@
+{
+  "teil": "sensorgehaeuse",
+  "titel": "Sensorgehäuse für Platine 100 x 60",
+  "tag": "r2",
+  "revision": 2,
+  "datum": "2026-12-15T00:50:00",
+  "checks": {
+    "modell_erzeugt": {
+      "ok": true,
+      "msg": "2 Teil(e): Unterschale, Deckel"
+    },
+    "gueltig_Unterschale": {
+      "ok": true,
+      "msg": "gültig=True, 1 Volumenkörper (soll 1), V = 38082.9 mm³"
+    },
+    "wandstaerke_Unterschale": {
+      "ok": true,
+      "msg": "1-%-Quantil 1.99 mm (Minimum 0.284 mm bei [-56.0, -30.1, 18.4]), gefordert >= 1.6 mm"
+    },
+    "gueltig_Deckel": {
+      "ok": true,
+      "msg": "gültig=True, 1 Volumenkörper (soll 1), V = 30078.9 mm³"
+    },
+    "wandstaerke_Deckel": {
+      "ok": true,
+      "msg": "1-%-Quantil 2 mm (Minimum 0.34 mm bei [-55.8, -29.6, 24.5]), gefordert >= 1.6 mm"
+    },
+    "kollision": {
+      "ok": true,
+      "msg": "keine Durchdringung"
+    },
+    "masse_gesamt": {
+      "ok": true,
+      "msg": "0.0927 kg, gefordert <= 0.15 kg"
+    },
+    "bauraum": {
+      "ok": true,
+      "msg": "Hülle [116.0, 76.0, 34.0] mm, Bauraum [120, 80, 40]"
+    }
+  },
+  "teile": {
+    "Unterschale": {
+      "gueltig": true,
+      "koerper": 1,
+      "volumen_mm3": 38082.92073307524,
+      "oberflaeche_mm2": 36849.34746726456,
+      "huelle_mm": [
+        116.0,
+        76.0,
+        25.0
+      ],
+      "huelle_min_mm": [
+        -58.0,
+        -38.0,
+        0.0
+      ],
+      "huelle_max_mm": [
+        58.0,
+        38.0,
+        25.0
+      ],
+      "schwerpunkt_mm": [
+        -0.23842935612828509,
+        -4.11963770204138e-15,
+        7.461861962567366
+      ],
+      "masse_kg": 0.05179277219698233,
+      "werkstoff": "PA6GF30",
+      "werkstoff_name": "PA6-GF30 (Polyamid 6, 30 % Glasfaser, konditioniert)",
+      "wandstaerke": {
+        "min_mm": 0.28382492065571063,
+        "q01_mm": 1.9944076184488677,
+        "q05_mm": 1.999999999999995,
+        "median_mm": 2.0000000000001545,
+        "ort_min_mm": [
+          -56.00000000000008,
+          -30.076922863132175,
+          18.414527185352313
+        ],
+        "proben": 3758
+      },
+      "bohrungen": [
+        {
+          "d_mm": 4.0,
+          "achse": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "mitte_mm": [
+            -53.0,
+            -33.0,
+            18.1
+          ],
+          "laenge_mm": 13.8
+        },
+        {
+          "d_mm": 4.0,
+          "achse": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "mitte_mm": [
+            -53.0,
+            33.0,
+            18.1
+          ],
+          "laenge_mm": 13.8
+        },
+        {
+          "d_mm": 4.0,
+          "achse": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "mitte_mm": [
+            -46.0,
+            -26.0,
+            4.5
+          ],
+          "laenge_mm": 5.0
+        },
+        {
+          "d_mm": 4.0,
+          "achse": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "mitte_mm": [
+            -46.0,
+            26.0,
+            4.5
+          ],
+          "laenge_mm": 5.0
+        },
+        {
+          "d_mm": 4.0,
+          "achse": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "mitte_mm": [
+            46.0,
+            -26.0,
+            4.5
+          ],
+          "laenge_mm": 5.0
+        },
+        {
+          "d_mm": 4.0,
+          "achse": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "mitte_mm": [
+            46.0,
+            26.0,
+            4.5
+          ],
+          "laenge_mm": 5.0
+        },
+        {
+          "d_mm": 4.0,
+          "achse": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "mitte_mm": [
+            53.0,
+            -33.0,
+            18.1
+          ],
+          "laenge_mm": 13.8
+        },
+        {
+          "d_mm": 4.0,
+          "achse": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "mitte_mm": [
+            53.0,
+            33.0,
+            18.1
+          ],
+          "laenge_mm": 13.8
+        },
+        {
+          "d_mm": 12.5,
+          "achse": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "mitte_mm": [
+            57.0,
+            0.0,
+            15.0
+          ],
+          "laenge_mm": 2.0
+        }
+      ]
+    },
+    "Deckel": {
+      "gueltig": true,
+      "koerper": 1,
+      "volumen_mm3": 30078.906006639667,
+      "oberflaeche_mm2": 25744.518179721905,
+      "huelle_mm": [
+        116.0,
+        76.0,
+        12.0
+      ],
+      "huelle_min_mm": [
+        -58.0,
+        -38.0,
+        22.0
+      ],
+      "huelle_max_mm": [
+        58.0,
+        38.0,
+        34.0
+      ],
+      "schwerpunkt_mm": [
+        5.480449144658216e-15,
+        -1.6630328438962864e-15,
+        30.77433541415368
+      ],
+      "masse_kg": 0.04090731216902995,
+      "werkstoff": "PA6GF30",
+      "werkstoff_name": "PA6-GF30 (Polyamid 6, 30 % Glasfaser, konditioniert)",
+      "wandstaerke": {
+        "min_mm": 0.3398635864274511,
+        "q01_mm": 1.9999999999999958,
+        "q05_mm": 2.0000000000000058,
+        "median_mm": 2.0000000000004095,
+        "ort_min_mm": [
+          -55.80000000000004,
+          -29.604388307252133,
+          24.506594276577047
+        ],
+        "proben": 3771
+      },
+      "bohrungen": [
+        {
+          "d_mm": 3.4,
+          "achse": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "mitte_mm": [
+            -53.0,
+            -33.0,
+            27.8
+          ],
+          "laenge_mm": 5.6
+        },
+        {
+          "d_mm": 3.4,
+          "achse": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "mitte_mm": [
+            -53.0,
+            33.0,
+            27.8
+          ],
+          "laenge_mm": 5.6
+        },
+        {
+          "d_mm": 3.4,
+          "achse": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "mitte_mm": [
+            53.0,
+            -33.0,
+            27.8
+          ],
+          "laenge_mm": 5.6
+        },
+        {
+          "d_mm": 3.4,
+          "achse": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "mitte_mm": [
+            53.0,
+            33.0,
+            27.8
+          ],
+          "laenge_mm": 5.6
+        },
+        {
+          "d_mm": 6.0,
+          "achse": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "mitte_mm": [
+            -53.0,
+            -33.0,
+            32.3
+          ],
+          "laenge_mm": 3.4
+        },
+        {
+          "d_mm": 6.0,
+          "achse": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "mitte_mm": [
+            -53.0,
+            33.0,
+            32.3
+          ],
+          "laenge_mm": 3.4
+        },
+        {
+          "d_mm": 6.0,
+          "achse": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "mitte_mm": [
+            53.0,
+            -33.0,
+            32.3
+          ],
+          "laenge_mm": 3.4
+        },
+        {
+          "d_mm": 6.0,
+          "achse": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "mitte_mm": [
+            53.0,
+            33.0,
+            32.3
+          ],
+          "laenge_mm": 3.4
+        }
+      ]
+    },
+    "Platine": {
+      "gueltig": true,
+      "koerper": 1,
+      "volumen_mm3": 9600.0,
+      "oberflaeche_mm2": 12512.0,
+      "huelle_mm": [
+        100.0,
+        60.0,
+        1.5999999999999996
+      ],
+      "huelle_min_mm": [
+        -50.0,
+        -30.0,
+        7.0
+      ],
+      "huelle_max_mm": [
+        50.0,
+        30.0,
+        8.6
+      ],
+      "schwerpunkt_mm": [
+        4.660623738791022e-16,
+        -3.3306690738754696e-16,
+        7.8
+      ],
+      "einbauteil": true,
+      "bohrungen": []
+    },
+    "Bauteile": {
+      "gueltig": true,
+      "koerper": 1,
+      "volumen_mm3": 80640.0,
+      "oberflaeche_mm2": 15312.0,
+      "huelle_mm": [
+        96.0,
+        56.0,
+        15.0
+      ],
+      "huelle_min_mm": [
+        -48.0,
+        -28.0,
+        8.600000000000001
+      ],
+      "huelle_max_mm": [
+        48.0,
+        28.0,
+        23.6
+      ],
+      "schwerpunkt_mm": [
+        -3.198499666181999e-16,
+        -1.9737298215558342e-17,
+        16.1
+      ],
+      "einbauteil": true,
+      "bohrungen": []
+    }
+  },
+  "zeit_modell_s": 0.65,
+  "gesamt": {
+    "huelle_mm": [
+      116.0,
+      76.0,
+      34.0
+    ],
+    "masse_kg": 0.09270008436601228
+  },
+  "baugruppe": [
+    {
+      "teile": [
+        "Unterschale",
+        "Deckel"
+      ],
+      "durchdringung_mm3": 0.0,
+      "abstand_mm": 0.0,
+      "kollision": false
+    },
+    {
+      "teile": [
+        "Unterschale",
+        "Platine"
+      ],
+      "durchdringung_mm3": 0.0,
+      "abstand_mm": 0.0,
+      "kollision": false
+    },
+    {
+      "teile": [
+        "Unterschale",
+        "Bauteile"
+      ],
+      "durchdringung_mm3": 0.0,
+      "abstand_mm": 1.6000000000000014,
+      "kollision": false
+    },
+    {
+      "teile": [
+        "Deckel",
+        "Platine"
+      ],
+      "durchdringung_mm3": 0.0,
+      "abstand_mm": 13.9283882771841,
+      "kollision": false
+    },
+    {
+      "teile": [
+        "Deckel",
+        "Bauteile"
+      ],
+      "durchdringung_mm3": 0.0,
+      "abstand_mm": 3.375123331831917,
+      "kollision": false
+    },
+    {
+      "teile": [
+        "Platine",
+        "Bauteile"
+      ],
+      "durchdringung_mm3": 0.0,
+      "abstand_mm": 1.7763568394002505e-15,
+      "kollision": false
+    }
+  ],
+  "dateien": {
+    "step": {
+      "Unterschale": "Unterschale.step",
+      "Deckel": "Deckel.step"
+    },
+    "stl": {
+      "Unterschale": "Unterschale.stl",
+      "Deckel": "Deckel.stl"
+    },
+    "baugruppe": "sensorgehaeuse_baugruppe.step",
+    "ansichten": "ansichten.png",
+    "zeichnungen": {
+      "Unterschale": {
+        "svg": "zeichnung_Unterschale.svg",
+        "format": "A4",
+        "massstab": "1:2"
+      },
+      "Deckel": {
+        "svg": "zeichnung_Deckel.svg",
+        "format": "A4",
+        "massstab": "1:2"
+      },
+      "pdf": "zeichnungen.pdf"
+    },
+    "viewer": "viewer.html"
+  },
+  "zeit_ausgabe_s": 2.05,
+  "valid": true
+}
