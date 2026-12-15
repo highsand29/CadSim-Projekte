@@ -27,3 +27,6 @@ Gedruckt (FDM), Deckel mit vier Schrauben M3 in Gewindeeinsätzen.
 | --- | --- | --- |
 | 1 | 2026-12-15 | erster Entwurf aus der Bibliothek `gehaeuse`; Prüfung: Zentrierfalz 1,5 mm verletzt A1 |
 | 2 | 2026-12-15 | Zentrierfalz 2,0 mm; Platine und Bauteilhöhe als Einbauteile geprüft (Eckdome 0,24 mm frei zur Platinenecke) |
+
+## Varianten
+- `wand25` (Wand 2,5 mm statt 2,0 mm): Schraubdome rücken nach innen und berühren die Platine (Durchdringung 0,08 mm³) - verworfen.

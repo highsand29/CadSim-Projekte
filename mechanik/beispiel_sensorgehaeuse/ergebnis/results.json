@@ -3,7 +3,7 @@
   "titel": "Sensorgehäuse für Platine 100 x 60",
   "tag": "r2",
   "revision": 2,
-  "datum": "2026-12-15T00:50:00",
+  "datum": "2026-12-15T21:16:17",
   "checks": {
     "modell_erzeugt": {
       "ok": true,
@@ -420,7 +420,7 @@
       "bohrungen": []
     }
   },
-  "zeit_modell_s": 0.65,
+  "zeit_modell_s": 0.92,
   "gesamt": {
     "huelle_mm": [
       116.0,
@@ -511,6 +511,6 @@
     },
     "viewer": "viewer.html"
   },
-  "zeit_ausgabe_s": 2.05,
+  "zeit_ausgabe_s": 2.85,
   "valid": true
 }

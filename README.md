@@ -30,7 +30,9 @@ source ../simulations/.venv/bin/activate
 python ../simulations/cad-toolchain/run_cad.py mechanik/<projekt>/config.yaml --tag r1             # rechnen + prüfen
 python ../simulations/cad-toolchain/run_cad.py mechanik/<projekt>/config.yaml --set params.H=50 --tag h50
 python ../simulations/cad-toolchain/run_cad.py mechanik/<projekt>/config.yaml --ergebnis           # Stand einchecken
+python ../simulations/cad-toolchain/bericht.py mechanik/<projekt>/config.yaml                   # Konstruktionsbericht (PDF)
 python ../simulations/circuit-toolchain/run_circuit.py schaltungen/<projekt>/config.yaml
+python ../simulations/circuit-toolchain/bericht.py schaltungen/<projekt>/config.yaml              # Schaltungsbericht (PDF)
 ```
 
 `viewer.html` im Browser öffnen (offline, auch auf dem Tablet): drehen, Teile ein/aus, Explosion, Schnitt, messen.
