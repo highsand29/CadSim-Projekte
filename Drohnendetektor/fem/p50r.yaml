@@ -1,0 +1,22 @@
+# Sensorkopf Drohnendetektor, Pyramide p50r (mit 4 Diagonalrippen PA6-GF30 4 mm): Eigenfrequenzen (Schalen S8R). Siehe geometrie_pyramide.py.
+# Lagerung: Klemmkragen (Nabe r 60) im Bereich z -30..-15 mm eingespannt (Mastklemme, starr idealisiert).
+case: sensorkopf_p50r
+type: step_modal
+solver: pardiso
+material_temperature_C: 20
+geometry:
+  builder: beamshell
+  shells:
+    - {name: Flaechen, material: SolarlaminatErsatz, thickness: 6.2, surfaces: {step: p50_flaechen.step}}
+    - {name: Boden, material: PA6GF30, thickness: 3.0, surfaces: {step: p50_boden.step}}
+    - {name: Nabe, material: PA6GF30, thickness: 5.0, surfaces: {step: p50_nabe.step}}
+    - {name: Rippen, material: PA6GF30, thickness: 4.0, surfaces: {step: p50r_rippen.step}}
+mesh: {h_shell: 5.0}
+node_sets:
+  Klemme: {box: [-61, -61, -30.5, 61, 61, -15.0]}
+mech:
+  fixed: [{faces: [Klemme], dofs: [1, 2, 3, 4, 5, 6]}]
+modal: {n_modes: 12}
+checks:
+  f_min_Hz: 1.0
+  min_scaled_jacobian: 0.3

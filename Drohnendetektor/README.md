@@ -1,0 +1,46 @@
+# Akustischer Drohnendetektor
+
+Konzept, Simulationen und CAD-Modell für einen netzautarken akustischen Drohnendetektor mit
+MEMS-Mikrofonarray und Richtungsbestimmung (Laufzeitdifferenzen, SRP-PHAT), ausgelegt als günstiger Knoten für
+ein flächendeckendes, redundantes Sensornetz. Stand 15.12.2026.
+
+## Dokumente (in dieser Reihenfolge entstanden)
+
+| Datei | Inhalt |
+|---|---|
+| `KONZEPT.md` | Grundkonzept: Mikrofonarray, Mikrocontroller, Schlafmodus mit akustischem Wecker, Reichweiten, Empa-Messdaten |
+| `PRODUKT.md` | Produktkonzept: Marktsegmente, Anforderungen, Hardware-Entwurf, Stückliste der ersten Version |
+| `OPTIMIERUNG.md` | Trichter und Parabolspiegel, Aperturgröße, Eigenfrequenzen des Sensorkopfs (FEM), Elektronik für mehr Kanäle |
+| `ENERGIEBILANZ.md` | Solar und Akku mit stündlichen PVGIS-Daten (Hamburg, München), Frost-Ladesperre |
+| `GEHAEUSE.md` | Pyramide, Kuppel, Satteldach: Schnee, Solar, 3D-Mikrofonanordnung, Beugung am Gehäuse, Eigenfrequenzen |
+| `ROBUSTHEIT.md` | Verdeckte Mikrofone (Schnee, Laub, Eis), Selbsterkennung, wartungsarme Gestaltung |
+| `KOSTEN.md` | Kostentreiber, Stückliste für ≤ 200 € Verkaufspreis, Klapp-Knoten, Netzkosten pro km² |
+| `KLAPPKNOTEN.md` | **Aktueller Entwurf:** Mikrofonplätze und -anzahl, Bodenreflexion, CAD-Modell |
+
+## Ordner
+
+- `sim/` – Python-Simulationen (numpy, scipy, matplotlib). Aufruf aus `sim/`, z. B. `python mikrofone_klapp.py 60`.
+  Ergebnisse landen in `ergebnisse/`. Kernmodule: `akustik.py` (Ausbreitung, Hintergrund, Empa-Quellmodelle),
+  `doa.py` / `gehaeuse_doa.py` (Monte-Carlo-Peilung), `geometrien_aufloesung.py` (Cramér-Rao-Schranke).
+- `ergebnisse/` – Tabellen und Diagramme der Simulationen.
+- `daten/pvgis/` – stündliche Einstrahlung und Temperatur 2015–2020 von PVGIS (EU JRC), gzip-komprimiert.
+- `fem/` – Schalenmodelle des Sensorkopfs (Scheibe V1–V4, Pyramide p35/p50) für die FEM-Toolchain
+  (CalculiX/Gmsh) aus dem Repository `highsand29/Simulations` (`sim-toolchain/`). Rechnen dort mit
+  `python run_case.py <yaml> --set mesh.h_shell=3 --tag <name>`. Der Platzhalter-Werkstoff `SolarlaminatErsatz` liegt
+  in `fem/materials/` und muss in `sim-toolchain/materials/` vorhanden sein.
+- `cad/` – CadQuery-Modell des Klapp-Knotens: `klappknoten.py` erzeugt `klappknoten.step` (aufgeklappt) und mit
+  `--zu` `klappknoten_zu.step` (Transportzustand); `render.py` erzeugt `klappknoten.png`; Teilelisten in `*_teile.txt`.
+
+## Voraussetzungen
+
+Python ≥ 3.11 mit numpy, scipy, matplotlib; für `cad/` zusätzlich cadquery. Für `fem/` die Toolchain aus
+`highsand29/Simulations`.
+
+## Hinweise
+
+- Viele Eingangsgrößen sind Annahmen oder aus Diagrammen abgelesen (Drohnenspektren ±3 dB, Hintergrundpegel,
+  Stromaufnahmen, Preise). Die Dokumente nennen jeweils Quelle und Grenzen. Vor Entscheidungen durch Messungen am
+  Funktionsmuster ersetzen.
+- Werkstoffwerte in `fem/` sind Platzhalter, nicht für Kundenberichte.
+- Ursprünglich entstanden in `highsand29/Simulations`, Ordner `konzepte/drohnendetektor/`
+  (Branch `claude/intelligent-edison-bx9ui4`).

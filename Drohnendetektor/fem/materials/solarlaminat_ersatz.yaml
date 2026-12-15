@@ -1,0 +1,28 @@
+name: Solarlaminat-Ersatzwerkstoff (3,2 mm Solarglas auf 3 mm PA6-GF30, verklebt) - Biegeersatz
+id: SolarlaminatErsatz
+description: >
+  Ersatzwerkstoff fuer eine einschichtige Schale der Dicke 6,2 mm mit derselben Biegesteifigkeit und
+  Flaechenmasse wie der Verbund Glas 3,2 mm (E 70 GPa, rho 2500) auf PA6-GF30 3 mm (E 7 GPa, rho 1360),
+  starr verklebt, nu = 0,25. D = 4,18e5 Nmm -> E_ers = 12 D (1-nu^2) / t^3 = 19,7 GPa; rho_ers = 1948 kg/m^3.
+  Nur fuer Steifigkeit/Eigenfrequenzen (Biegung); Membransteifigkeit und Spannungen NICHT richtig.
+  Projekt Drohnendetektor (konzepte/drohnendetektor/fem), Konzeptstand.
+date: 2026-12-12
+source: >
+  Abgeleitet aus glass_esg.yaml (DIN EN 572-1) und pa6_gf30.yaml (Platzhalter) nach Laminattheorie
+  (Steiner-Anteile um die neutrale Faser z_n = 4,33 mm von unten). EVA/Rueckseitenfolie vernachlaessigt.
+placeholder: true
+damping_source: Mischwert Glas/PA6-GF30, grob; VOR KUNDENEINSATZ PRUEFEN.
+units: {conductivity: W/(m*K), density: kg/m^3, specific_heat: J/(kg*K), youngs_modulus: GPa, cte: 1/K,
+        yield_strength: MPa, tensile_strength: MPa}
+temperature_range_C: [-20, 60]
+properties:
+  conductivity: 0.8
+  density: 1948
+  specific_heat: 900
+  youngs_modulus: 19.7
+  poisson_ratio: 0.25
+  cte: 12.0e-6
+  yield_strength: 50
+  tensile_strength: 50
+  loss_factor_min: 0.002
+  loss_factor_max: 0.01
