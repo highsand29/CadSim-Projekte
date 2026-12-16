@@ -80,6 +80,7 @@ Gegenmaßnahmen, in der Reihenfolge der Kosten:
 2. **Akku mit Solarstrom vorheizen:** Mittags auf > 0 °C heizen und dann laden. Der Akku sitzt
    wärmegedämmt unter dem dunklen Modul. Das ist die Gegenrichtung zum Sommerproblem
    (Überhitzung) und sollte mit der Thermik-FEM gemeinsam ausgelegt werden.
+   *Nachtrag:* gerechnet in `THERMIK.md` – hinterlüftete Wanne, 1–2 W Heizung aus Solarüberschuss.
 3. **Zellchemie mit Laden unter 0 °C:** LTO (Lithiumtitanat) lädt bis ca. −20…−30 °C und ist sehr
    zyklenfest, hat aber eine geringere Energiedichte (ca. 2,4 V je Zelle). Alternativ ein
    Superkondensator als Puffer für die Mittagsstunden.

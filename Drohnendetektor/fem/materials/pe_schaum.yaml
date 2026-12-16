@@ -1,0 +1,14 @@
+name: Vernetzter PE-Schaum (XPE), geschlossenzellig, ca. 30 kg/m^3
+id: PESchaum
+description: Dämmlage zwischen Plattenträger und Elektronik (Variante), Projekt Drohnendetektor.
+date: 2026-12-16
+source: >
+  Typische Herstellerangaben für vernetzten, geschlossenzelligen PE-Schaum (XPE) 25-35 kg/m^3:
+  Wärmeleitfähigkeit 0,035-0,040 W/mK (gewählt 0,04). Nicht gegen ein konkretes Datenblatt geprüft.
+placeholder: true
+units: {conductivity: W/(m*K), density: kg/m^3, specific_heat: J/(kg*K)}
+temperature_range_C: [-40, 90]
+properties:
+  conductivity: 0.04
+  density: 30
+  specific_heat: 1800

@@ -1,0 +1,17 @@
+name: ASA (Acrylnitril-Styrol-Acrylester), unverstärkt, typische Werte
+id: ASA
+description: >
+  UV-beständiger Spritzgusskunststoff für Außenteile (Plattenträger und Elektronikwanne des Klapp-Knotens,
+  Projekt Drohnendetektor). Nur thermische Kennwerte belegt; für Festigkeit eigenes Material anlegen.
+date: 2026-12-16
+source: >
+  Typische Datenblattwerte unverstärkter ASA-Typen (z. B. INEOS Styrolution Luran S, Datenblätter nach
+  ISO 22007/ISO 11357): Wärmeleitfähigkeit ca. 0,17 W/mK, Dichte 1070 kg/m^3, spezifische Wärme ca. 1300 J/kgK.
+  Nicht gegen ein konkretes Datenblatt geprüft.
+placeholder: true
+units: {conductivity: W/(m*K), density: kg/m^3, specific_heat: J/(kg*K)}
+temperature_range_C: [-40, 90]
+properties:
+  conductivity: 0.17
+  density: 1070
+  specific_heat: 1300

@@ -1,0 +1,16 @@
+name: Luft im geschlossenen Gehäuse, Ersatzleitfähigkeit (Leitung + Strahlung), ca. 0 °C
+id: LuftEffWinter
+description: >
+  Wie LuftEffSommer, für T = 273 K: h_r = 4 sigma T^3 eps_eff = 3,8 W/m^2K, d = 40 mm -> k_r = 0,15 W/mK;
+  Luft 0,024 W/mK; Summe ca. 0,18 W/mK. Bei Beheizung des Akkus von unten setzt schwache Konvektion ein
+  (unterschätzt die Wärmeabgabe -> eher zu warm, also für die Heizleistung eher zu günstig). Konzeptstand.
+date: 2026-12-16
+source: >
+  Abgeleitet: Wärmeleitfähigkeit Luft 0,024 W/mK bei 0 °C (VDI-Wärmeatlas); Strahlung nach Stefan-Boltzmann.
+placeholder: true
+units: {conductivity: W/(m*K), density: kg/m^3, specific_heat: J/(kg*K)}
+temperature_range_C: [-30, 30]
+properties:
+  conductivity: 0.18
+  density: 1.29
+  specific_heat: 1006

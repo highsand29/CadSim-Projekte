@@ -191,6 +191,9 @@ findet in beiden Zuständen keine Durchdringung.
 4. **Antenne:** LoRa-Reichweite in 49 cm Höhe messen; Radom so gestalten, dass Vögel nicht darauf sitzen.
 5. **Plattenverrippung** und Spritzgussgerechtigkeit; Eigenfrequenzen der Platte mit der FEM-Toolchain
    (Ziel über 500 Hz, wie in `OPTIMIERUNG.md`).
-6. **Thermik** der Elektronikwanne unter der Platte (Sommer) und Heizung der Akkus (Winter), mit und ohne Nordschild.
+6. **Thermik:** gerechnet in `THERMIK.md`. Ergebnis: Die Wanne direkt unter dem Modul wird im Sommer zu heiß
+   (Akku bis 61 °C). Die Wanne bekommt deshalb einen eigenen, reflektierenden Deckel und hängt mit 20 mm Luftspalt
+   unter der Platte (Akku 42 °C); dazu 1–2 W Akkuheizung aus Solarüberschuss für das Laden bei Frost.
+   **CAD-Modell noch anpassen.**
 7. **Nordschild:** Eigenfrequenz und Befestigung, Windlast auf die Erdanker.
 8. **Kapselhalter** (Klammer, Schelle, Konsole) spritzgussgerecht konstruieren; Kabeldurchführungen dicht.

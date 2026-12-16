@@ -1,0 +1,19 @@
+name: Luft im geschlossenen Gehäuse, Ersatzleitfähigkeit (Leitung + Strahlung), ca. 60 °C
+id: LuftEffSommer
+description: >
+  Ersatz-Festkörper für die ruhende Luft in der Elektronikwanne (Spalt ca. 20-40 mm, Wärmestrom von oben nach
+  unten, also stabile Schichtung ohne nennenswerte Konvektion). Strahlung zwischen den Wänden als äquivalente
+  Leitfähigkeit k_r = h_r * d mit h_r = 4 sigma T^3 eps_eff (T = 330 K, eps = 0,9/0,9 -> eps_eff = 0,82):
+  h_r = 6,7 W/m^2K, d = 40 mm -> k_r = 0,27 W/mK; Luft 0,028 W/mK; Summe ca. 0,30 W/mK.
+  Projekt Drohnendetektor, Konzeptstand. Sensitivität im Bericht.
+date: 2026-12-16
+source: >
+  Abgeleitet: Wärmeleitfähigkeit Luft 0,028 W/mK bei 60 °C (VDI-Wärmeatlas, Stoffwerte trockener Luft);
+  Strahlungsanteil nach Stefan-Boltzmann (Zweiplattenmodell). Konvektion vernachlässigt (stabile Schichtung).
+placeholder: true
+units: {conductivity: W/(m*K), density: kg/m^3, specific_heat: J/(kg*K)}
+temperature_range_C: [20, 90]
+properties:
+  conductivity: 0.30
+  density: 1.06
+  specific_heat: 1007

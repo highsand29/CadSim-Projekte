@@ -1,0 +1,52 @@
+# Thermik der Elektronikwanne des Klapp-Knotens (Drohnendetektor), Halbmodell, stationär.
+# Geometrie: geometrie.py (plattenlokal, z = Plattennormale). Symmetrieebene x = 0 ohne Randbedingung (adiabat).
+# Grundeinstellung = Sommer, Mittag, ohne Nordschild, Akku voll (Modul gibt keinen Strom ab, Worst Case).
+# Varianten über --set (siehe THERMIK.md): Nordschild, Wind, Dämmlage, Winter, Heizung.
+case: klappknoten_wanne
+type: step_thermal
+solver: pardiso
+geometry:
+  builder: step_files
+  files:
+    - {file: platte.step,    name: Platte,    material: ASA}
+    - {file: modul.step,     name: Modul,     material: GlasESG}
+    - {file: wanne.step,     name: Wanne,     material: ASA}
+    - {file: daemmung.step,  name: Daemmung,  material: LuftEffSommer}   # Variante: PESchaum
+    - {file: luftwanne.step, name: LuftWanne, material: LuftEffSommer}
+    - {file: pcb.step,       name: PCB,       material: FR4}
+    - {file: akku.step,      name: Akku,      material: AkkupackLFP}
+mesh: {method: tet, h_max: 8.0, h_min: 1.0, element_order: 2}
+faces:
+  Top:   {plane: {point: [0, 0, 3.2], normal: [0, 0, 1]}}
+  ModulRx:    {plane: {point: [170, 0, 0], normal: [1, 0, 0]}, box: [169, -291, -0.01, 171, -39, 3.3]}
+  ModulRy0:   {plane: {point: [0, -40, 0], normal: [0, 1, 0]}, box: [-1, -41, -0.01, 171, -39, 3.3]}
+  ModulRy1:   {plane: {point: [0, -290, 0], normal: [0, 1, 0]}, box: [-1, -291, -0.01, 171, -289, 3.3]}
+  PlatteOben: {plane: {point: [0, 0, 0], normal: [0, 0, 1]}}
+  PlatteUnten: {plane: {point: [0, 0, -6], normal: [0, 0, 1]}}
+  PlatteRx:   {plane: {point: [250, 0, 0], normal: [1, 0, 0]}}
+  PlatteRy0:  {plane: {point: [0, 0, 0], normal: [0, 1, 0]}, box: [-1, -1, -7, 251, 1, 0.01]}
+  PlatteRy1:  {plane: {point: [0, -500, 0], normal: [0, 1, 0]}}
+  Bottom: {plane: {point: [0, 0, -51], normal: [0, 0, 1]}}
+  WanneX:     {plane: {point: [120, 0, 0], normal: [1, 0, 0]}}
+  WanneY0:    {plane: {point: [0, -60, 0], normal: [0, 1, 0]}, box: [-1, -61, -52, 121, -59, -5.99]}
+  WanneY1:    {plane: {point: [0, -260, 0], normal: [0, 1, 0]}, box: [-1, -261, -52, 121, -259, -5.99]}
+# Top = Moduloberseite, Bottom = Wannenboden (Namen, die die Thermik-Auswertung erwartet)
+report_parts: [Akku, PCB, LuftWanne, Modul, Wanne, Daemmung]
+loads:
+  heat_source: PCB
+  power_W: 0.05                 # Elektronik + Ladeverluste, Halbmodell (gesamt 0,1 W)
+  T_ambient_C: 35.0
+  bottom_bc: adiabatic          # Gruppe "Bottom" nicht verwendet; alle Ränder einzeln unten
+  surface_flux:
+    - {faces: [Top], q_W_m2: 900}       # 1000 W/m2 auf Modulebene, Absorption 0,9, kein Strom entnommen
+    - {faces: [PlatteOben], q_W_m2: 800}     # dunkles ASA, Absorption 0,8
+  convection:
+    - {faces: [Top, ModulRx, ModulRy0, ModulRy1, PlatteOben], h_W_m2K: 8.0, T_inf_C: 35.0}
+    - {faces: [PlatteUnten, PlatteRx, PlatteRy0, PlatteRy1, Bottom, WanneX, WanneY0, WanneY1], h_W_m2K: 4.0, T_inf_C: 35.0}
+  radiation:
+    - {faces: [Top, PlatteOben], emissivity: 0.85, T_inf_C: 30.0}   # halb Himmel, halb Boden
+    - {faces: [PlatteUnten, Bottom, WanneX, WanneY0, WanneY1], emissivity: 0.9, T_inf_C: 38.0}  # Boden/Gras besonnt
+checks:
+  energy_balance_tol: 0.01
+  T_plausible_C: [-40, 120]
+  min_scaled_jacobian: 0.3

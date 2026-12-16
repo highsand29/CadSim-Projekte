@@ -2,7 +2,7 @@
 
 Konzept, Simulationen und CAD-Modell für einen netzautarken akustischen Drohnendetektor mit
 MEMS-Mikrofonarray und Richtungsbestimmung (Laufzeitdifferenzen, SRP-PHAT), ausgelegt als günstiger Knoten für
-ein flächendeckendes, redundantes Sensornetz. Stand 15.12.2026.
+ein flächendeckendes, redundantes Sensornetz. Stand 16.12.2026.
 
 ## Dokumente (in dieser Reihenfolge entstanden)
 
@@ -18,6 +18,7 @@ ein flächendeckendes, redundantes Sensornetz. Stand 15.12.2026.
 | `KLAPPKNOTEN.md` | **Aktueller Entwurf:** Mikrofonplätze und -anzahl, Bodenreflexion, CAD-Modell |
 | `KAPSELN.md` | Mikrofonkapseln: drei Konzepte (Lochkappe, Schaum, Sinterkuppel) mit CAD, Schnitten, Akustikmodell und Bewertung |
 | `MIKROFON.md` | Mikrofonwahl: MEMS statt Elektret, Infineon IM72D128VV01 (Zweitquelle TDK T5838), Reichweite gegen Eigenrauschen |
+| `THERMIK.md` | Thermik der Elektronikwanne (FEM): Sommer/Winter, Nordschild, Dämmung, Hinterlüftung, Akkuheizung |
 
 ## Ordner
 
@@ -26,7 +27,8 @@ ein flächendeckendes, redundantes Sensornetz. Stand 15.12.2026.
   `doa.py` / `gehaeuse_doa.py` (Monte-Carlo-Peilung), `geometrien_aufloesung.py` (Cramér-Rao-Schranke).
 - `ergebnisse/` – Tabellen und Diagramme der Simulationen.
 - `daten/pvgis/` – stündliche Einstrahlung und Temperatur 2015–2020 von PVGIS (EU JRC), gzip-komprimiert.
-- `fem/` – Schalenmodelle des Sensorkopfs (Scheibe V1–V4, Pyramide p35/p50) für die FEM-Toolchain
+- `fem/` – Schalenmodelle des Sensorkopfs (Scheibe V1–V4, Pyramide p35/p50) und das Thermik-Modell der
+  Elektronikwanne (`fem/thermik/`, Startbefehle in `rechnen.sh`) für die FEM-Toolchain
   (CalculiX/Gmsh) aus dem Repository `highsand29/Simulations` (`sim-toolchain/`). Rechnen dort mit
   `python run_case.py <yaml> --set mesh.h_shell=3 --tag <name>`. Der Platzhalter-Werkstoff `SolarlaminatErsatz` liegt
   in `fem/materials/` und muss in `sim-toolchain/materials/` vorhanden sein.

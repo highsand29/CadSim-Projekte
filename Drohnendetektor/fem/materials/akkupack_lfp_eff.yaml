@@ -1,0 +1,19 @@
+name: Akkupaket 3 x LiFePO4 18650 im Halter, homogenisierter Ersatzwerkstoff
+id: AkkupackLFP
+description: >
+  Block aus drei 18650-Zellen mit Halter und Luftzwickeln. Zellen radial ca. 0,2-0,7 W/mK, axial 20-30 W/mK;
+  der Block wird von unten (Wannenboden) und über die Luft gekühlt, die genaue Leitfähigkeit ist für die
+  Blocktemperatur zweitrangig (Blockinnentemperaturdifferenz < 1 K bei < 1 W). Gewählt: isotrop 1,0 W/mK.
+  Projekt Drohnendetektor, Konzeptstand.
+date: 2026-12-16
+source: >
+  Größenordnung aus Literatur zu zylindrischen Lithiumzellen (radial ca. 0,2-1 W/mK, axial ca. 20-30 W/mK;
+  z. B. Übersichten zu thermischen Batteriemodellen); Dichte 2000 kg/m^3 (ca. 40 g je 18650 LFP plus Halter),
+  spezifische Wärme ca. 1000 J/kgK. Nicht gemessen.
+placeholder: true
+units: {conductivity: W/(m*K), density: kg/m^3, specific_heat: J/(kg*K)}
+temperature_range_C: [-30, 70]
+properties:
+  conductivity: 1.0
+  density: 2000
+  specific_heat: 1000
