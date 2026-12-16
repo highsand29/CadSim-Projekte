@@ -155,6 +155,46 @@ Noten 1 (schlecht) bis 5 (sehr gut), gewichtet nach dem Ziel: robust, wartungsar
    - Kabel im Rohr führen.
    - Die Firstkappen M1/M2 wegen des Winds eventuell größer ausführen (C mit Ø30–40).
 
+## Werkstoff Sinterkunststoff (für Konzept C)
+
+**Herstellung:**
+- Kunststoffpulver wird drucklos in eine Form gefüllt, meist ultrahochmolekulares Polyethylen (PE-UHMW). Andere Kunststoffe sind PP, PVDF und PTFE.
+- Die Form wird auf etwa 160–220 °C erhitzt. PE-UHMW fließt dabei kaum: Die Körner schmelzen nur an der Oberfläche an und verkleben an ihren Berührungsstellen, ähnlich wie Popcorn in einem Popcornriegel.
+- Zwischen den Körnern bleibt ein zusammenhängendes Porennetz. Die Korngröße bestimmt die Porengröße.
+- Die Formen sind billig (kein Spritzdruck); eine eigene Kuppelform ist realistisch.
+
+**Eigenschaften:**
+- Porengröße wählbar, etwa 5–250 µm; Porenanteil 35–78 %, je nach Sorte.
+- PE ist von Natur aus wasserabweisend, aber nicht ölabweisend.
+- Zäh und schlagfest, leicht, chemisch beständig, nicht korrosiv.
+- Nicht verklebbar (PE hat eine sehr niedrige Oberflächenenergie). Deshalb wird die Kuppel geklemmt, geschnappt oder im Spritzguss umspritzt.
+
+**Hersteller:**
+- Porex (Filtration Group, USA, weltweit).
+- Porvair Filtration Group (Marke Vyon, Großbritannien).
+- KÖPP Aachen (Vyon und Guron, auch Schalldämpfer aus Sinter-PE).
+- Herding Amberg (Sinterlamellenfilter, eher große Industriefilter).
+- GenPore (USA).
+- Viele Anbieter in China.
+
+**Versteckte Nachteile und was dagegen hilft:**
+
+| Risiko | Warum | Gegenmaßnahme |
+|---|---|---|
+| **UV-Alterung** | Ungeschütztes PE versprödet im Freien in wenigen Jahren. Dazu kommt ein Punkt, der beim Sinterteil schwerer wiegt als bei Vollmaterial: Bei einem Vollmaterialteil schützt die geschädigte Oberfläche das Innere. Ein poröses Teil besteht dagegen fast nur aus Oberfläche, die Körner hängen an dünnen Brücken. Versprödet die Oberfläche, zerbröselt das ganze Teil. | 2–3 % fein verteilter Ruß im Pulver, nicht nur als Farbe. So ist PE-Rohr und Kabelmantel für Jahrzehnte im Freien geschützt; für Sinterteile habe ich keine Langzeitdaten gefunden. Beim Hersteller eine schwarze, UV-stabilisierte Sorte anfragen und eine Xenon-Bewitterung (ISO 4892-2, ca. 2000 h) mit Messung der Luftdurchlässigkeit machen. Die Kuppel liegt nach unten und bekommt nur Streulicht. |
+| **Benetzung durch Schmutz** | Wasserabweisend heißt nicht ölabweisend. Pollen, Honigtau von Blattläusen, Vogelkot, Ruß und Tenside senken die Oberflächenspannung des Wassers; dann bleibt Wasser in den Poren und kann gefrieren. | Grobe Poren (≥ 80–100 µm) entwässern trotzdem; Öffnung nach unten. Eine ölabweisende Fluorbeschichtung ist möglich, aber die Stoffe (PFAS) werden in der EU voraussichtlich beschränkt. Deshalb vermeiden. |
+| **Zusetzen** | Staub, Pollen, Pilzsporen, Algen und Biofilm in dauerfeuchten Poren | Grobe Poren, Öffnung nach unten. Die Laufzeitmessung mit dem Prüflautsprecher zeigt das Zusetzen; die Kuppel ist tauschbar. |
+| **Streuung der Durchlässigkeit** | Porosität und Strömungswiderstand schwanken von Charge zu Charge, ich rechne mit ±20–30 %. Das ändert die Laufzeit (siehe Tabelle oben). | Luftdurchlässigkeit mit Toleranz in die Bestellspezifikation schreiben; Kapseln beim Hersteller oder im Gerät per Prüflautsprecher einmessen. |
+| **Festigkeit, Befestigung** | Weniger fest als Vollmaterial, Schnapphaken am porösen Teil brechen; nicht klebbar | Kuppel in einen ASA-Trägerring einlegen und klemmen oder umspritzen (wie im CAD). Wand nicht unter 1,5 mm. |
+| **Maßhaltigkeit** | Toleranzen eher ±0,1–0,3 mm, Schwindung beim Sintern | Dichtung über den Ring, nicht über die Kuppel. |
+| **Brennbarkeit** | Poröses PE brennt wegen der großen Oberfläche leicht | Kleines Teil, nachrangig; bei Graslandbrand ist der Knoten ohnehin verloren. |
+| **Fluorkunststoffe als Ausweg** | PTFE und PVDF wären von Natur aus UV-fest, fallen aber unter die geplante EU-PFAS-Beschränkung (breite Definition) und sind teurer | Nur als Rückfallebene. |
+
+**Rückfallebene ohne UV-Risiko:**
+- Sinterkuppel aus Edelstahl 316L, gleiches Prinzip und gleiche Porengröße. UV-fest und unverwüstlich.
+- Dafür teurer (geschätzt 1–3 € statt 0,2–0,5 €) und schwerer. Wird sie kalt, bildet sich schneller Reif an ihr.
+- Hinweis: Auch die ePTFE-Membran im Innenteil ist ein Fluorkunststoff. Sie liegt geschützt und ist UV-fest; ob die EU-Beschränkung sie trifft, ist offen. Alternativen sind PE- oder PET-Vliesmembranen mit Fluor-freier Imprägnierung.
+
 ## Messungen am Muster (ersetzen die Annahmen oben)
 
 1. **Übertragungsfunktion:** Kapsel und Referenzmikrofon nebeneinander vor einem Lautsprecher, Sinusdurchlauf 50 Hz–10 kHz. Daraus Pegel und Laufzeit, trocken, nach Besprühen und nach einer Nacht im Gefrierfach mit Sprühnebel. Sinterproben mit 30, 60, 100 und 150 µm Poren (z. B. Porex, GenPore) vergleichen.
@@ -172,4 +212,6 @@ Noten 1 (schlecht) bis 5 (sehr gut), gewichtet nach dem Ziel: robust, wartungsar
 
 - Windschirme, Wirkprinzip und Durchmesser: [Zhao et al., UTS (JASA)](https://opus.lib.uts.edu.au/bitstream/10453/126017/1/Sipei%20JASA%20On%20the%20wind%20noise%20reduction%20mechanism%20of%20porous%20microphone.pdf), [BYU](https://physics.byu.edu/docs/publication/1581), [NBS-IR 79-1599](https://nvlpubs.nist.gov/nistpubs/Legacy/IR/nbsir79-1599.pdf), [ETSU-Bericht](https://generic.wordpress.soton.ac.uk/isvr-new/wp-content/uploads/sites/422/2022/07/ETSU-noise-measurements-in-windy-conditions-ocr.pdf)
 - Außenmikrofone (Vogelabweiser, Regenmembran, abnehmbarer Windschirm, Wärme gegen Kondensat): [B&K Outdoor Protection](https://www.bksv.com/transducers/acoustic/accessories/outdoor-protection), [NTi Outdoor-Mikrofone](https://www.nti-audio.com/en/products/measurement-microphones/outdoor-measurement-microphones), [Rasmussen, IOA](https://www.ioa.org.uk/system/files/proceedings/g_rasmussen_outdoor_microphone_performance.pdf)
+- Sinterkunststoff: [Porex Technologie](https://www.porex.com/technologies/sintered-porous-plastic/), [Porex hydrophobe Werkstoffe](https://porex.com/?p=25849), Datenblätter [S001316](https://www.porex.com/wp-content/uploads/2023/06/TDS_S001316.pdf), [4904](https://www.porex.com/wp-content/uploads/2023/03/TDS_4904_v2.pdf), [4913](https://www.porex.com/wp-content/uploads/2023/03/TDS_4913_v3.pdf); [Porvair Vyon](https://directindustry.com/prod/porvair/product-57896-1787995.html), [Porvair PTFE](https://www.news-medical.net/news/20221019/Porous-PTFE-components-for-demanding-applications.aspx), [KÖPP](https://koepp.de/en/products/filter-technology.php), [Herding](https://www.bayern-innovativ.de/en/profiles/herding-gmbh-filtertechnik/), [GenPore](https://www.environmental-expert.com/companies/genpore-a-division-of-general-polymeric-corporation-112246)
+- UV-Schutz von PE mit Ruß: [Corning AEN084](https://www.corning.com/catalog/coc/documents/application-engineering-notes/AEN084.pdf), [Dura-Line Weatherability](https://www.duraline.com/globalassets/general/product/ngd/infobrief/ib-19-1.0-weatherability.pdf), [Cabot Pipe](https://cabotcorp.com/solutions/applications/plastics/pipe), [Fraunhofer LBF](https://www.lbf.fraunhofer.de/content/dam/lbf/de/documents/EPL-0010828_article.pdf)
 - ePTFE-Membranen: [Gore GAW334](https://www.gore.com/sites/g/files/ypyipe116/files/2017-01/GORE-Acoustic-Vent-GAW334-Datasheet-en.pdf), [Gore GAW342](https://www.gore.com/system/files/2019-12/GORE-Acoustic-Vents-Product-Model-GAW342-Flyer-EN.pdf)
