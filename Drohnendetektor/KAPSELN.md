@@ -26,7 +26,7 @@ Ein Innenteil für alle drei Konzepte bedeutet: eine Spritzgussform und gleiche 
 | Kapselkörper | Ø16 × 16 mm, ASA (UV-beständig), 2 mm Stirnwand mit Schallkanal Ø1, Schnappwulst für die Kappe |
 | ePTFE-Membran | Ø7 eingeklebt in einer Senkung außen auf der Stirnwand, freie Fläche Ø3 (Typ Gore GAW / Donaldson Tetratex). Wasserdicht nach IP67, lässt Schall durch. **Die eigentliche Dichtung; alles davor ist Schutz der Membran.** |
 | Dichtung, Platine | Silikondichtung 0,5 mm; Mikrofonplatine Ø11,6 mit Loch Ø0,8 |
-| Mikrofon | MEMS mit Schallöffnung nach unten durch die Platine (T5838 in den Firstkappen, MSM261 o. ä. sonst) |
+| Mikrofon | MEMS mit Schallöffnung nach unten durch die Platine, an allen Plätzen Infineon IM72D128VV01 (siehe `MIKROFON.md`) |
 | Rückseite | Verguss oder Deckel mit Kabeldurchführung; das Kabel läuft im Bügelrohr oder in der Platte (Schutz vor Mäusefraß) |
 | **Einbaulage** | **Schallöffnung zeigt nach unten.** Senkrechter Regen trifft sie nicht, Wasser tropft ab, Schmutz setzt sich nicht ab. Im bisherigen Knotenmodell zeigen die Kapseln waagrecht nach außen; das ändere ich in der nächsten CAD-Runde. |
 

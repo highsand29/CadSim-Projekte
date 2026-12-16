@@ -17,6 +17,7 @@ ein flächendeckendes, redundantes Sensornetz. Stand 15.12.2026.
 | `KOSTEN.md` | Kostentreiber, Stückliste für ≤ 200 € Verkaufspreis, Klapp-Knoten, Netzkosten pro km² |
 | `KLAPPKNOTEN.md` | **Aktueller Entwurf:** Mikrofonplätze und -anzahl, Bodenreflexion, CAD-Modell |
 | `KAPSELN.md` | Mikrofonkapseln: drei Konzepte (Lochkappe, Schaum, Sinterkuppel) mit CAD, Schnitten, Akustikmodell und Bewertung |
+| `MIKROFON.md` | Mikrofonwahl: MEMS statt Elektret, Infineon IM72D128VV01 (Zweitquelle TDK T5838), Reichweite gegen Eigenrauschen |
 
 ## Ordner
 

@@ -8,7 +8,7 @@ Preise aus Web-Recherche und Distributorlisten, Stand Ende 2026. Sie sind Richtw
 ## Kurzfazit
 
 1. **Zielherstellkosten 70–85 € je Knoten**, damit 200 € Verkaufspreis eine gesunde Marge lassen.
-   Der bisherige Entwurf lag bei 100–150 €. Erreichbar ist **etwa 60–75 €** (Abschnitt 3).
+   Der bisherige Entwurf lag bei 100–150 €. Erreichbar ist **etwa 65–80 €** (Abschnitt 3; mit den Mikrofonen aus `MIKROFON.md`).
 2. **Die größten Kostentreiber und ihre Hebel:**
    - **Solarmodul:** Eine vollflächig belegte 50-cm-Platte wäre ein 45–50-Wp-Modul für 25–40 €.
      Nötig sind nur **5–10 Wp** für 4–8 €. Den Rest der Platte aus billigem Plattenmaterial fertigen.
@@ -62,7 +62,7 @@ Bisherige Stückliste (`PRODUKT.md` 4.3, 1000 Stück): 100–120 €, mit Reserv
 
 | Baugruppe | Lösung | € |
 |---|---|---|
-| Mikrofone | 2 × T5838 mit Geräuscherkennung für den Wecker, 4 × einfache PDM-Mikrofone (ca. 0,40 €) | 4,5 |
+| Mikrofone | 6 × Infineon IM72D128VV01 (ca. 1,2–1,5 €), alle gleich, Array dauerhaft aktiv; Begründung in `MIKROFON.md`. Sparvariante: 2 × T5838 + 4 × einfache PDM-Mikrofone, 4,5 € | 7–9 |
 | Prozessor | STM32U5 kleine Variante; 6 Mikrofone über die Hardware-Filter (MDF), kein FPGA | 4 |
 | Funk | LoRa-Chip SX1262 direkt auf der Platine, Leiterbahnantenne oder Draht in der Stütze | 4 |
 | Remote-ID-Empfänger | ESP32-C3-Modul (Wi-Fi + Bluetooth); dient auch für die Einrichtung per Smartphone | 2 |
@@ -75,9 +75,9 @@ Bisherige Stückliste (`PRODUKT.md` 4.3, 1000 Stück): 100–120 €, mit Reserv
 | Leiterplatte | 1 Hauptplatine; Stützen-Mikrofone über eingegossene Kabel, **keine Stecker** | 3 |
 | Akustik | 6 × einfache ePTFE-Membran (Massenware) + Prüflautsprecher (Piezo) | 2 |
 | Bestückung | SMT, Kleinteile | 4 |
-| Endprüfung | automatisch 30 s: Funk, Akku, Chirp über alle Mikrofone; **keine Kalibrierung** | 2 |
+| Endprüfung | automatisch 30 s: Funk, Akku, Chirp 80 Hz–6 kHz aus einem Prüflautsprecher der Vorrichtung über alle Mikrofone; Laufzeit und Pegel jedes Mikrofons werden gespeichert (**Messung, kein Abgleich**) | 2 |
 | Verpackung | flach, Erdanker, Kurzanleitung mit QR-Code | 1,5 |
-| **Summe** | | **52–58 €**, mit 15–25 % Reserve **60–75 €** |
+| **Summe** | | **55–63 €**, mit 15–25 % Reserve **65–80 €** |
 
 Einmalkosten: Spritzgusswerkzeuge 25–45 k€ (weniger Teile als bisher), CE/RED-Prüfung 15–30 k€.
 Ein vorzertifiziertes LoRa-Modul statt Chip-Design kostet 3–4 € mehr pro Stück, spart aber Funkzulassung und Entwicklungsrisiko.

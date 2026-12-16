@@ -10,7 +10,7 @@ Preisangaben unten stammen aus einer kurzen Web-Recherche und sind Richtwerte, k
 > Siehe `GEHAEUSE.md`. Der Hardware-Entwurf unten beschreibt noch die Scheibe.
 
 > **Update 15.12.2026:** Kostenziel ≤ 200 € Verkaufspreis für ein flächendeckendes Netz: siehe `KOSTEN.md`
-> (Klapp-Knoten mit A-Rahmen, Herstellkosten 60–75 €, LoRa-Mesh statt Mobilfunk in jedem Knoten).
+> (Klapp-Knoten mit A-Rahmen, Herstellkosten 65–80 €, LoRa-Mesh statt Mobilfunk in jedem Knoten).
 
 ## 1. Zusammenfassung
 
