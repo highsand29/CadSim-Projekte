@@ -18,6 +18,8 @@ U="$U --set faces.WanneY1.plane.point.1=-480 --set faces.WanneY1.box.1=-481 --se
 S=""; for i in 2:wanne 3:daemmung 4:luftwanne 5:pcb 6:akku; do S="$S --set geometry.files.${i%%:*}.file=${i#*:}_s.step"; done
 S="$S --set faces.Bottom.plane.point.2=-71 --set faces.WanneY0.box.2=-72 --set faces.WanneY1.box.2=-72"
 S="$S --set faces.WanneDeckel={\"plane\":{\"point\":[0,0,-26],\"normal\":[0,0,1]}}"
+# hinterlüftet + Akku auf 5 mm Schaumunterlage (eigener Körper, Werkstoffliste komplett ersetzt)
+SP="$(echo "$S" | sed 's/_s.step/_sp.step/g') --set geometry.files=[{\"file\":\"platte.step\",\"name\":\"Platte\",\"material\":\"ASA\"},{\"file\":\"modul.step\",\"name\":\"Modul\",\"material\":\"GlasESG\"},{\"file\":\"wanne_sp.step\",\"name\":\"Wanne\",\"material\":\"ASA\"},{\"file\":\"daemmung_sp.step\",\"name\":\"Daemmung\",\"material\":\"PESchaum\"},{\"file\":\"luftwanne_sp.step\",\"name\":\"LuftWanne\",\"material\":\"LUFT\"},{\"file\":\"pcb_sp.step\",\"name\":\"PCB\",\"material\":\"FR4\"},{\"file\":\"akku_sp.step\",\"name\":\"Akku\",\"material\":\"AkkupackLFP\"},{\"file\":\"unterlage_sp.step\",\"name\":\"Unterlage\",\"material\":\"PESchaum\"}]"
 UNT='["PlatteUnten","PlatteRx","PlatteRy0","PlatteRy1","Bottom","WanneX","WanneY0","WanneY1"]'
 URAD='["PlatteUnten","Bottom","WanneX","WanneY0","WanneY1"]'
 # Randbedingungen hinterlüftete Wanne: $1 T_amb, $2 h oben, $3 T Strahlung oben, $4 h unten, $5 T unten,
@@ -63,3 +65,14 @@ run PW1_trueb_heiz $S $WIS $DM $TRUEB_D $HEIZ $(spalt -5 12.0 -8 3 -3 3 -3 0.1 -
 run PW0_trueb_heiz $S $WIS $DM $TRUEB_D $HEIZ $(spalt -5 12.0 -8 8 -5 8 -5 0.1 -5)
 run SW1_trueb_heiz $WI $DM $TRUEB_D $HEIZ --set loads.radiation.0.T_inf_C=-8 --set loads.convection.1.h_W_m2K=3 --set loads.convection.1.T_inf_C=-3 --set loads.radiation.1.T_inf_C=-3
 run SW1_sonne $WI $DM $SONNE_D --set loads.convection.1.h_W_m2K=3 --set loads.convection.1.T_inf_C=-3 --set loads.radiation.1.T_inf_C=-3
+
+# ---- Akku auf 5 mm Schaumunterlage (hinterlüftete Wanne, mit Dämmung)
+SPS="${SP//LUFT/LuftEffSommer}"; SPW="${SP//LUFT/LuftEffWinter}"
+run Q1_lade $SPS $(spalt 35 8.0 30 2.5 40 3.0 45 0.1 70) $LADE
+run Q1_heiss_lade $SPS $(spalt 35 8.0 30 2.5 40 2.0 55 0.9 70) $LADE
+run QW1_sonne $SPW $WIS $SONNE_D $(spalt -5 12.0 -15 3 -3 3 -3 0.1 -3)
+run QW1_trueb $SPW $WIS $TRUEB_D $(spalt -5 12.0 -8 3 -3 3 -3 0.1 -3)
+run QW1_trueb_heiz $SPW $WIS $TRUEB_D $HEIZ $(spalt -5 12.0 -8 3 -3 3 -3 0.1 -3)
+run QW0_trueb_heiz $SPW $WIS $TRUEB_D $HEIZ $(spalt -5 12.0 -8 8 -5 8 -5 0.1 -5)
+run QW0_trueb $SPW $WIS $TRUEB_D $(spalt -5 12.0 -8 8 -5 8 -5 0.1 -5)
+run PW0_trueb $S $WIS $DM $TRUEB_D $(spalt -5 12.0 -8 8 -5 8 -5 0.1 -5)

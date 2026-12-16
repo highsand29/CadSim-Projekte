@@ -1,6 +1,6 @@
 # Thermik der Elektronikwanne (Klapp-Knoten)
 
-Stand 16.12.2026. FEM-Konzeptrechnung mit der Toolchain aus `highsand29/Simulations` (CalculiX, stationäre
+Stand 16.12.2026 (2. Runde: Schaumunterlage, CAD umgesetzt, Energiebilanz der Toolchain neu). FEM-Konzeptrechnung mit der Toolchain aus `highsand29/Simulations` (CalculiX, stationäre
 Wärmeleitung mit Konvektion und Strahlung). Modelle, Skripte und Startbefehle in `fem/thermik/`, Diagramm
 `ergebnisse/thermik_wanne.png`. Internes Projekt, kein Kundenauftrag; alle neuen Werkstoffwerte sind Platzhalter.
 
@@ -14,9 +14,9 @@ Wärmeleitung mit Konvektion und Strahlung). Modelle, Skripte und Startbefehle i
    Akku dann 42–43 °C mit Nordschild, 38 °C ohne. Ohne Reflexion und mit sehr warmer Spaltluft 46–49 °C.
    Die Wanne bleibt dabei oben im Dreieck, weit vom Boden; Plattenfarbe und Modullage bleiben frei.
 3. **Im Winter muss der Akku zum Laden geheizt werden.** Bei −5 °C und Sonne bleibt der Akku in der
-   hinterlüfteten Wanne bei −3 °C (direkt montiert wären es +3 °C). Mit 1 W Heizleistung im Akkupaket liegt er
-   10 K über dem Ausgangswert (mit Nordschild), 8 K ohne. **1 W reicht bis etwa −8 °C Lufttemperatur, 2 W bis
-   etwa −18 °C.** Die Heizung läuft nur, wenn das Modul Überschuss liefert; an trüben Frosttagen reicht der
+   hinterlüfteten Wanne bei −3 °C (direkt montiert wären es +3 °C). Mit 1 W Heizleistung und dem Akku auf 5 mm
+   Schaumunterlage liegt er 12 K über dem Ausgangswert (mit Nordschild), 10 K ohne. **1 W reicht bis etwa −10 °C
+   Lufttemperatur, 2 W bis etwa −20 °C.** Die Heizung läuft nur, wenn das Modul Überschuss liefert; an trüben Frosttagen reicht der
    Solarstrom ohnehin nicht zum Laden, dann überbrückt der Akku (`ENERGIEBILANZ.md`).
 4. **Das Nordschild ist thermisch fast neutral.** Sommer +3 bis +5 K am Akku (der Innenraum unter der Platte wird
    wärmer, Annahme +5 K), Winter +2 K und etwa 20 % weniger Heizleistung. Den Ausschlag geben Wetter- und
@@ -38,7 +38,8 @@ Koordinaten, Maße wie im CAD-Modell (`cad/klappknoten.py`):
 | Platine | 110 × 180 × 1,6 mm, 14 mm unter dem Wannenrand | FR4 |
 | Akkupaket | 3 × 18650 im Halter als Block 66 × 66 × 18 mm (Hälfte), auf dem Wannenboden | homogenisiert |
 
-Varianten: Wanne um 220 mm in den modulfreien unteren Plattenteil versetzt (`geometrie.py unten`), Wanne mit
+Varianten: Wanne um 220 mm in den modulfreien unteren Plattenteil versetzt (`geometrie.py unten`), Akku auf 5 mm
+PE-Schaum in der hinterlüfteten Wanne (`geometrie.py unterlage`), Wanne mit
 eigenem Deckel 20 mm unter der Platte und zwei Haltestegen (`geometrie.py spalt`).
 
 **Netz:** Tetraeder 2. Ordnung, 73 000–84 000 Knoten. Netzstudie an drei Feinheiten (h_max 12 / 8 / 5 mm,
@@ -78,14 +79,15 @@ Akkutemperatur (Mittel, in Klammern min–max), Luft 35 °C, 1000 W/m²:
 | … mit Schild, Innenraum +10 K statt +5 K | 63,5 (60,4–66,0) | | 83 °C |
 | … mit Schild + 10 mm PE-Schaum | 52,6 (50,5–54,3) | 50,0 (48,4–51,4) | 86 °C |
 | Wanne versetzt (unter modulfreiem Teil), dunkle Platte | 58,7 | 58,6 | 76 °C |
-| … helle Platte | 48,7 ¹ | 48,6 ¹ | 76 °C |
-| … helle Platte + Dämmung | 45,4 ¹ | 45,3 | 69 °C |
+| … helle Platte | 48,7 | 48,6 | 76 °C |
+| … helle Platte + Dämmung | 45,4 | 45,3 | 69 °C |
 | **Hinterlüftet**, mit Schild | 42,9 (42,4–43,3) | 42,9 | 77 °C |
 | **Hinterlüftet + 7 mm PE-Schaum**, mit Schild | 42,3 (42,0–42,7) | **42,3** | 77 °C |
+| … Akku auf 5 mm Schaumunterlage (Empfehlung) | | 42,9 (42,5–43,1) | 69 °C |
 | … Deckel schwarz (ε 0,9), Spaltluft 55 °C | | 47,5 (46,3–48,5) | 69 °C |
+| … Deckel schwarz, Spaltluft 55 °C, Akku auf Schaum | | 49,4 (48,0–50,1) | 69 °C |
 | … ohne Schild | | 37,6 (37,2–38,0) | 67 °C |
 
-¹ Prüfung „Energiebilanz“ knapp verfehlt, siehe Abschnitt 5.
 
 Beobachtungen:
 - Der Akku hängt am Modul: 6 mm Kunststoff und 15–40 mm ruhende Luft isolieren kaum gegen ein Modul mit
@@ -106,27 +108,31 @@ Beobachtungen:
 | Variante (alle mit Dämmung) | Sonne, ohne Heizung | trüb, ohne Heizung | trüb, 1 W Heizung |
 |---|---|---|---|
 | Wanne direkt an der Platte, mit Schild | **+3,4** (2,4–4,3) | | 7,4 (4,5–9,0) |
-| Hinterlüftet, mit Schild | −2,7 | −2,7 ¹ | 7,3 (4,3–8,8) |
-| Hinterlüftet, ohne Schild | −4,8 | | 3,1 (0,3–4,5) |
-| Versetzt, mit Schild | +0,3 | −2,8 ¹ | 6,9 ¹ |
-| Versetzt, mit Schild, ohne Dämmung | | −2,9 ¹ | 5,6 ¹ |
+| Hinterlüftet, mit Schild | −2,7 | −2,7 | 7,3 (4,3–8,8) |
+| Hinterlüftet, ohne Schild | −4,8 | −4,8 | 3,1 (0,3–4,5) |
+| **Hinterlüftet, Akku auf 5 mm Schaum, mit Schild** | −2,6 | −2,6 | **9,4 (6,2–11,2)** |
+| Hinterlüftet, Akku auf 5 mm Schaum, ohne Schild | | −4,7 | 5,7 (2,7–7,4) |
+| Versetzt, mit Schild | +0,3 | −2,8 | 6,9 |
+| Versetzt, mit Schild, ohne Dämmung | | −2,9 | 5,6 |
 | Versetzt, klare Nacht (Himmel −25 °C), 1 W | | | 5,2 (2,3–6,8) |
 
-Luft −5 °C, Akkutemperatur in °C (Mittel, min–max). ¹ siehe Abschnitt 5.
+Luft −5 °C, Akkutemperatur in °C (Mittel, min–max).
 
 - **Heizwirkung:** 1 W im Akkupaket hebt es um 10 K (mit Schild) bzw. 8 K (ohne Schild) über den Wert ohne
-  Heizung. Die kälteste Zelle liegt 3 K unter dem Mittel; für die Ladefreigabe zählt sie (Sensor an der Zelle
-  außen am Wannenboden).
-- **Ladefreigabe ab ca. +2 °C an der kältesten Zelle** braucht bei −5 °C knapp 1 W, bei −10 °C ca. 1,3 W, bei
-  −20 °C ca. 2,3 W (linear hochgerechnet, mit Schild, trüb). Zum Vergleich: Das Modul liefert an einem sonnigen
+  Heizung. **Mit 5 mm Schaumunterlage unter dem Akku sind es 12 bzw. 10 K**, also 20–30 % weniger Heizleistung
+  für dieselbe Temperatur. Die kälteste Zelle liegt 3 K unter dem Mittel; für die Ladefreigabe zählt sie
+  (NTC am Zellende).
+- **Ladefreigabe ab ca. +2 °C an der kältesten Zelle** braucht mit Schaumunterlage und Schild bei −5 °C ca.
+  0,7 W, bei −10 °C ca. 1,1 W, bei −20 °C ca. 1,9 W; ohne Schild bei −10 °C ca. 1,4 W (linear hochgerechnet,
+  trüb). Zum Vergleich: Das Modul liefert an einem sonnigen
   Wintermittag 5–6 W, an einem trüben Tag unter 1 W.
 - **Energie:** Aufheizen um 10 K braucht ca. 0,5 Wh (Wärmekapazität Akku und Halter ca. 200 J/K plus Verluste),
   Heizen während 3 Ladestunden 3 Wh. Ein sonniger Wintertag bringt 20–30 Wh, das reicht.
 - Der Luftspalt kostet im Winter die passive Erwärmung durch das Modul (+3,4 → −2,7 °C bei Sonne). Das ist der
   Preis für die Sommerlösung und mit 1 W Heizung abgedeckt.
-- Größter Einzelverlust ist der Akku, der direkt auf dem Wannenboden steht (3 mm ASA nach außen). Eine
-  Schaumunterlage von 3–5 mm würde die Heizleistung vermutlich deutlich senken; im Sommer schadet sie bei der
-  hinterlüfteten Wanne wenig. Nicht gerechnet, als nächster Schritt sinnvoll.
+- **Schaumunterlage im Sommer:** Der Akku verliert den Kontakt zum kühlen Wannenboden und wird 0,6 K wärmer
+  (42,9 statt 42,3 °C); im ungünstigen Fall (schwarzer Deckel, Spaltluft 55 °C) 1,9 K (49,4 statt 47,5 °C).
+  Bei reflektierendem Deckel unkritisch.
 
 ## 4. Empfehlungen für den Entwurf
 
@@ -139,27 +145,33 @@ Luft −5 °C, Akkutemperatur in °C (Mittel, min–max). ¹ siehe Abschnitt 5.
 3. **Heizfolie am Akkupaket, 1–2 W**, gespeist nur aus Solarüberschuss, mit Ladefreigabe ab +2 °C an der
    kältesten Zelle und Ladesperre über 45 °C. Beides kann der Laderegler (z. B. mit NTC-Eingang) oder der
    Mikrocontroller schalten. Kosten 1–2 € (Folie, MOSFET, zweiter NTC).
-4. **Akku auf eine Schaumunterlage, nicht direkt auf den Wannenboden** (Heizleistung, Kondensat).
+4. **Akku auf 5 mm Schaumunterlage, nicht direkt auf den Wannenboden:** 20–30 % weniger Heizleistung,
+   im Sommer nur 0,6 K wärmer; hält den Akku außerdem aus Kondensat am Boden heraus.
 5. **Das Nordschild nicht aus thermischen Gründen weglassen oder vorschreiben.** Im Sommer schadet es wenig,
    solange oben und unten Lüftungslücken bleiben; im Winter spart es etwa 20 % Heizleistung.
 6. **Plattenfarbe:** Für die hinterlüftete Wanne nicht entscheidend. Eine helle Platte senkt aber die
    Plattentemperatur (Kunststoffalterung, Verzug) und ist deshalb trotzdem zu empfehlen.
 
 Mehrkosten gegenüber `KOSTEN.md`: Wannendeckel und Stege ca. 0,5–1 € (Spritzguss), Folie und Schaum ca. 0,3 €,
-Heizung war schon eingeplant. Das CAD-Modell ist noch nicht angepasst.
+Heizung war schon eingeplant.
+
+**Im CAD-Modell umgesetzt** (`cad/klappknoten.py`, Schnitt `cad/wanne_schnitt.png`): Wanne mit eigenem Deckel
+und Reflexfolie an 4 Haltedomen 20 mm unter der Platte, Dichtung zwischen Wanne und Deckel, 7 mm PE-Schaum unter
+dem Deckel, Platine mit Bauteilen zum Deckel hin, Akku im Halter auf Heizfolie und 5 mm Schaumunterlage, NTC an
+der kältesten und der wärmsten Zelle. Zugeklappt wird der Knoten dadurch 23 mm dicker (150 statt 125 mm mit
+Nordschild). Noch nicht konstruiert: Kabeldurchführung von der Platte in den Deckel, Insektengitter am Spalt.
 
 ## 5. Prüfungen und Grenzen
 
-- **Gültigkeit:** 46 stationäre Läufe (`rechnen.sh`). 34 sind nach allen Toolchain-Prüfungen gültig. 12 (mit ¹
-  markiert, dazu `PW1_trueb`, `S1_hell_lade`, `U1_hell_lade` und die Netzstudie `U1_hell_N12/N5`) verfehlen nur
-  die Prüfung „Energiebilanz“, mit 1,0–3,6 % bei 1 % Grenze. Ursache ist die Ausgabe der Randwärmeströme von
-  CalculiX (*SECTION PRINT): Der Fehler ist netzunabhängig (h_max 12 / 8 / 5 mm: 1,49 / 1,55 / 1,56 %) und tritt
-  bei Fällen mit kleinen Netto-Wärmeströmen auf. Eine unabhängige Bilanz aus Knotentemperaturen und
-  Randbedingungen (`fem/thermik/bilanz.py`, Flächenintegral exakt für quadratische Elemente) geht bei allen
-  diesen Läufen bis auf höchstens 0,003 W auf, also unter 0,01 % der umgesetzten Wärme (20–70 W). Die
-  Temperaturen dieser Läufe sind deshalb verwendbar; die Prüfgrenze habe ich nicht geändert. Vorschlag für die
-  Toolchain: die Energiebilanz zusätzlich aus dem Temperaturfeld bilden. Der transiente Versuchslauf
-  (`T_U1_hell_daemm_lade`) ist abgebrochen und nicht verwendet.
+- **Gültigkeit:** 54 stationäre Läufe (`rechnen.sh`), alle nach allen Toolchain-Prüfungen gültig.
+  In der ersten Runde verfehlten 12 Läufe die Prüfung „Energiebilanz“ knapp (1,0–3,6 % bei 1 % Grenze). Ursache
+  war die Ausgabe der Randwärmeströme von CalculiX (*SECTION PRINT): Der Fehler war netzunabhängig (h_max 12 / 8 /
+  5 mm: 1,49 / 1,55 / 1,56 %) und trat bei kleinen Netto-Wärmeströmen auf. Die Toolchain bildet die
+  Energiebilanz stationärer Wärmeleitungsläufe deshalb jetzt aus dem Temperaturfeld (Randbedingungen mit den
+  Knotentemperaturen über die Elementflächen integriert, `sim-toolchain/toolchain/thermal_balance.py`, geprüft
+  an den Validierungsfällen val01–val07). Mit ihr liegt der größte Fehler aller 54 Läufe bei 2·10⁻⁶; die
+  Prüfgrenze (1 %) ist unverändert. Die Temperaturen haben sich durch die Änderung nicht verändert.
+  Ein transienter Versuchslauf ist abgebrochen und nicht verwendet.
 - **Handrechnung Modul (Ausgangsentwurf, Sommer):** eindimensionale Bilanz Modul → oben (Konvektion 8 +
   Strahlung 8 W/m²K) und unten (durch Platte und Luft) ergibt 71 °C abseits der Wanne und höchstens 88 °C über
   der Wanne (ohne Wärmeabgabe nach unten). FEM: 81 °C Maximum. Plausibel.
@@ -185,7 +197,7 @@ Heizung war schon eingeplant. Das CAD-Modell ist noch nicht angepasst.
 |---|---|
 | `fem/thermik/geometrie.py` | Halbmodell, Varianten `unten` und `spalt`, schreibt die STEP-Dateien |
 | `fem/thermik/wanne.yaml` | Konfiguration (Grundfall Sommer, ohne Schild); Varianten über `--set` |
-| `fem/thermik/rechnen.sh` | alle 46 Läufe mit Namen und `--set`-Parametern |
-| `fem/thermik/auswertung.py`, `bilanz.py`, `bilder.py` | Bauteiltemperaturen, unabhängige Energiebilanz, Diagramm |
+| `fem/thermik/rechnen.sh` | alle 54 Läufe mit Namen und `--set`-Parametern |
+| `fem/thermik/auswertung.py`, `bilder.py` | Bauteiltemperaturen, Diagramm |
 | `fem/materials/` | neue Platzhalter-Werkstoffe (auch in `sim-toolchain/materials/` eingetragen) |
 | `ergebnisse/thermik_wanne.png` | Temperaturfeld im Schnitt und Akkutemperaturen aller Sommervarianten |

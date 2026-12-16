@@ -13,7 +13,9 @@ FARBE = [("Solarmodul", "#1f3b73"), ("Plattentraeger", "#c9c9c9"), ("Stuetzbuege
          ("Sinterkuppel", "#1a1a1a"), ("Membran", "#00bcd4"), ("Kapsel", "#ff9896"), ("Kuppeltraeger", "#ff9896"),
          ("Vergussdeckel", "#ff9896"), ("Firstkappe", "#ff9896"), ("Klammer", "#ff9896"), ("Schelle", "#ff9896"),
          ("Nordschild", "#9467bd"), ("Schildhalter", "#7f6aa0"), ("Wannendichtung", "#000000"),
-         ("Druckausgleich", "#00bcd4"), ("Elektronikwanne", "#2ca02c"), ("Akku", "#8c564b"),
+         ("Druckausgleich", "#00bcd4"), ("Elektronikwanne", "#2ca02c"), ("Wannendeckel", "#5fbf5f"),
+         ("Haltedom", "#5fbf5f"), ("Reflexfolie", "#b0b0b0"), ("Daemmung", "#f2d64b"), ("Akkuunterlage", "#f2d64b"),
+         ("Heizfolie", "#ff7f0e"), ("NTC", "#e377c2"), ("Akku", "#8c564b"),
          ("", "#17becf")]
 
 
@@ -64,4 +66,40 @@ fig.legend(handles=[Patch(color=c, label=k or "Elektronik (Platine, Bauteile)") 
 fig.suptitle("Klapp-Knoten: Platte 500 x 500 mm, Stuetzbuegel 520 mm, 6 Kapseln mit Sinterkuppel (Oeffnung nach unten), Nordschild (violett)")
 fig.tight_layout(rect=(0, 0.05, 1, 0.97))
 fig.savefig(os.path.join(D, "klappknoten.png"), dpi=110)
+
+
+# ---------------- Schnitt durch die Elektronikwanne (plattenlokal, quer zur Achse durch den Akku)
+def schnitt(teile, x_s, fenster):
+    """Schnitt bei x = x_s in plattenlokalen Koordinaten (y entlang der Platte, z Normale), gefuellte Flaechen."""
+    S = np.sqrt(0.5)
+    H = 500 * S + 6 * S
+    fig2, ax = plt.subplots(figsize=(13, 6.5))
+    scheibe = cq.Solid.makeBox(0.2, 2000, 2000, cq.Vector(x_s - 0.1, -1000, -1000))
+    for n, s_ in teile:
+        lok = s_.translate(cq.Vector(0, 0, -H)).rotate(cq.Vector(0, 0, 0), cq.Vector(1, 0, 0), -45)
+        bb = lok.BoundingBox()
+        if bb.xmin > x_s or bb.xmax < x_s or bb.zmin > fenster[3] or bb.zmax < fenster[2] \
+                or bb.ymin > fenster[1] or bb.ymax < fenster[0]:
+            continue
+        cut = lok.intersect(scheibe)
+        for f in cut.Faces():
+            if abs(f.normalAt().x) < 0.99:
+                continue
+            pts = [w.positionAt(t) for w in [f.outerWire()] for t in np.linspace(0, 1, 200)]
+            P = np.array([[p.y, p.z] for p in pts])
+            ax.fill(P[:, 0], P[:, 1], color=farbe(n), ec="k", lw=0.3)
+    ax.set_xlim(fenster[0], fenster[1]); ax.set_ylim(fenster[2], fenster[3]); ax.set_aspect("equal")
+    ax.set_xlabel("entlang der Platte [mm] (0 = First)"); ax.set_ylabel("senkrecht zur Platte [mm] (0 = Plattenoberseite)")
+    return fig2, ax
+
+
+fig2, ax = schnitt(auf, -62.0, (-280, -40, -90, 15))
+for txt, (y, z) in {"Solarmodul": (-150, 7), "Plattentraeger": (-275, -3), "Luftspalt 20 mm, rundum offen": (-150, -14),
+                    "Reflexfolie + Wannendeckel": (-243, -25), "PE-Schaum 7 mm": (-200, -33),
+                    "Platine": (-150, -45), "Akku 3 x 18650 im Halter": (-205, -57), "Heizfolie (orange), Schaum 5 mm": (-170, -68),
+                    "Druckausgleich ePTFE": (-243, -84)}.items():
+    ax.annotate(txt, (y, z), fontsize=8, ha="left", va="center", bbox=dict(fc="white", ec="none", alpha=0.7, pad=1))
+ax.set_title("Elektronikwanne hinterlueftet: Schnitt quer zur Scharnierachse bei x = -62 mm (durch den Akku)", fontsize=10)
+fig2.tight_layout()
+fig2.savefig(os.path.join(D, "wanne_schnitt.png"), dpi=130)
 print("ok")

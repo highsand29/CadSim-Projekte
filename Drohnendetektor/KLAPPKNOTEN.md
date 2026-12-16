@@ -15,9 +15,9 @@ Klappmechanismus, Solarmodul, Mikrofonen, Elektronik, Akku und LoRa-Antenne.
 - **Bodenreflexion:** Auf Wiese ist sie unkritisch. Auf hartem Boden (Asphalt, Beton) verdoppelt sie den Elevationsfehler
   am Horizont, wenn die Auswertung den Boden nicht kennt. Das Gerät sollte deshalb ein Bodenmodell verwenden und die Bodenart
   bei der Einrichtung abfragen oder selbst messen.
-- **Wetterschutz der Elektronik:** abgedichtete Wanne mit Druckausgleich unter der Platte; dazu optional ein
+- **Wetterschutz der Elektronik:** abgedichtete Wanne mit Druckausgleich, mit 20 mm Luftspalt unter der Platte (hinterlüftet, `THERMIK.md`); dazu optional ein
   Nordschild zwischen den Bügelrohren (Abschnitt 3).
-- **CAD-Modell:** `cad/klappknoten.step` (aufgeklappt, 90 Körper) und `cad/klappknoten_zu.step` (Transportzustand),
+- **CAD-Modell:** `cad/klappknoten.step` (aufgeklappt, 101 Körper) und `cad/klappknoten_zu.step` (Transportzustand),
   erzeugt mit `cad/klappknoten.py` (CadQuery). Die Toolchain-Prüfung `step_check` meldet in beiden Zuständen einen
   zusammenhängenden Aufbau ohne Durchdringungen. Bild: `cad/klappknoten.png`.
 
@@ -94,13 +94,14 @@ Bilder mit `python render.py`.
 | Firstkappen M1/M2 | Ø24 × 40 auf den Achsenden, sichern die Achse; Konsole, an der die Kapsel M1/M2 senkrecht hängt | Kabel durch die hohle Achse zum mittleren Auge und in die Wanne |
 | Kapseln M3/M4 | Kapsel C an einer Klammer über die Plattenseitenkante, Achse 13 mm neben der Kante, Kuppelspitze 12 cm über Boden | beim Zuklappen 15 mm Abstand zum Bügelrohr; Kabel in einer Rinne an der Plattenunterseite zur Wanne |
 | Kapseln M5/M6 | Kapsel C an einer Schelle außen am Bügelrohr, Kuppelspitze 12 cm über Boden | Kabel durch das Rohr zum Scharnier, dort Schlaufe (biegt sich beim Klappen) und in die Wanne |
-| Elektronikwanne | 240 × 200 × 45 mm unter der Platte, oben im Dreieck, mit umlaufender Dichtung (2 mm) gegen die Platte und Druckausgleichselement im Boden | Platine auf 4 Abstandsbolzen; STM32U5, SX1262, ESP32-C3, MPPT-Lader; 3 × LiFePO4 18650 im Halter; Prüf-Lautsprecher (Piezo) über einem Schallloch im Boden |
+| Elektronikwanne | 240 × 200 × 45 mm, oben im Dreieck, **hinterlüftet**: eigener Deckel (3 mm, oben Reflexfolie), hängt an 4 Haltedomen Ø12 mit 20 mm offenem Luftspalt unter der Platte; Dichtung (2 mm) zwischen Wanne und Deckel; 7 mm PE-Schaum unter dem Deckel; Druckausgleichselement im Boden | Auslegung in `THERMIK.md`. Platine auf 4 Abstandsbolzen, Bauteile zum Deckel hin; STM32U5, SX1262, ESP32-C3, MPPT-Lader; 3 × LiFePO4 18650 im Halter auf 5 mm Schaumunterlage mit Heizfolie (1–2 W) und zwei NTC an den Zellenden; Prüf-Lautsprecher (Piezo) über einem Schallloch im Boden. Spalt mit Insektengitter (nicht modelliert) |
 | LoRa-Antenne | senkrechtes Radom Ø12 × 120 mm auf dem mittleren Scharnierauge, Spitze 49 cm über Boden | höchster Punkt = beste Funkreichweite, rundstrahlend; steckbar für den Transport; Vogelabweiser vorsehen |
 | Nordschild (optional) | Hohlkammerplatte PP 480 × 340 × 3 mm zwischen den Bügelrohren, 65 mm nach innen versetzt, 4 Halter | Abschnitt 3; beim Zuklappen liegt es 65 mm über dem Solarmodul und schützt das Glas |
 | Erdanker | 2 unter der Fußtraverse, 2 durch Bohrungen nahe der Plattenunterkante | Wind von Süden hebt die 45°-Platte an: bei 25 m/s etwa 100 N gegen ca. 25 N Eigengewicht |
 
 **Maße:** aufgeklappt 700 × 750 × 490 mm (B × T × H, ohne Erdanker), First 358 mm hoch.
-Zugeklappt etwa 700 × 520 × 125 mm (ohne Antenne; ohne Nordschild ca. 90 mm), Masse geschätzt 2,7–3,2 kg.
+Zugeklappt etwa 700 × 540 × 150 mm (ohne Antenne; ohne Nordschild ca. 115 mm; die hinterlüftete Wanne kostet 23 mm),
+Masse geschätzt 2,8–3,3 kg. Schnitt durch die Wanne: `cad/wanne_schnitt.png`.
 
 **Mikrofonpositionen** (Mitte MEMS-Mikrofon, mm; bisherige Werte in Klammern):
 
@@ -150,10 +151,11 @@ M1 und M2 sind 68 cm voneinander entfernt und liegen am höchsten, also am weite
    - Die Platte ist das Dach: kein direkter Regen, keine Sonne, kein Schnee auf der Wanne.
    - Die Wanne liegt oben im Dreieck, weit weg vom Boden, von Spritzwasser und von Schneeverwehungen.
 5. **Hitze ist das größere Risiko als Wasser.**
-   - Das Solarmodul wird im Sommer 60–70 °C warm, direkt über der Wanne.
-   - LiFePO4 darf nur bis etwa 45–55 °C geladen werden.
-   - Deshalb Luftspalt oder Dämmlage zwischen Platte und Akku, Akku am Wannenboden (wie im Modell).
-   - Die Temperaturen sollten mit der FEM-Toolchain gerechnet werden (offener Punkt 6).
+   - Das Solarmodul wird im Sommer 70–90 °C warm, direkt über der Wanne.
+   - LiFePO4 darf nur bis etwa 45 °C geladen werden.
+   - Gerechnet in `THERMIK.md`: Wanne direkt an der Platte bis 61 °C, Dämmlage allein reicht nicht. Deshalb hängt die
+     Wanne jetzt mit 20 mm Luftspalt und reflektierendem Deckel unter der Platte (Akku 42 °C); im Winter heizt eine
+     Heizfolie den Akku vor dem Laden.
 
 ### Nordschild zwischen den Bügelrohren (dein Vorschlag)
 
@@ -173,7 +175,7 @@ findet in beiden Zuständen keine Durchdringung.
 | − Klappern, Eigenschwingungen | Eine dünne Platte schwingt im Wind bei einigen 10 Hz und kann über die Rohre zu M5/M6 übertragen werden. Deshalb Hohlkammer- oder Wellplatte (steif, leicht), Halter mit Gummipuffern |
 | − Tiere | ein geschützter, halbdunkler Raum lockt Wespen und Mäuse an. Die offenen Stirnseiten und Lücken machen ihn heller und zugiger; an der Wanne keine Spalten und Vorsprünge |
 | − Akustik | M3–M6 liegen außerhalb des Schilds (Schild ±240 mm, Kapseln bei ±263 und ±323 mm). Schall aus Norden erreicht sie frei; die Beugung am größeren Körper ist nicht gerechnet |
-| − Transport | zugeklappt 125 statt ca. 90 mm dick |
+| − Transport | zugeklappt 150 statt ca. 115 mm dick |
 | Kosten | Hohlkammerplatte PP gestanzt + 4 Halter: ca. 2–3 €, ca. 0,15 kg |
 
 **Empfehlung:**
@@ -194,6 +196,7 @@ findet in beiden Zuständen keine Durchdringung.
 6. **Thermik:** gerechnet in `THERMIK.md`. Ergebnis: Die Wanne direkt unter dem Modul wird im Sommer zu heiß
    (Akku bis 61 °C). Die Wanne bekommt deshalb einen eigenen, reflektierenden Deckel und hängt mit 20 mm Luftspalt
    unter der Platte (Akku 42 °C); dazu 1–2 W Akkuheizung aus Solarüberschuss für das Laden bei Frost.
-   **CAD-Modell noch anpassen.**
+   Im CAD-Modell umgesetzt. Offen: Haltedome und Kabeldurchführung Platte → Deckel konstruieren, Insektengitter
+   am Spalt, Messung am Muster (Abschnitt 6 in `THERMIK.md`).
 7. **Nordschild:** Eigenfrequenz und Befestigung, Windlast auf die Erdanker.
 8. **Kapselhalter** (Klammer, Schelle, Konsole) spritzgussgerecht konstruieren; Kabeldurchführungen dicht.

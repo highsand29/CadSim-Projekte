@@ -10,15 +10,17 @@ Aufbau
   Oeffnungswinkel am First dadurch ca. 93 Grad.
 - Scharnierachse D8 (Edelstahl) durch alle Augen; Firstkappen auf den Achsenden sichern die Achse und tragen M1/M2.
 - Spreizbaender (je Seite, Edelstahl 20 x 15, real zweiteilig mit Knickgelenk) halten den Oeffnungswinkel.
-- Elektronikwanne 240 x 200 x 45 unter der Platte (oberer Bereich, vor Regen und Schnee geschuetzt), darin
-  Hauptplatine mit STM32U5, SX1262, ESP32-C3, 3 x LiFePO4 18650, Pruef-Lautsprecher (Piezo) ueber Schallloch.
+- Elektronikwanne 240 x 200 x 45 mit eigenem Deckel, hinterlueftet 20 mm unter der Platte an 4 Haltedomen
+  (oberer Bereich, vor Regen und Schnee geschuetzt; Deckel mit Reflexfolie, darunter 7 mm PE-Schaum), darin
+  Hauptplatine mit STM32U5, SX1262, ESP32-C3, 3 x LiFePO4 18650 auf Schaumunterlage mit Heizfolie und 2 NTC,
+  Pruef-Lautsprecher (Piezo) ueber Schallloch. Auslegung: THERMIK.md.
 - LoRa-Antenne: senkrechtes Radom D12 x 120 auf dem mittleren Scharnierauge (hoechster Punkt, Rundstrahler),
   steckbar zum Transport.
 - 6 Mikrofonkapseln nach KAPSELN.md, Konzept C (Sinterkuppel aus russstabilisiertem, grobporigem PE, ePTFE-Membran,
   Infineon IM72D128VV01), alle senkrecht mit der Schalloeffnung nach unten, Geometrie aus kapseln.py:
   M1/M2 unter den Firstkappen (Achsenden), M3/M4 an Klammern ueber den Plattenseitenkanten,
   M5/M6 an Schellen aussen an den Buegelrohren; M3-M6 so hoch, dass die Kuppelspitze Z_PORT ueber dem Boden liegt.
-- Wetterschutz Elektronik: Wanne mit umlaufender Dichtung gegen die Platte, Druckausgleichselement (ePTFE) im
+- Wetterschutz Elektronik: Wanne mit umlaufender Dichtung gegen den eigenen Deckel, Druckausgleichselement (ePTFE) im
   Wannenboden; optional (NORDSCHILD) eine Kunststoffplatte zwischen den Buegelrohren, nach innen versetzt, so dass
   sie beim Zuklappen unter Platte und Wanne liegt.
 - 2 Erdanker unter der Fusstraverse, 2 durch Bohrungen nahe der Plattenunterkante (Abheben bei Suedwind).
@@ -48,6 +50,7 @@ NORDSCHILD = "--ohne-schild" not in sys.argv
 SCHILD = (240.0, 90.0, 430.0, 65.0, 3.0)  # halbe Breite, Beginn/Ende entlang Buegel, Versatz nach innen, Dicke
 MODUL = (340.0, 250.0, 3.2, 40.0)  # Breite, Laenge, Dicke, Abstand vom First (Annahme 10 Wp)
 WANNE = (240.0, 200.0, 45.0, 60.0, 3.0)  # Breite, Laenge, Tiefe, Abstand vom First, Wand (Annahme)
+SPALT = 20.0      # Hinterlueftungsspalt Platte -> Wannendeckel (THERMIK.md)
 ZU = "--zu" in sys.argv
 
 S = np.sqrt(0.5)
@@ -100,39 +103,61 @@ teile["Plattentraeger"] = platte_lok(pl.clean())
 b, l, t, a = MODUL
 teile["Solarmodul"] = platte_lok(cq.Solid.makeBox(b, l, t, V(-b / 2, -a - l, 0)))
 
-# ---------------- Elektronikwanne (offen zur Platte), Inhalt
+# ---------------- Elektronikwanne: eigene, dichte Einheit mit Deckel, hinterlueftet (THERMIK.md)
+# Die Wanne haengt an 4 Domen mit SPALT Luft unter der Platte (Spalt rundum offen, Kaminzug entlang der Platte);
+# Deckeloberseite mit Reflexfolie (niedrige Emission), unter dem Deckel 7 mm PE-Schaum. Akku auf 5 mm
+# Schaumunterlage mit Heizfolie (1-2 W aus Solarueberschuss, Ladefreigabe ab +2 Grad an der kaeltesten Zelle).
 wb, wl, wt, wa, ww = WANNE
-z0 = -T_PL - wt
-T_DI = 2.0                                     # umlaufende Dichtung (EPDM/Silikon) zwischen Wanne und Platte
-wanne = cq.Solid.makeBox(wb, wl, wt - T_DI, V(-wb / 2, -wa - wl, z0))
-wanne = wanne.cut(cq.Solid.makeBox(wb - 2 * ww, wl - 2 * ww, wt, V(-wb / 2 + ww, -wa - wl + ww, z0 + ww)))
-rahmen = cq.Solid.makeBox(wb, wl, T_DI, V(-wb / 2, -wa - wl, -T_PL - T_DI))
-rahmen = rahmen.cut(cq.Solid.makeBox(wb - 2 * ww, wl - 2 * ww, T_DI + 1, V(-wb / 2 + ww, -wa - wl + ww, -T_PL - T_DI - 0.5)))
+T_DI = 2.0                                     # umlaufende Dichtung (EPDM/Silikon) zwischen Wanne und Deckel
+T_DE = 3.0                                     # Wannendeckel
+z_de = -T_PL - SPALT                           # Deckeloberseite
+z_di = z_de - T_DE                             # Deckelunterseite = Dichtung oben
+z0 = z_di - wt                                 # Wannenboden aussen (Tiefe wt unter dem Deckel)
+y0w = -wa - wl
+teile["Reflexfolie"] = platte_lok(cq.Solid.makeBox(wb - 10, wl - 10, 0.5, V(-wb / 2 + 5, y0w + 5, z_de)))
+teile["Wannendeckel"] = platte_lok(cq.Solid.makeBox(wb, wl, T_DE, V(-wb / 2, y0w, z_di)))
+for k, (sx, sy) in enumerate([(-1, 0), (1, 0), (-1, 1), (1, 1)]):     # Haltedome (Schraubdome) Platte -> Deckel
+    x, y = sx * (wb / 2 - 15), y0w + 15 + sy * (wl - 30)
+    teile[f"Haltedom_{k+1}"] = platte_lok(cq.Solid.makeCylinder(6, SPALT - 0.5, V(x, y, z_de + 0.5), V(0, 0, 1)))
+rahmen = cq.Solid.makeBox(wb, wl, T_DI, V(-wb / 2, y0w, z_di - T_DI))
+rahmen = rahmen.cut(cq.Solid.makeBox(wb - 2 * ww, wl - 2 * ww, T_DI + 1, V(-wb / 2 + ww, y0w + ww, z_di - T_DI - 0.5)))
 teile["Wannendichtung"] = platte_lok(rahmen)
+teile["Daemmung_PE_Schaum"] = platte_lok(cq.Solid.makeBox(wb - 2 * ww, wl - 2 * ww, 7.0,
+                                                          V(-wb / 2 + ww, y0w + ww, z_di - 7.0)))
+wanne = cq.Solid.makeBox(wb, wl, wt - T_DI, V(-wb / 2, y0w, z0))
+wanne = wanne.cut(cq.Solid.makeBox(wb - 2 * ww, wl - 2 * ww, wt, V(-wb / 2 + ww, y0w + ww, z0 + ww)))
 # Druckausgleichselement (ePTFE, z. B. Schraubelement M12) im Wannenboden, an der tiefsten Stelle (Kondensat)
-dae = cq.Solid.makeCylinder(7, 6, V(-60, -wa - wl + 25, z0 - 6), V(0, 0, 1))
+dae = cq.Solid.makeCylinder(7, 6, V(-60, y0w + 25, z0 - 6), V(0, 0, 1))
 teile["Druckausgleich_ePTFE"] = platte_lok(dae)
-wanne = wanne.cut(cq.Solid.makeCylinder(3, ww + 1, V(60, -wa - wl + 60, z0 - 0.5), V(0, 0, 1)))  # Schallloch
+wanne = wanne.cut(cq.Solid.makeCylinder(3, ww + 1, V(60, y0w + 60, z0 - 0.5), V(0, 0, 1)))  # Schallloch
 teile["Elektronikwanne"] = platte_lok(wanne)
 zb = z0 + ww                                   # Innenboden
-yb = -wa - wl + ww
-pcb = cq.Solid.makeBox(wb - 20, wl - 20, 1.6, V(-wb / 2 + 10, yb + 7, -T_PL - 14 - 1.6))
+yb = y0w + ww
+zo = z_di - 7.0 - 7.0                          # Platinenoberseite (Bauteile zum Deckel hin, 7 mm unter dem Schaum)
+pcb = cq.Solid.makeBox(wb - 20, wl - 20, 1.6, V(-wb / 2 + 10, yb + 7, zo - 1.6))
 teile["Hauptplatine"] = platte_lok(pcb)
 for k, (x, y) in enumerate([(-wb / 2 + 15, yb + 12), (wb / 2 - 15, yb + 12), (-wb / 2 + 15, yb + wl - 2 * ww - 12),
                             (wb / 2 - 15, yb + wl - 2 * ww - 12)]):
-    teile[f"Abstandsbolzen_{k+1}"] = platte_lok(cq.Solid.makeCylinder(3, (-T_PL - 14 - 1.6) - zb, V(x, y, zb), V(0, 0, 1)))
-zo = -T_PL - 14                                # Platinenoberseite (zur Platte hin)
+    teile[f"Abstandsbolzen_{k+1}"] = platte_lok(cq.Solid.makeCylinder(3, (zo - 1.6) - zb, V(x, y, zb), V(0, 0, 1)))
 for name, (x, y, dx, dy, dz) in {"STM32U5": (-30, yb + 90, 12, 12, 1.6), "SX1262_LoRa": (25, yb + 90, 10, 10, 1.2),
                                   "ESP32C3_Modul": (-60, yb + 150, 18, 13, 3.0), "MPPT_Lader": (40, yb + 150, 8, 8, 1.2)}.items():
     teile[name] = platte_lok(cq.Solid.makeBox(dx, dy, dz, V(x, y, zo)))
-akkus = [cq.Solid.makeCylinder(9.2, 65, V(-95, yb + 25 + 22 * k, zb + 9.2), V(1, 0, 0)) for k in range(3)]
-halter = cq.Solid.makeBox(55, 3 * 22, 9.2, V(-90, yb + 25 - 11, zb))
+T_UL = 5.0                                     # Schaumunterlage unter dem Akku
+T_HF = 0.3                                     # Heizfolie (Polyimid) zwischen Unterlage und Akkuhalter
+teile["Akkuunterlage_Schaum"] = platte_lok(cq.Solid.makeBox(61, 3 * 22 + 6, T_UL, V(-93, yb + 25 - 14, zb)))
+teile["Heizfolie"] = platte_lok(cq.Solid.makeBox(55, 3 * 22, T_HF, V(-90, yb + 25 - 11, zb + T_UL)))
+za = zb + T_UL + T_HF
+akkus = [cq.Solid.makeCylinder(9.2, 65, V(-95, yb + 25 + 22 * k, za + 9.2), V(1, 0, 0)) for k in range(3)]
+halter = cq.Solid.makeBox(55, 3 * 22, 9.2, V(-90, yb + 25 - 11, za))
 for a_ in akkus:
     halter = halter.cut(a_)
 teile["Akkuhalter"] = platte_lok(halter)
 for k, a_ in enumerate(akkus):
     teile[f"Akku_LiFePO4_18650_{k+1}"] = platte_lok(a_)
-teile["Pruef_Lautsprecher"] = platte_lok(cq.Solid.makeCylinder(13.5, 2.5, V(60, -wa - wl + 60, zb), V(0, 0, 1)))
+# NTC an den Zellenden: kaelteste Zelle (wannenbodennah, Ladefreigabe) und waermste (Ladesperre ueber 45 Grad)
+for nm, k in (("NTC_Zelle_kalt", 0), ("NTC_Zelle_warm", 2)):
+    teile[nm] = platte_lok(cq.Solid.makeBox(4, 3, 3, V(-99, yb + 25 + 22 * k - 1.5, za + 9.2 - 1.5)))
+teile["Pruef_Lautsprecher"] = platte_lok(cq.Solid.makeCylinder(13.5, 2.5, V(60, y0w + 60, zb), V(0, 0, 1)))
 
 # ---------------- Scharnierachse
 teile["Scharnierachse"] = zyl_x(R_ACHSE, -X_ACHSE, X_ACHSE, 0, H)
