@@ -1,0 +1,8 @@
+ 0 Kapselkoerper
+ 1 Membran_ePTFE
+ 2 Dichtung
+ 3 Mikrofonplatine
+ 4 MEMS_Mikrofon
+ 5 Kabel
+ 6 Vergussdeckel
+ 7 Lochkappe

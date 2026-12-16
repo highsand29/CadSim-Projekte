@@ -72,6 +72,7 @@ hart: Reflexionsfaktor 0,95; SNR −10 dB, n = 60, Median in Grad):
 
 **Was nicht gerechnet ist:** Windgeräusch an den Kapseln und an der Platte. In Bodennähe ist der Wind schwächer;
 die Firstkappen stehen aber in der Strömung über der Kante. Windschutz (offenporiger Schaum oder Gewebe) vorsehen.
+Ausführung der Kapseln: siehe `KAPSELN.md` (Empfehlung: Sinterkuppel aus grobem PE, Öffnung nach unten).
 
 ## 2. CAD-Modell (`cad/klappknoten.py`)
 
