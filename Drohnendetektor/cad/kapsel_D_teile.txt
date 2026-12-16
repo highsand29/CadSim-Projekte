@@ -1,0 +1,12 @@
+ 0 Rohreinsatz
+ 1 O_Ring_1
+ 2 O_Ring_2
+ 3 Membran_ePTFE
+ 4 Dichtung
+ 5 Mikrofonplatine
+ 6 MEMS_Mikrofon
+ 7 Verguss
+ 8 Sinterstopfen
+ 9 O_Ring_Stopfen
+10 Rohrstueck
+11 Tropfring

@@ -4,6 +4,7 @@ Kette von aussen nach innen in (Druck p, Volumenfluss U), ABCD-Matrizen:
   A: 7 Loecher D0,8 (Rohrmodell nach Stinson/Zwikker-Kosten + Muendungskorrektur) -> Vorkammer -> Membran -> Rueckraum
   B: Gitter || Seitenfenster -> Netzschaum (5 Scheiben, Darcy-Widerstand + Porenvolumen) -> Vorkammer -> Membran -> Rueckraum
   C: Sinterkuppel (Darcy-Widerstand, Porenvolumen) -> Vorkammer (Kuppel) -> Membran -> Rueckraum
+  D: Rohrkapsel, Sinterstopfen D10 in der Rohrwand (wie C, kleinere Flaeche, Vorkammer im Stopfen)
 Rueckraum: Kanal D1 in der Stirnwand, Loch in Dichtung und Platine, 1 mm3 Vorvolumen im MEMS (Annahme). Ausgang offen
 (Mikrofon = reine Nachgiebigkeit) -> H = p_mic / p_aussen = 1 / A_gesamt.
 
@@ -134,7 +135,8 @@ def kette(konzept, fall, streu=1.0):
         k += poroes(sig, b["schaum_dicke_mm"] * 1e-3, A, phi)
         k.append(nachgiebig(b["V_vorkammer_mm3"] * 1e-9))
     else:
-        c = KW["kapsel_C"]; pore = 30 if konzept == "C_fein" else 100
+        c = KW["kapsel_D" if konzept.startswith("D") else "kapsel_C"]
+        pore = {"C_fein": 30, "C_grob": 100, "D_grob": 100, "D_sehrgrob": 150}[konzept]
         sig = sinter_sigma(pore) * streu
         A = c["A_sinter_mm2"] * 1e-6 * {"trocken": 1.0, "nass": 0.5, "eis": 0.1}[fall]
         k += poroes(sig * (1.5 if fall == "nass" else 1), c["sinter_dicke_mm"] * 1e-3, A, 0.40, n=2)
@@ -147,14 +149,15 @@ def gruppenlaufzeit(H):
     return -np.gradient(ph, W)
 
 
-KONZEPTE = [("A", "A Lochkappe"), ("B", "B Schaum"), ("C_fein", "C Sinter 30 um"), ("C_grob", "C Sinter 100 um")]
+KONZEPTE = [("A", "A Lochkappe"), ("B", "B Schaum"), ("C_fein", "C Sinter 30 um"), ("C_grob", "C Sinter 100 um"),
+            ("D_grob", "D Rohr, Sinter 100 um"), ("D_sehrgrob", "D Rohr, Sinter 150 um")]
 FAELLE = [("trocken", "-"), ("nass", "--"), ("eis", ":")]
 
 
 def main():
     kalibriere_membran()
     print(f"Membransteifigkeit {MEM['s_s']:.3g} Pa/m, Resonanz Membran+Rueckraum siehe Kurve")
-    fig, ax = plt.subplots(2, 4, figsize=(17, 7.5), sharex=True)
+    fig, ax = plt.subplots(2, len(KONZEPTE), figsize=(4.2 * len(KONZEPTE), 7.5), sharex=True)
     zeilen = []
     fi = {f: np.argmin(abs(F - f)) for f in (300, 1000, 3000, 6000)}
     for j, (k, name) in enumerate(KONZEPTE):

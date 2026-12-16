@@ -16,17 +16,19 @@ Aufbau
   Pruef-Lautsprecher (Piezo) ueber Schallloch. Auslegung: THERMIK.md.
 - LoRa-Antenne: senkrechtes Radom D12 x 120 auf dem mittleren Scharnierauge (hoechster Punkt, Rundstrahler),
   steckbar zum Transport.
-- 6 Mikrofonkapseln nach KAPSELN.md, Konzept C (Sinterkuppel aus russstabilisiertem, grobporigem PE, ePTFE-Membran,
-  Infineon IM72D128VV01), alle senkrecht mit der Schalloeffnung nach unten, Geometrie aus kapseln.py:
-  M1/M2 unter den Firstkappen (Achsenden), M3/M4 an Klammern ueber den Plattenseitenkanten,
-  M5/M6 an Schellen aussen an den Buegelrohren; M3-M6 so hoch, dass die Kuppelspitze Z_PORT ueber dem Boden liegt.
+- 6 Rohrkapseln nach KAPSELN.md, Konzept D (Einsatz mit O-Ringen im Rahmenrohr, ePTFE-Membran, Infineon
+  IM72D128VV01; aussen sichtbar nur ein Sinterstopfen D10 aus russstabilisiertem PE, 150 um, 1,5 mm Ueberstand),
+  Oeffnung PHI_KAP = 40 Grad aus der untersten Rohrlinie gedreht, Geometrie aus kapseln.rohrkapsel:
+  M1/M2 in den Firstkappen (Hohlkappe D24 auf den Achsenden, Endstopfen), M3/M4 in Kapselstutzen D20 an den
+  Plattenseitenkanten (an die Platte angeformt), M5/M6 in den Buegelrohren mit Tropfring darueber;
+  M3-M6 so hoch, dass die Stopfenspitze Z_PORT ueber dem Boden liegt.
 - Wetterschutz Elektronik: Wanne mit umlaufender Dichtung gegen den eigenen Deckel, Druckausgleichselement (ePTFE) im
-  Wannenboden; optional (NORDSCHILD) eine Kunststoffplatte zwischen den Buegelrohren, nach innen versetzt, so dass
-  sie beim Zuklappen unter Platte und Wanne liegt.
+  Wannenboden; Regenblende (SCHILD) zwischen den Buegelrohren oben am Buegel (s 15-180 mm, Rohrebene), liegt
+  zugeklappt ueber dem Solarmodul; --grosses-schild: bisheriges grosses Nordschild (s 90-430, 65 mm nach innen).
 - 2 Erdanker unter der Fusstraverse, 2 durch Bohrungen nahe der Plattenunterkante (Abheben bei Suedwind).
 Vereinfachungen: Platte voll statt verrippt (real ca. 0,6 kg statt 1,6 kg), Spreizbaender als Block,
-keine Kabel (Kapselkabel laufen real durch Klammer, Rohr bzw. hohle Achse), Kapseln ohne Kabelstueck.
-Aufruf: python klappknoten.py [--zu] [--ohne-schild]  (--zu: Transportzustand, ohne Antenne/Anker/Spreizbaender)"""
+keine Kabel (Kapselkabel laufen real durch Rohr, Stutzen bzw. hohle Achse), Kapseln ohne Kabelstueck.
+Aufruf: python klappknoten.py [--zu] [--ohne-schild | --grosses-schild]  (--zu: Transportzustand, ohne Antenne/Anker/Spreizbaender)"""
 import sys, os
 import numpy as np
 import cadquery as cq
@@ -47,7 +49,10 @@ X_ACHSE = 310.0   # halbe Achslaenge
 Z_PORT = 120.0    # Hoehe der Kuppelspitze M3-M6 ueber Boden (Ergebnis mikrofone_klapp.py: ca. 12 cm)
 X_KP = 263.0      # Kapselachse M3/M4 (neben der Plattenkante, Kuppel r = 12 -> 251..275)
 NORDSCHILD = "--ohne-schild" not in sys.argv
-SCHILD = (240.0, 90.0, 430.0, 65.0, 3.0)  # halbe Breite, Beginn/Ende entlang Buegel, Versatz nach innen, Dicke
+# halbe Breite, Beginn/Ende entlang Buegel ab Achse, Versatz nach innen (Rohrachse -> Platte), Dicke.
+# Standard: kleine Regenblende in der Rohrebene oben am Buegel (sim/schlagregen.py: haelt 80-100 % des Schlagregens
+# von Norden von der Wanne ab); --grosses-schild: bisheriges grosses Nordschild (schuetzt die Wanne kaum vor Regen)
+SCHILD = (240.0, 90.0, 430.0, 65.0, 3.0) if "--grosses-schild" in sys.argv else (240.0, 15.0, 180.0, 12.0, 3.0)
 MODUL = (340.0, 250.0, 3.2, 40.0)  # Breite, Laenge, Dicke, Abstand vom First (Annahme 10 Wp)
 WANNE = (240.0, 200.0, 45.0, 60.0, 3.0)  # Breite, Laenge, Tiefe, Abstand vom First, Wand (Annahme)
 SPALT = 20.0      # Hinterlueftungsspalt Platte -> Wannendeckel (THERMIK.md)
@@ -180,41 +185,76 @@ bu = bu.cut(zyl_x(R_RO - 1.5, -X_BU, X_BU, fuss[0].y, fuss[0].z))
 bu = bu.cut(zyl_x(R_ACHSE, -X_BU - 25, X_BU + 25, 0, H))
 teile["Stuetzbuegel"] = auf_buegel(bu.clean())
 
-# ---------------- Mikrofone: Kapselkonzept C (kapseln.py), senkrecht, Oeffnung nach unten
-KAPSEL_TEILE = {n: t for n, t in kapseln.konzept_c()[0].items() if n != "Kabel"}
-H_KAP = kapseln.H_KO                         # Kapselkoerper 0..16 (lokal), Kuppelspitze bei z = -3,5
+# ---------------- Mikrofone: Rohrkapseln (Konzept D, kapseln.rohrkapsel), im Rahmen integriert
+# Einsatz mit Mikrofon liegt im Rohr, nur der Sinterstopfen D10 schaut 1,5 mm aus einer Bohrung in der Rohrwand.
+# Oeffnung PHI_KAP Grad aus der untersten Rohrlinie gedreht (dort sammelt sich Regenwasser und tropft ab),
+# an den Schraegrohren zusaetzlich ein Tropfring oberhalb.
+PHI_KAP = 40.0
 
 
-def kapsel_c(nm, x, y, z_oben):
-    """Kapsel C mit der Oberseite des Kapselkoerpers bei (x, y, z_oben)."""
-    return {f"{nm}_{n}": t.translate(V(x, y, z_oben - H_KAP)) for n, t in KAPSEL_TEILE.items()}
+def kapsel_d(nm, mitte, achse, oeffnung, r_i, r_a, l_ein, tropfring=False):
+    """Rohrkapsel mit Einsatzmitte 'mitte', Rohrachse 'achse', Oeffnungsrichtung 'oeffnung' (Einheitsvektoren)."""
+    kapseln.L_EIN = l_ein
+    t, _ = kapseln.rohrkapsel(r_i=r_i, r_a=r_a, rohr=False, tropfring=tropfring)
+    loc = cq.Location(cq.Plane(origin=mitte, xDir=achse, normal=-oeffnung))
+    return {f"{nm}_{n}": s.moved(loc) for n, s in t.items()}
 
 
-Z_OBEN = Z_PORT + 3.5 + H_KAP                # Oberseite Kapselkoerper M3-M6
-# M1/M2: Firstkappe auf dem Achsende mit Konsole, Kapsel haengt darunter
+def kippen(unten, seite, phi=PHI_KAP):
+    """Oeffnungsrichtung: von der untersten Rohrlinie 'unten' um phi zur Seite 'seite' gedreht."""
+    return unten * np.cos(np.radians(phi)) + seite * np.sin(np.radians(phi))
+
+
+EX, EY, EZ = V(1, 0, 0), V(0, 1, 0), V(0, 0, 1)
+# M1/M2: Firstkappe = Hohlkappe D24 auf dem Achsende (Wand 2), Einsatz innen, Endstopfen aussen
+R_FK, L_FK = 12.0, 46.0
 for sx, nm in ((1, "M1"), (-1, "M2")):
-    x0, x1 = sorted((sx * X_ACHSE, sx * (X_ACHSE + 40)))
-    kappe = zyl_x(12, x0, x1, 0, H).fuse(cq.Solid.makeBox(24, 24, 12, V(sx * (X_ACHSE + 28) - 12, -12, H - 12)))
+    x0, x1 = sorted((sx * X_ACHSE, sx * (X_ACHSE + L_FK)))
+    kappe = zyl_x(R_FK, x0, x1, 0, H)
+    xi0, xi1 = sorted((sx * (X_ACHSE + 4), sx * (X_ACHSE + L_FK)))
+    kappe = kappe.cut(zyl_x(R_FK - 2, xi0, xi1 + (1 if sx > 0 else -1), 0, H))
+    xm = sx * (X_ACHSE + 4 + 1 + 17)
+    oe = kippen(-EZ, -EY)
+    kappe = kappe.cut(cq.Solid.makeCylinder(kapseln.R_ST + 0.1, 20, V(xm, 0, H), oe))   # Bohrung D10,2
     teile[f"{nm}_Firstkappe"] = kappe
-    teile.update(kapsel_c(nm, sx * (X_ACHSE + 28), 0, H - 12))
-# M3/M4: Klammer ueber die Plattenseitenkante, Kapsel daneben (beim Zuklappen frei vom Buegelrohr)
+    xe0, xe1 = sorted((sx * (X_ACHSE + L_FK - 4), sx * (X_ACHSE + L_FK)))
+    teile[f"{nm}_Endstopfen"] = zyl_x(R_FK - 2, xe0, xe1, 0, H)
+    teile.update(kapsel_d(nm, V(xm, 0, H), EX * sx, oe, R_FK - 2, R_FK, 34.0))
+# M3/M4: Kapselstutzen D20 an der Plattenseitenkante (an die Platte angeformt), Achse x, Oeffnung nach Sueden-unten
 platte_voll = platte_lok(cq.Solid.makeBox(L_PL, L_PL, T_PL, V(-L_PL / 2, -L_PL, -T_PL)))
-y_k = (Z_OBEN + 15) - H                       # Plattenoberseite liegt dort 15 mm ueber der Kapsel
+oe_p = kippen(-EZ, -EY)
+z_st = Z_PORT - (10.0 + kapseln.UEBER) * oe_p.z    # Stutzenachse so, dass die Kuppelspitze auf Z_PORT liegt
+y_st = (z_st + 10 + 4) + T_PL / S - H           # Plattenunterseite 4 mm ueber dem Stutzen (z = H + y - T_PL/S)
+X_ST = (240.0, 281.0)
 for sx, nm in ((1, "M3"), (-1, "M4")):
-    x0, x1 = sorted((sx * 244, sx * (X_KP + 12)))
-    kl = cq.Solid.makeBox(x1 - x0, 22, 32, V(x0, y_k - 11, Z_OBEN)).cut(platte_voll)
-    teile[f"{nm}_Klammer"] = kl
-    teile.update(kapsel_c(nm, sx * X_KP, y_k, Z_OBEN))
-# M5/M6: Schelle aussen am Buegelrohr, Kapsel daneben
-s_b = (H - (Z_OBEN + 12)) / np.sin(np.radians(BETA))   # Rohrmitte 12 mm ueber der Kapseloberseite
-pc = ACHSE + D_BU * s_b
+    x0, x1 = sorted((sx * X_ST[0], sx * X_ST[1]))
+    st = zyl_x(10, x0, x1, y_st, z_st)
+    steg = cq.Solid.makeBox(x1 - x0, 14, (H + y_st - 7) - z_st, V(x0, y_st - 7, z_st))
+    st = st.fuse(steg).cut(platte_voll)
+    xi0, xi1 = sorted((sx * (X_ST[0] + 5), sx * (X_ST[1] + 1)))
+    st = st.cut(zyl_x(8.5, xi0, xi1, y_st, z_st))
+    xm = sx * (X_ST[0] + 5 + 1 + 15)
+    st = st.cut(cq.Solid.makeCylinder(kapseln.R_ST + 0.1, 20, V(xm, y_st, z_st), oe_p))
+    teile[f"{nm}_Kapselstutzen"] = st.clean()
+    xe0, xe1 = sorted((sx * (X_ST[1] - 3), sx * X_ST[1]))
+    teile[f"{nm}_Endstopfen"] = zyl_x(8.5, xe0, xe1, y_st, z_st)
+    teile.update(kapsel_d(nm, V(xm, y_st, z_st), EX * sx, oe_p, 8.5, 10.0, 30.0))
+# M5/M6: im Buegelrohr, Oeffnung von der untersten Rohrlinie um PHI_KAP nach aussen gedreht, Tropfring darueber
+n_unten = V(0, -np.sin(np.radians(BETA)), -np.cos(np.radians(BETA)))
+BOHRUNGEN_BUEGEL = []
 for sx, nm in ((1, "M5"), (-1, "M6")):
-    x0, x1 = sorted((sx * X_BU, sx * (X_BU + R_RO + 25)))
-    rohr_voll = cq.Solid.makeCylinder(R_RO, L_BU, V(sx * X_BU, 0, H), D_BU)
-    sch = cq.Solid.makeBox(x1 - x0, 22, 26, V(x0, pc.y - 11, Z_OBEN)).cut(rohr_voll)
-    teile[f"{nm}_Schelle"] = auf_buegel(sch)
-    for n, t in kapsel_c(nm, sx * (X_BU + R_RO + 13), pc.y, Z_OBEN).items():
-        teile[n] = auf_buegel(t)
+    oe = kippen(n_unten, EX * sx)
+    s_b = (H - (Z_PORT - (10.0 + kapseln.UEBER) * oe.z)) / np.sin(np.radians(BETA))
+    pm = V(sx * X_BU, 0, H) + D_BU * s_b
+    BOHRUNGEN_BUEGEL.append(cq.Solid.makeCylinder(kapseln.R_ST + 0.1, 20, pm, oe))
+    for n, t in kapsel_d(nm, pm, D_BU, oe, 8.5, 10.0, 44.0, tropfring=True).items():
+        teile[n] = t
+TEILE_BUEGEL = [n for n in teile if n.startswith(("M5_", "M6_"))]
+
+
+teile["Stuetzbuegel"] = auf_buegel(bu.cut(BOHRUNGEN_BUEGEL[0]).cut(BOHRUNGEN_BUEGEL[1]).clean())
+for n in TEILE_BUEGEL:
+    teile[n] = auf_buegel(teile[n])
 
 
 def buegel_lok(shape):
@@ -232,7 +272,7 @@ if NORDSCHILD:
             senk = cq.Solid.makeBox(16, 20, d, V(sx * X_BU - 8, sy, -d)).cut(rohr_lok)
             xa, xb_ = sorted((sx * (hb - 15), sx * (X_BU + 8)))
             quer = cq.Solid.makeBox(xb_ - xa, 20, 6, V(xa, sy, -d))
-            teile[f"Schildhalter_{'r' if sx > 0 else 'l'}{k+1}"] = buegel_lok(senk.fuse(quer).clean())
+            teile[f"Schildhalter_{'r' if sx > 0 else 'l'}{k+1}"] = buegel_lok(senk.fuse(quer).cut(rohr_lok).clean())
 
 if not ZU:
     # ---------------- LoRa-Antenne auf dem mittleren Scharnierauge

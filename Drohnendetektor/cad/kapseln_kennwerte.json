@@ -72,6 +72,34 @@
    "Kuppeltraeger": 1484.7
   }
  },
+ "kapsel_D": {
+  "V_vorkammer_mm3": 53.21857955181109,
+  "A_sinter_mm2": 50.40685412684823,
+  "A_sinter_aussen_mm2": 85.60839981032186,
+  "sinter_dicke_mm": 1.5,
+  "durchmesser_mm": 10.0,
+  "rohr_r_innen_mm": 8.5,
+  "rohr_r_aussen_mm": 10.0,
+  "huelle_mm": [
+   64.0,
+   26.0,
+   26.0
+  ],
+  "V_teile_mm3": {
+   "Rohreinsatz": 7600.3,
+   "O_Ring_1": 128.2,
+   "O_Ring_2": 128.2,
+   "Membran_ePTFE": 9.4,
+   "Dichtung": 52.4,
+   "Mikrofonplatine": 105.2,
+   "MEMS_Mikrofon": 9.3,
+   "Verguss": 1167.5,
+   "Sinterstopfen": 264.6,
+   "O_Ring_Stopfen": 20.9,
+   "Rohrstueck": 5462.5,
+   "Tropfring": 867.1
+  }
+ },
  "rueckraum": {
   "kanal": [
    0.5,

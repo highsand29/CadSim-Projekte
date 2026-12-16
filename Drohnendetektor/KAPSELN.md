@@ -1,11 +1,15 @@
-# Mikrofonkapseln: drei Konzepte
+# Mikrofonkapseln: Konzepte A–D
 
-Stand 16.12.2026. Gehört zu `KLAPPKNOTEN.md` (6 Kapseln je Knoten: M1/M2 in den Firstkappen, M3–M6 an Platte und Bügeln).
+Stand 16.12.2026, Konzept D (Rohrkapsel) 16.12.2026. Gehört zu `KLAPPKNOTEN.md` (6 Kapseln je Knoten: M1/M2 in den Firstkappen, M3–M6 an Platte und Bügeln).
+
+**Aktueller Stand: Konzept D, die Rohrkapsel im Rahmen (Abschnitt „Konzept D“ unten).** Die Konzepte A–C sind die
+Vorstufe; der Innenteil (Membran, Dichtung, Platine, MEMS) und der Sinterwerkstoff von C sind in D übernommen.
 
 Dateien:
 - `cad/kapseln.py`: CAD-Modell, Ausgabe `kapsel_A/B/C.step` und `kapseln_kennwerte.json` (Luftvolumina für das Akustikmodell).
 - `cad/kapseln_render.py`: Bilder `kapseln_3d.png` und `kapseln_schnitt.png`.
 - `sim/kapsel_akustik.py`: akustisches Ersatzschaltbild, Ausgabe `ergebnisse/kapsel_akustik.png` und `.md`.
+- Konzept D: `kapseln.rohrkapsel()` in `cad/kapseln.py` → `kapsel_D.step`; Bild `cad/rohrkapsel.png` (`cad/rohrkapsel_render.py`).
 
 ## Ziel
 
@@ -154,6 +158,91 @@ Noten 1 (schlecht) bis 5 (sehr gut), gewichtet nach dem Ziel: robust, wartungsar
    - Taube Kapsel erkennen und aus der Peilung nehmen.
    - Kabel im Rohr führen.
    - Die Firstkappen M1/M2 wegen des Winds eventuell größer ausführen (C mit Ø30–40).
+
+## Konzept D: Rohrkapsel im Rahmen (aktueller Stand)
+
+Ziel (Vorgabe Alex): Kapseln mechanisch und gegen Umwelt besser schützen. Alles liegt im Rohr, außen ist nur eine
+kleine Öffnung zu sehen, aus der die Sinterkappe herausschaut.
+
+![Rohrkapsel](cad/rohrkapsel.png)
+
+**Aufbau** (von außen nach innen):
+1. **Sinterstopfen** Ø10 aus schwarzem, rußstabilisiertem PE-Sinter, außen flache Kuppel mit 1,5 mm Überstand über das Rohr.
+   Er wird **von außen** durch eine Bohrung Ø10,2 in der Rohrwand in den Einsatz gedrückt (Presssitz) und lässt sich
+   ohne Werkzeug tauschen. Ein O-Ring in einer Nut des Stopfens dichtet gegen die Rohrbohrung, damit kein Wasser
+   in den Ringspalt läuft.
+2. **Vorkammer** im Stopfen, Ø4,4 mm, etwa 0,05 cm³. Sie ist nur über den Sinter offen und gegen das Rohrinnere dicht.
+   So koppelt das Mikrofon nicht an die Luftsäule im Rohr (Rohrresonanzen) an.
+3. **ePTFE-Membran** in einer Senkung der Stirnwand; der Rand des Stopfens klemmt sie zusätzlich.
+4. Schallkanal Ø1, Silikondichtung, **Mikrofonplatine** mit IM72D128VV01 (Bottom-Port), darüber Verguss.
+5. **Rohreinsatz** (ASA, Länge 30–44 mm) mit zwei O-Ringen, die den Ringspalt zum Rohr an beiden Enden schließen,
+   und einem Kabelkanal oben. Das Kabel läuft im Rohr weiter.
+
+**Einbau am Klapp-Knoten** (`cad/klappknoten.py`):
+- **M1/M2:** in den Firstkappen. Diese sind jetzt Hohlkappen Ø24 (Wand 2 mm) auf den Achsenden, außen mit Endstopfen.
+- **M3/M4:** in Kapselstutzen Ø20 an den Plattenseitenkanten. Sie sind an die Platte angeformt und ersetzen die Klammern.
+- **M5/M6:** direkt in den Bügelrohren, mit einem EPDM-Tropfring 25 mm oberhalb der Öffnung.
+- **Lage der Öffnung:** 40° aus der untersten Rohrlinie gedreht (M1–M4 nach Süden, M5/M6 nach außen).
+  - Auf der untersten Linie sammelt sich das Regenwasser eines Rohrs und tropft dort ab; ein Stopfen genau dort
+    wäre bei Regen dauernd mit einem Tropfen bedeckt.
+  - Bei 40° läuft nur ein dünner Wasserfilm über den wasserabweisenden Sinter.
+  - Am Schrägrohr läuft das Wasser entlang der untersten Linie abwärts. Der Tropfring lenkt es vorher ab, und die
+    gedrehte Öffnung liegt neben dieser Linie.
+  - Das ist eine Annahme; der Beregnungstest muss sie bestätigen (unten). Die Alternative wäre die Öffnung genau
+    unten mit einer Tropfnase daneben.
+- Stopfenspitze M3–M6 auf 120 mm über Boden (wie bisher), M1/M2 auf 348 mm.
+
+**Akustik** (Ersatzschaltbild wie oben, Stopfen statt Kuppel; frei liegende Sinterfläche 86 mm², wirksam gerechnet
+mit dem Mittel aus Außenfläche und Vorkammerquerschnitt):
+
+| Variante | Zustand | Pegel 1 kHz | Pegel 3 kHz | Laufzeit 300 Hz | Änderung | Peilfehler (0,6 m Basis) | Streuung Fertigung |
+|---|---|---|---|---|---|---|---|
+| C Kuppel Ø24, 100 µm | trocken / nass / Eis | −1,0 / −0,9 / −1,0 dB | −0,6 / +0,4 / −0,6 dB | 4,0 µs | – / 5,8 / 20 µs | – / 0,19 / 0,64° | 0,9 µs |
+| D Stopfen Ø10, 100 µm | trocken / nass / Eis | −1,0 / −0,9 / −1,1 dB | −0,5 / +0,4 / −1,3 dB | 5,3 µs | – / 8,5 / 31 µs | – / 0,28 / 1,02° | 1,3 µs |
+| **D Stopfen Ø10, 150 µm** | trocken / nass / Eis | −1,0 / −0,9 / −0,9 dB | −0,5 / +0,5 / +0,3 dB | **2,9 µs** | – / **4,3 / 15 µs** | – / **0,14 / 0,48°** | 0,6 µs |
+
+(Werte für D mit Vorkammer Ø4,4. Mit Ø7,2, also dünnwandigem Stopfen, waren es bei 100 µm 64 µs bei Eis.
+Die Vorkammer klein zu halten ist deshalb wichtig.)
+
+- **Mit gröberem Sinter (≈ 150 µm) ist D bei der Laufzeit so gut wie C** oder etwas besser. Weil die Fläche kleiner
+  ist, braucht D gröbere Poren. 150 µm halten Insekten, Spinnen und Ohrwürmer weiterhin fern; Hersteller bieten
+  PE-Sinter bis etwa 250 µm an (Werkstoffabschnitt unten). Proben mit 100, 150 und 200 µm messen.
+- **Schwäche: kleine Fläche.** Ein einzelner großer Tropfen, Reif oder Eis kann den Ø10-Stopfen ganz bedecken; bei der
+  Ø24-Kuppel bleibt eher ein Teil frei. Das Modell rechnet bei Eis mit 90 % Fläche zu; ganz zu heißt taub. Das
+  erkennt die Selbstprüfung mit dem Prüflautsprecher, die Peilung läuft dann mit 5 Mikrofonen weiter (`ROBUSTHEIT.md`).
+  Gegen Tropfen hilft die gedrehte Öffnung, gegen Eis nichts außer Abwarten.
+- **Wind:** Ein poröser Schirm mittelt erst oberhalb von etwa (2–4)·U/D. Bei Ø10 sind das 0,6–1,2 kHz bei 3 m/s und
+  1,6–3,2 kHz bei 8 m/s (C: 0,25–0,5 bzw. 0,7–1,3 kHz). **Im Band 0,5–3 kHz hat D also weniger Windschutz als C.**
+  Im Rotorton-Band unter 500 Hz half auch C kaum. Das glatte Rohr ohne Vorsprünge (keine Kuppel, kein Halter)
+  erzeugt dagegen weniger eigene Wirbel als eine abstehende Kapsel. Netto: offen, am Muster messen (Windkanal oder
+  Autodach, C gegen D). Für stark windige Standorte ließe sich an M1/M2 ein größerer Stopfen (Ø14 in der Ø24-Kappe)
+  vorsehen.
+- **Peilgenauigkeit** (Cramér-Rao, `sim/kapseln_einbau_crb.py`): σ Azimut / Elevation 0,060° / 0,080°, bei 2 Ausfällen
+  0,134° / 0,141°; etwas besser als Kapsel C (0,062° / 0,085°), weil M1/M2 wieder höher sitzen.
+
+**Bewertung gegenüber C** (gleiche Kriterien und Gewichte wie oben):
+
+| Kriterium (Gewicht) | C Sinterkuppel | D Rohrkapsel (150 µm) |
+|---|---|---|
+| Akustik und Laufzeit (20 %) | 4 | 4: gleich gut bei gröberem Sinter; kleine Fläche → schneller ganz zu |
+| Wind (15 %) | 3 | 2–3: kleinerer Schirm, dafür nichts Abstehendes; offen |
+| Regen, Schnee, Eis (20 %) | 4 | 4: Öffnung neben der Tropflinie, Tropfring; Eis kann den kleinen Stopfen ganz zudecken |
+| Tiere (15 %) | 5 | **5**: nichts zum Anfassen, Bepicken oder Daraufsitzen; kein Spalt für Spinnen |
+| Lebensdauer, Wartung, Mechanik (20 %) | 5 | **5+**: Mikrofon, Platine, Kabel im Metallrohr gegen Schlag, Tritt, Mäher, Hagel und UV geschützt; nur der Stopfen liegt außen und ist tauschbar |
+| Kosten (10 %) | 3 | **4**: keine Klammern, Schellen, Konsolen; Stopfen kleiner. Dafür Bohrung im Rohr und O-Ringe (ca. 0,1 €) |
+| **Gewichtete Note** | 4,1 | **≈ 4,2** |
+
+**Empfehlung:** D als Serienkonzept. Im Muster D mit Stopfen 100/150/200 µm bauen und am selben Knoten eine Kapsel C
+als Referenz mitlaufen lassen. Messen: Laufzeit trocken, nass, nach Gefrieren; Windgeräusch C gegen D; Beregnung mit
+Öffnung 0°, 40° und 90° aus der Tropflinie.
+
+**Fertigung:**
+- Bohrung Ø10,2 ins Alurohr: entgraten, eloxieren erst nach dem Bohren.
+- Einsatz: Spritzguss ASA; Platine vor dem Einschieben verguss-fertig.
+- Montage: Einsatz mit Kabel von der Scharnierseite bzw. vom offenen Stutzen-/Kappenende einschieben. Ausrichten
+  über eine Markierung, oder besser über eine Nase im Einsatz, die beim Eindrücken des Stopfens einrastet. Dann
+  den Stopfen von außen eindrücken.
+- Die O-Ringe sind gegen das Rohr angenommen. Bei GFK-Rohren statt Alu bleibt alles gleich.
 
 ## Werkstoff Sinterkunststoff (für Konzept C)
 

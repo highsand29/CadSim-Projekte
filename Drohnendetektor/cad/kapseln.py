@@ -130,6 +130,69 @@ def konzept_c():
     return t, luft
 
 
+# ---------------- D: Rohrkapsel (Einsatz im Rahmenrohr, nur der Sinterstopfen schaut heraus)
+# Lokale Koordinaten: Rohrachse = x, Oeffnung nach -z, Rohr Innenradius r_i, Aussenradius r_a.
+R_ST, R_STI, UEBER = 5.0, 2.2, 1.5     # Sinterstopfen D10, Vorkammer D4,4 (klein: kurze Laufzeit), Ueberstand
+L_EIN = 44.0                           # Laenge des Einsatzes entlang der Rohrachse
+
+
+def zyl_x(r, x0, x1, y=0.0, z=0.0):
+    return cq.Solid.makeCylinder(r, x1 - x0, V(x0, y, z), V(1, 0, 0))
+
+
+def rohrkapsel(r_i=8.5, r_a=10.0, rohr=True, tropfring=False):
+    """Konzept D: Einsatz (ASA) mit 2 O-Ringen im Rohr, radiale Tasche mit Membran, Dichtung, Mikrofonplatine,
+    vergossen; Sinterstopfen D10 wird von aussen durch eine Bohrung D10,2 in der Rohrwand eingedrueckt (O-Ring,
+    tauschbar). Die Vorkammer ist nur ueber den Stopfen offen, gegen das Rohrinnere dicht (keine Rohrresonanz).
+    Rueckgabe (teile, luft); 'Rohrstueck' nur zur Darstellung (rohr=True)."""
+    t = {}
+    r_e = r_i - 0.1                                     # Einsatz mit 0,1 mm Spiel
+    z_w = -r_i                                          # Rohrinnenwand unten
+    z_sw0, z_sw1 = -r_i + 2.0, -r_i + 3.5               # Stirnwand der Tasche (1,5 mm), aussen Membran
+    z_tip = -r_a - UEBER
+    ein = zyl_x(r_e, -L_EIN / 2, L_EIN / 2)
+    for xo in (-L_EIN / 2 + 4, L_EIN / 2 - 6):          # O-Ring-Nuten
+        ein = ein.cut(zyl_x(r_e + 1, xo, xo + 2.0).cut(zyl_x(r_e - 1.2, xo - 1, xo + 3)))
+    ein = ein.cut(zyl(R_ST, z_w - 1, z_sw0))             # Sitz des Stopfens (Presssitz)
+    ein = ein.cut(zyl(R_PORT, z_sw0 - 0.1, z_sw1 + 0.1))  # Schallkanal D1
+    ein = ein.cut(zyl(R_MEM, z_sw0 - 0.1, z_sw0 + T_MEM))  # Senkung fuer Membran
+    ein = ein.cut(zyl(R_BO, z_sw1, r_e + 1))            # Tasche von oben fuer Platine + Verguss
+    ein = ein.cut(box(L_EIN / 2 + 1, 3.4, 2.0, r_e + 1, x=L_EIN / 4 + 0.5))  # Kabelkanal zum Rohrende
+    t["Rohreinsatz"] = ein
+    for k, xo in enumerate((-L_EIN / 2 + 4, L_EIN / 2 - 6)):
+        t[f"O_Ring_{k+1}"] = zyl_x(r_e + 0.1, xo, xo + 2.0).cut(zyl_x(r_e - 1.2, xo - 1, xo + 3))
+    t["Membran_ePTFE"] = zyl(R_MEM, z_sw0, z_sw0 + T_MEM).cut(zyl(R_PORT, z_sw0 - 0.1, z_sw0 + T_MEM + 0.1))
+    z = z_sw1
+    t["Dichtung"] = zyl(R_PCB, z, z + T_DI).cut(zyl(R_PORT, z - 0.1, z + T_DI + 0.1)); z += T_DI
+    t["Mikrofonplatine"] = zyl(R_PCB, z, z + T_PCB).cut(zyl(R_PCBL, z - 0.1, z + T_PCB + 0.1)); z += T_PCB
+    t["MEMS_Mikrofon"] = box(3.5, 2.65, z, z + 1.0)
+    t["Verguss"] = zyl(R_BO, z + 1.0, r_e).cut(box(3.5, 2.65, z, z + 1.0)).intersect(zyl_x(r_e, -L_EIN, L_EIN))
+    # Sinterstopfen: Becher D10 (Presssitz im Einsatz), aussen flache Kuppel (Stich UEBER), Innenraum = Vorkammer;
+    # O-Ring in einer Nut des Stopfens dichtet gegen die Rohrbohrung (kein Wasser in den Ringspalt)
+    a, h = R_ST, UEBER
+    Rk = (a ** 2 + h ** 2) / (2 * h)
+    zk = -r_a + Rk - h                                  # Kugelmittelpunkt
+    huelle = zyl(R_ST, -r_a, z_sw0).fuse(cq.Solid.makeSphere(Rk, V(0, 0, zk), angleDegrees1=-90).intersect(zyl(a, z_tip - 0.1, -r_a)))
+    innen = zyl(R_STI, -r_a, z_sw0 + 0.1).fuse(
+        cq.Solid.makeSphere(Rk - 1.5, V(0, 0, zk), angleDegrees1=-90).intersect(zyl(R_STI, z_tip, -r_a + 0.01)))
+    z_or = (-r_a, -r_i)                                 # O-Ring in der Rohrwand
+    st = huelle.cut(innen).cut(zyl(R_ST + 1, z_or[0] + 0.3, z_or[1] - 0.2).cut(zyl(R_ST - 0.6, -20, 0)))
+    t["Sinterstopfen"] = st.clean()
+    t["O_Ring_Stopfen"] = zyl(R_ST + 0.1, z_or[0] + 0.3, z_or[1] - 0.2).cut(zyl(R_ST - 0.6, -20, 0))
+    v_vk = huelle.Volume() - t["Sinterstopfen"].Volume() - t["O_Ring_Stopfen"].intersect(huelle).Volume()
+    if rohr:
+        ro = zyl_x(r_a, -L_EIN / 2 - 10, L_EIN / 2 + 10).cut(zyl_x(r_i, -L_EIN, L_EIN))
+        ro = ro.cut(zyl(R_ST + 0.1, -r_a - 1, -r_i + 0.5))    # Bohrung D10,2
+        t["Rohrstueck"] = ro
+    if tropfring:                                        # EPDM-Ring auf dem Rohr oberhalb der Oeffnung
+        t["Tropfring"] = zyl_x(r_a + 3, -L_EIN / 2 - 2, -L_EIN / 2 + 2).cut(zyl_x(r_a, -L_EIN, L_EIN))
+    a_ex = math.pi * (a ** 2 + h ** 2)                  # Kugelkappe aussen (frei liegende Sinterflaeche)
+    a_in = math.pi * R_STI ** 2                         # Querschnitt der Vorkammer (innen wirksame Flaeche)
+    luft = {"V_vorkammer_mm3": v_vk, "A_sinter_mm2": 0.5 * (a_ex + a_in), "A_sinter_aussen_mm2": a_ex, "sinter_dicke_mm": 1.5,
+            "durchmesser_mm": 2 * R_ST, "rohr_r_innen_mm": r_i, "rohr_r_aussen_mm": r_a}
+    return t, luft
+
+
 def export(name, teile):
     asm = cq.Compound.makeCompound(list(teile.values()))
     cq.exporters.export(cq.Workplane().add(asm), os.path.join(D, f"{name}.step"))
@@ -141,7 +204,8 @@ def export(name, teile):
 
 if __name__ == "__main__":
     kennwerte = {}
-    for name, fn in [("kapsel_A", konzept_a), ("kapsel_B", konzept_b), ("kapsel_C", konzept_c)]:
+    for name, fn in [("kapsel_A", konzept_a), ("kapsel_B", konzept_b), ("kapsel_C", konzept_c),
+                     ("kapsel_D", lambda: rohrkapsel(tropfring=True))]:
         teile, luft = fn()
         export(name, teile)
         bb = cq.Compound.makeCompound(list(teile.values())).BoundingBox()

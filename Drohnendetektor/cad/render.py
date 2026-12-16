@@ -10,13 +10,18 @@ from mpl_toolkits.mplot3d.art3d import Poly3DCollection
 D = os.path.dirname(os.path.abspath(__file__))
 FARBE = [("Solarmodul", "#1f3b73"), ("Plattentraeger", "#c9c9c9"), ("Stuetzbuegel", "#9aa4ad"), ("Scharnierachse", "#555555"),
          ("Spreizband", "#777777"), ("Erdanker", "#555555"), ("Antenne", "#e0a000"), ("Mikrofon", "#d62728"),
-         ("Sinterkuppel", "#1a1a1a"), ("Membran", "#00bcd4"), ("Kapsel", "#ff9896"), ("Kuppeltraeger", "#ff9896"),
-         ("Vergussdeckel", "#ff9896"), ("Firstkappe", "#ff9896"), ("Klammer", "#ff9896"), ("Schelle", "#ff9896"),
+         ("Sinterstopfen", "#1a1a1a"), ("Membran", "#00bcd4"), ("Tropfring", "#333333"), ("O_Ring", "#000000"),
+         ("Rohreinsatz", "#ff9896"), ("Verguss", "#ff9896"), ("Firstkappe", "#e6a0a0"), ("Kapselstutzen", "#e6a0a0"),
+         ("Endstopfen", "#e6a0a0"),
          ("Nordschild", "#9467bd"), ("Schildhalter", "#7f6aa0"), ("Wannendichtung", "#000000"),
          ("Druckausgleich", "#00bcd4"), ("Elektronikwanne", "#2ca02c"), ("Wannendeckel", "#5fbf5f"),
          ("Haltedom", "#5fbf5f"), ("Reflexfolie", "#b0b0b0"), ("Daemmung", "#f2d64b"), ("Akkuunterlage", "#f2d64b"),
          ("Heizfolie", "#ff7f0e"), ("NTC", "#e377c2"), ("Akku", "#8c564b"),
          ("", "#17becf")]
+
+
+INNEN = ("Rohreinsatz", "O_Ring_1", "O_Ring_2", "Verguss", "Membran", "_Dichtung", "Mikrofonplatine", "MEMS",
+         "Akku", "Hauptplatine")   # in Detailansichten verdeckt, nicht zeichnen (Malalgorithmus von matplotlib)
 
 
 def farbe(n):
@@ -39,6 +44,11 @@ def zeichne(ax, teile, elev, azim, titel, durchsicht=False, zoom=None):
             bb = s.BoundingBox(); m, r = zoom
             if bb.xmax < m[0] - r or bb.xmin > m[0] + r or bb.ymax < m[1] - r or bb.ymin > m[1] + r or bb.zmax < m[2] - r or bb.zmin > m[2] + r:
                 continue
+            if any(k in n for k in INNEN):
+                continue
+            s = s.intersect(cq.Solid.makeBox(2 * r, 2 * r, 2 * r, cq.Vector(m[0] - r, m[1] - r, m[2] - r)))
+            if not s.Solids():
+                continue
             v, t = s.tessellate(0.1, 0.2)
             P = np.array([[p.x, p.y, p.z] for p in v])
         c = matplotlib.colors.to_rgba(farbe(n), 0.25 if durchsicht and n in ("Plattentraeger", "Solarmodul", "Nordschild") else 1.0)
@@ -54,16 +64,21 @@ def zeichne(ax, teile, elev, azim, titel, durchsicht=False, zoom=None):
 
 
 auf = lade("klappknoten"); zu = lade("klappknoten_zu")
-fig = plt.figure(figsize=(18, 11))
-zeichne(fig.add_subplot(2, 3, 1, projection="3d"), auf, 22, -60, "aufgeklappt, von Sueden (Solarseite)")
-zeichne(fig.add_subplot(2, 3, 2, projection="3d"), auf, 18, 60, "aufgeklappt, von Norden (Nordschild, Buegel)")
-zeichne(fig.add_subplot(2, 3, 3, projection="3d"), auf, 0, 0, "Seitenansicht (von +x)", durchsicht=True)
-zeichne(fig.add_subplot(2, 3, 4, projection="3d"), zu, 25, 50, "zugeklappt (Transport)")
-zeichne(fig.add_subplot(2, 3, 5, projection="3d"), auf, 15, -35, "Detail M3: Klammer ueber der Plattenkante", zoom=((255, -205, 140), 45))
-zeichne(fig.add_subplot(2, 3, 6, projection="3d"), auf, 15, 30, "Detail M5: Schelle am Buegelrohr", zoom=((315, 230, 140), 45))
+fig = plt.figure(figsize=(22, 11))
+zeichne(fig.add_subplot(2, 4, 1, projection="3d"), auf, 22, -60, "aufgeklappt, von Sueden (Solarseite)")
+zeichne(fig.add_subplot(2, 4, 2, projection="3d"), auf, 18, 60, "aufgeklappt, von Norden (Regenblende, Buegel)")
+zeichne(fig.add_subplot(2, 4, 3, projection="3d"), auf, 0, 0, "Seitenansicht (von +x)", durchsicht=True)
+zeichne(fig.add_subplot(2, 4, 4, projection="3d"), zu, 25, 50, "zugeklappt (Transport)")
+zeichne(fig.add_subplot(2, 4, 5, projection="3d"), auf, -35, -70, "Detail M1: Firstkappe von unten", zoom=((334, -3, 352), 28))
+zeichne(fig.add_subplot(2, 4, 6, projection="3d"), auf, -35, -25, "Detail M3: Kapselstutzen an der Plattenkante, von unten",
+        zoom=((265, -212, 128), 28))
+zeichne(fig.add_subplot(2, 4, 7, projection="3d"), auf, -30, -35, "Detail M5: im Buegelrohr, Tropfring darueber",
+        zoom=((304, 245, 135), 32))
+ax8 = fig.add_subplot(2, 4, 8); ax8.imshow(plt.imread(os.path.join(D, "rohrkapsel.png"))[620:1340, 0:980]); ax8.axis("off")
+ax8.set_title("Laengsschnitt Rohrkapsel (rohrkapsel.png)", fontsize=10)
 from matplotlib.patches import Patch
 fig.legend(handles=[Patch(color=c, label=k or "Elektronik (Platine, Bauteile)") for k, c in FARBE], loc="lower center", ncol=9, fontsize=9)
-fig.suptitle("Klapp-Knoten: Platte 500 x 500 mm, Stuetzbuegel 520 mm, 6 Kapseln mit Sinterkuppel (Oeffnung nach unten), Nordschild (violett)")
+fig.suptitle("Klapp-Knoten: Platte 500 x 500 mm, Stuetzbuegel 520 mm, 6 Rohrkapseln im Rahmen (nur Sinterstopfen D10 sichtbar), Regenblende Nord (violett)")
 fig.tight_layout(rect=(0, 0.05, 1, 0.97))
 fig.savefig(os.path.join(D, "klappknoten.png"), dpi=110)
 

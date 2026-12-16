@@ -16,9 +16,11 @@ ein flächendeckendes, redundantes Sensornetz. Stand 16.12.2026.
 | `ROBUSTHEIT.md` | Verdeckte Mikrofone (Schnee, Laub, Eis), Selbsterkennung, wartungsarme Gestaltung |
 | `KOSTEN.md` | Kostentreiber, Stückliste für ≤ 200 € Verkaufspreis, Klapp-Knoten, Netzkosten pro km² |
 | `KLAPPKNOTEN.md` | **Aktueller Entwurf:** Mikrofonplätze und -anzahl, Bodenreflexion, CAD-Modell |
-| `KAPSELN.md` | Mikrofonkapseln: drei Konzepte (Lochkappe, Schaum, Sinterkuppel) mit CAD, Schnitten, Akustikmodell und Bewertung |
+| `KAPSELN.md` | Mikrofonkapseln: Konzepte A–C (Lochkappe, Schaum, Sinterkuppel) und **D, die Rohrkapsel im Rahmen (aktuell)**, mit CAD, Schnitten, Akustikmodell und Bewertung |
 | `MIKROFON.md` | Mikrofonwahl: MEMS statt Elektret, Infineon IM72D128VV01 (Zweitquelle TDK T5838), Reichweite gegen Eigenrauschen |
 | `THERMIK.md` | Thermik der Elektronikwanne (FEM): Sommer/Winter, Nordschild, Dämmung, Hinterlüftung, Akkuheizung |
+
+Schlagregen auf die Wanne und Regenblende Nord: `KLAPPKNOTEN.md`, Abschnitt 3 (`sim/schlagregen.py`).
 
 ## Ordner
 
@@ -34,8 +36,10 @@ ein flächendeckendes, redundantes Sensornetz. Stand 16.12.2026.
   in `fem/materials/` und muss in `sim-toolchain/materials/` vorhanden sein.
 - `cad/` – CadQuery-Modell des Klapp-Knotens: `klappknoten.py` erzeugt `klappknoten.step` (aufgeklappt) und mit
   `--zu` `klappknoten_zu.step` (Transportzustand); `render.py` erzeugt `klappknoten.png`; Teilelisten in `*_teile.txt`.
-  `kapseln.py` erzeugt die drei Kapselkonzepte `kapsel_A/B/C.step` und `kapseln_kennwerte.json` (für
-  `sim/kapsel_akustik.py`), `kapseln_render.py` die Bilder `kapseln_3d.png` und `kapseln_schnitt.png`.
+  `kapseln.py` erzeugt die Kapselkonzepte `kapsel_A/B/C/D.step` und `kapseln_kennwerte.json` (für
+  `sim/kapsel_akustik.py`), `kapseln_render.py` die Bilder `kapseln_3d.png` und `kapseln_schnitt.png`,
+  `rohrkapsel_render.py` das Bild `rohrkapsel.png` (Konzept D). Optionen von `klappknoten.py`: `--zu`,
+  `--ohne-schild`, `--grosses-schild`.
 
 ## Voraussetzungen
 
