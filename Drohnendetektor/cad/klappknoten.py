@@ -14,17 +14,24 @@ Aufbau
   Hauptplatine mit STM32U5, SX1262, ESP32-C3, 3 x LiFePO4 18650, Pruef-Lautsprecher (Piezo) ueber Schallloch.
 - LoRa-Antenne: senkrechtes Radom D12 x 120 auf dem mittleren Scharnierauge (hoechster Punkt, Rundstrahler),
   steckbar zum Transport.
-- 6 Mikrofonkapseln (Gehaeuse mit Mikrofonplatine und Schallkanal nach aussen):
-  M1/M2 Firstkappen (Wecker, T5838), M3/M4 Plattenseitenkanten, M5/M6 Buegelrohre aussen;
-  M3-M6 auf F_UNTEN der Laenge vom First (Standard 2/3 -> ca. 12 cm ueber Boden).
+- 6 Mikrofonkapseln nach KAPSELN.md, Konzept C (Sinterkuppel aus russstabilisiertem, grobporigem PE, ePTFE-Membran,
+  Infineon IM72D128VV01), alle senkrecht mit der Schalloeffnung nach unten, Geometrie aus kapseln.py:
+  M1/M2 unter den Firstkappen (Achsenden), M3/M4 an Klammern ueber den Plattenseitenkanten,
+  M5/M6 an Schellen aussen an den Buegelrohren; M3-M6 so hoch, dass die Kuppelspitze Z_PORT ueber dem Boden liegt.
+- Wetterschutz Elektronik: Wanne mit umlaufender Dichtung gegen die Platte, Druckausgleichselement (ePTFE) im
+  Wannenboden; optional (NORDSCHILD) eine Kunststoffplatte zwischen den Buegelrohren, nach innen versetzt, so dass
+  sie beim Zuklappen unter Platte und Wanne liegt.
 - 2 Erdanker unter der Fusstraverse, 2 durch Bohrungen nahe der Plattenunterkante (Abheben bei Suedwind).
 Vereinfachungen: Platte voll statt verrippt (real ca. 0,6 kg statt 1,6 kg), Spreizbaender als Block,
-keine Kabel, keine Dichtungen/Membranen, Kapseln an den Buegelrohren mit Sattel am Rohr.
-Aufruf: python klappknoten.py [--zu]  (--zu: zugeklappter Transportzustand, ohne Antenne/Anker/Spreizbaender)"""
+keine Kabel (Kapselkabel laufen real durch Klammer, Rohr bzw. hohle Achse), Kapseln ohne Kabelstueck.
+Aufruf: python klappknoten.py [--zu] [--ohne-schild]  (--zu: Transportzustand, ohne Antenne/Anker/Spreizbaender)"""
 import sys, os
 import numpy as np
 import cadquery as cq
 from cadquery import Vector as V
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import kapseln  # noqa: E402  Kapselkonzept C
 
 # ---------------- Parameter (Quelle: Vorgabe Alex 15.12.2026 bzw. Annahme)
 L_PL = 500.0      # Plattenkante (Vorgabe)
@@ -32,9 +39,13 @@ T_PL = 6.0        # Plattendicke (Annahme)
 L_BU = 520.0      # Buegellaenge (Vorgabe ca. 500; 520 fuer Klappbarkeit)
 R_RO = 10.0       # Rohrradius Buegel/Traverse (Annahme D20)
 R_AUGE, R_ACHSE = 10.0, 4.0   # Scharnierauge / Achse (Annahme)
-X_BU = 280.0      # Mitte Buegelrohr in x (Platte bis 250, Auge des Buegels 250..290; Rohr 270..290 laesst
-                  # beim Zuklappen Platz fuer die Kapseln M3/M4 an der Plattenkante bis x = 264)
-F_UNTEN = 2 / 3   # Lage M3-M6 entlang Platte/Buegel (Ergebnis mikrofone_klapp.py)
+X_BU = 300.0      # Mitte Buegelrohr in x (Platte bis 250, Auge des Buegels 250..310; Rohr 290..310 laesst
+                  # beim Zuklappen Platz fuer die Kapseln M3/M4 neben der Plattenkante bis x = 275)
+X_ACHSE = 310.0   # halbe Achslaenge
+Z_PORT = 120.0    # Hoehe der Kuppelspitze M3-M6 ueber Boden (Ergebnis mikrofone_klapp.py: ca. 12 cm)
+X_KP = 263.0      # Kapselachse M3/M4 (neben der Plattenkante, Kuppel r = 12 -> 251..275)
+NORDSCHILD = "--ohne-schild" not in sys.argv
+SCHILD = (240.0, 90.0, 430.0, 65.0, 3.0)  # halbe Breite, Beginn/Ende entlang Buegel, Versatz nach innen, Dicke
 MODUL = (340.0, 250.0, 3.2, 40.0)  # Breite, Laenge, Dicke, Abstand vom First (Annahme 10 Wp)
 WANNE = (240.0, 200.0, 45.0, 60.0, 3.0)  # Breite, Laenge, Tiefe, Abstand vom First, Wand (Annahme)
 ZU = "--zu" in sys.argv
@@ -92,8 +103,15 @@ teile["Solarmodul"] = platte_lok(cq.Solid.makeBox(b, l, t, V(-b / 2, -a - l, 0))
 # ---------------- Elektronikwanne (offen zur Platte), Inhalt
 wb, wl, wt, wa, ww = WANNE
 z0 = -T_PL - wt
-wanne = cq.Solid.makeBox(wb, wl, wt, V(-wb / 2, -wa - wl, z0))
-wanne = wanne.cut(cq.Solid.makeBox(wb - 2 * ww, wl - 2 * ww, wt - ww, V(-wb / 2 + ww, -wa - wl + ww, z0 + ww)))
+T_DI = 2.0                                     # umlaufende Dichtung (EPDM/Silikon) zwischen Wanne und Platte
+wanne = cq.Solid.makeBox(wb, wl, wt - T_DI, V(-wb / 2, -wa - wl, z0))
+wanne = wanne.cut(cq.Solid.makeBox(wb - 2 * ww, wl - 2 * ww, wt, V(-wb / 2 + ww, -wa - wl + ww, z0 + ww)))
+rahmen = cq.Solid.makeBox(wb, wl, T_DI, V(-wb / 2, -wa - wl, -T_PL - T_DI))
+rahmen = rahmen.cut(cq.Solid.makeBox(wb - 2 * ww, wl - 2 * ww, T_DI + 1, V(-wb / 2 + ww, -wa - wl + ww, -T_PL - T_DI - 0.5)))
+teile["Wannendichtung"] = platte_lok(rahmen)
+# Druckausgleichselement (ePTFE, z. B. Schraubelement M12) im Wannenboden, an der tiefsten Stelle (Kondensat)
+dae = cq.Solid.makeCylinder(7, 6, V(-60, -wa - wl + 25, z0 - 6), V(0, 0, 1))
+teile["Druckausgleich_ePTFE"] = platte_lok(dae)
 wanne = wanne.cut(cq.Solid.makeCylinder(3, ww + 1, V(60, -wa - wl + 60, z0 - 0.5), V(0, 0, 1)))  # Schallloch
 teile["Elektronikwanne"] = platte_lok(wanne)
 zb = z0 + ww                                   # Innenboden
@@ -117,7 +135,7 @@ for k, a_ in enumerate(akkus):
 teile["Pruef_Lautsprecher"] = platte_lok(cq.Solid.makeCylinder(13.5, 2.5, V(60, -wa - wl + 60, zb), V(0, 0, 1)))
 
 # ---------------- Scharnierachse
-teile["Scharnierachse"] = zyl_x(R_ACHSE, -290, 290, 0, H)
+teile["Scharnierachse"] = zyl_x(R_ACHSE, -X_ACHSE, X_ACHSE, 0, H)
 
 # ---------------- Stuetzbuegel (2 Rohre + Fusstraverse + Augen), hohl D20 x 1,5
 fuss = []
@@ -125,7 +143,7 @@ bu = None
 for sx in (1, -1):
     p0 = V(sx * X_BU, 0, H)
     rohr = cq.Solid.makeCylinder(R_RO, L_BU, p0, D_BU)
-    auge = zyl_x(R_AUGE, min(sx * 250, sx * 290), max(sx * 250, sx * 290), 0, H)
+    auge = zyl_x(R_AUGE, min(sx * 250, sx * X_ACHSE), max(sx * 250, sx * X_ACHSE), 0, H)
     teil = rohr.fuse(auge)
     bu = teil if bu is None else bu.fuse(teil)
     fuss.append(p0 + D_BU * L_BU)
@@ -137,33 +155,59 @@ bu = bu.cut(zyl_x(R_RO - 1.5, -X_BU, X_BU, fuss[0].y, fuss[0].z))
 bu = bu.cut(zyl_x(R_ACHSE, -X_BU - 25, X_BU + 25, 0, H))
 teile["Stuetzbuegel"] = auf_buegel(bu.clean())
 
-# ---------------- Mikrofone
-# M1/M2 Firstkappen auf den Achsenden (D24, aussen an den Buegelaugen), Wecker-Mikrofone T5838
+# ---------------- Mikrofone: Kapselkonzept C (kapseln.py), senkrecht, Oeffnung nach unten
+KAPSEL_TEILE = {n: t for n, t in kapseln.konzept_c()[0].items() if n != "Kabel"}
+H_KAP = kapseln.H_KO                         # Kapselkoerper 0..16 (lokal), Kuppelspitze bei z = -3,5
+
+
+def kapsel_c(nm, x, y, z_oben):
+    """Kapsel C mit der Oberseite des Kapselkoerpers bei (x, y, z_oben)."""
+    return {f"{nm}_{n}": t.translate(V(x, y, z_oben - H_KAP)) for n, t in KAPSEL_TEILE.items()}
+
+
+Z_OBEN = Z_PORT + 3.5 + H_KAP                # Oberseite Kapselkoerper M3-M6
+# M1/M2: Firstkappe auf dem Achsende mit Konsole, Kapsel haengt darunter
 for sx, nm in ((1, "M1"), (-1, "M2")):
-    geh, mic = kapsel(12, 25)
-    if sx < 0:
-        geh = geh.mirror("YZ"); mic = mic.mirror("YZ")
-    teile[f"{nm}_Firstkappe"] = geh.translate(V(sx * 290, 0, H))
-    teile[f"{nm}_Mikrofon"] = mic.translate(V(sx * 290, 0, H))
-# M3/M4 an den Plattenseitenkanten
+    x0, x1 = sorted((sx * X_ACHSE, sx * (X_ACHSE + 40)))
+    kappe = zyl_x(12, x0, x1, 0, H).fuse(cq.Solid.makeBox(24, 24, 12, V(sx * (X_ACHSE + 28) - 12, -12, H - 12)))
+    teile[f"{nm}_Firstkappe"] = kappe
+    teile.update(kapsel_c(nm, sx * (X_ACHSE + 28), 0, H - 12))
+# M3/M4: Klammer ueber die Plattenseitenkante, Kapsel daneben (beim Zuklappen frei vom Buegelrohr)
+platte_voll = platte_lok(cq.Solid.makeBox(L_PL, L_PL, T_PL, V(-L_PL / 2, -L_PL, -T_PL)))
+y_k = (Z_OBEN + 15) - H                       # Plattenoberseite liegt dort 15 mm ueber der Kapsel
 for sx, nm in ((1, "M3"), (-1, "M4")):
-    geh, mic = kapsel(8, 14)
-    if sx < 0:
-        geh = geh.mirror("YZ"); mic = mic.mirror("YZ")
-    pos = V(sx * L_PL / 2, -F_UNTEN * L_PL, -T_PL / 2)
-    teile[f"{nm}_Kapsel"] = platte_lok(geh.translate(pos))
-    teile[f"{nm}_Mikrofon"] = platte_lok(mic.translate(pos))
-# M5/M6 aussen an den Buegelrohren
+    x0, x1 = sorted((sx * 244, sx * (X_KP + 12)))
+    kl = cq.Solid.makeBox(x1 - x0, 22, 32, V(x0, y_k - 11, Z_OBEN)).cut(platte_voll)
+    teile[f"{nm}_Klammer"] = kl
+    teile.update(kapsel_c(nm, sx * X_KP, y_k, Z_OBEN))
+# M5/M6: Schelle aussen am Buegelrohr, Kapsel daneben
+s_b = (H - (Z_OBEN + 12)) / np.sin(np.radians(BETA))   # Rohrmitte 12 mm ueber der Kapseloberseite
+pc = ACHSE + D_BU * s_b
 for sx, nm in ((1, "M5"), (-1, "M6")):
-    geh, mic = kapsel(8, 14 + R_RO)
-    if sx < 0:
-        geh = geh.mirror("YZ"); mic = mic.mirror("YZ")
-    pc = V(0, 0, H) + D_BU * (F_UNTEN * L_PL)
-    pos = V(sx * X_BU, pc.y, pc.z)
+    x0, x1 = sorted((sx * X_BU, sx * (X_BU + R_RO + 25)))
     rohr_voll = cq.Solid.makeCylinder(R_RO, L_BU, V(sx * X_BU, 0, H), D_BU)
-    geh = geh.translate(pos).cut(rohr_voll)   # Sattel: Kapsel liegt flaechig am Rohr an, Kabel durchs Rohr
-    teile[f"{nm}_Kapsel"] = auf_buegel(geh)
-    teile[f"{nm}_Mikrofon"] = auf_buegel(mic.translate(pos))
+    sch = cq.Solid.makeBox(x1 - x0, 22, 26, V(x0, pc.y - 11, Z_OBEN)).cut(rohr_voll)
+    teile[f"{nm}_Schelle"] = auf_buegel(sch)
+    for n, t in kapsel_c(nm, sx * (X_BU + R_RO + 13), pc.y, Z_OBEN).items():
+        teile[n] = auf_buegel(t)
+
+
+def buegel_lok(shape):
+    """Buegelkoordinaten (x quer, y entlang Buegel, z Normale: + aussen, - innen) -> Welt."""
+    return auf_buegel(shape.rotate(V(0, 0, 0), V(1, 0, 0), -BETA).translate(ACHSE))
+
+
+# ---------------- Nordschild (optional): Platte zwischen den Buegelrohren, nach innen versetzt, mit 4 Haltern
+if NORDSCHILD:
+    hb, s0, s1, d, ts = SCHILD
+    teile["Nordschild"] = buegel_lok(cq.Solid.makeBox(2 * hb, s1 - s0, ts, V(-hb, s0, -d - ts)))
+    for sx in (1, -1):
+        rohr_lok = cq.Solid.makeCylinder(R_RO, L_BU, V(sx * X_BU, 0, 0), V(0, 1, 0))
+        for k, sy in enumerate((s0 + 20, s1 - 40)):
+            senk = cq.Solid.makeBox(16, 20, d, V(sx * X_BU - 8, sy, -d)).cut(rohr_lok)
+            xa, xb_ = sorted((sx * (hb - 15), sx * (X_BU + 8)))
+            quer = cq.Solid.makeBox(xb_ - xa, 20, 6, V(xa, sy, -d))
+            teile[f"Schildhalter_{'r' if sx > 0 else 'l'}{k+1}"] = buegel_lok(senk.fuse(quer).clean())
 
 if not ZU:
     # ---------------- LoRa-Antenne auf dem mittleren Scharnierauge
@@ -207,6 +251,6 @@ print(f"{name}: {len(namen)} Teile, {len(solids)} Volumenkoerper, H = {H:.1f} mm
 print(f"Huelle x {bb.xmin:.0f}..{bb.xmax:.0f}, y {bb.ymin:.0f}..{bb.ymax:.0f}, z {bb.zmin:.0f}..{bb.zmax:.0f} mm")
 # Mikrofonpositionen (Mitte Mikrofonplatine) fuer die Akustik-Skripte
 for n in namen:
-    if n.endswith("_Mikrofon"):
+    if n.endswith("_MEMS_Mikrofon"):
         c = teile[n].Center()
         print(f"  {n:12s} x {c.x:7.1f}  y {c.y:7.1f}  z {c.z:7.1f}")
