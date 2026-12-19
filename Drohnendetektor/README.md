@@ -38,7 +38,8 @@ Schlagregen auf die Wanne und Regenblende Nord: `KLAPPKNOTEN.md`, Abschnitt 3 (`
   `--zu` `klappknoten_zu.step` (Transportzustand); `render.py` erzeugt `klappknoten.png`; Teilelisten in `*_teile.txt`.
   `kapseln.py` erzeugt die Kapselkonzepte `kapsel_A/B/C/D.step` und `kapseln_kennwerte.json` (für
   `sim/kapsel_akustik.py`), `kapseln_render.py` die Bilder `kapseln_3d.png` und `kapseln_schnitt.png`,
-  `rohrkapsel_render.py` das Bild `rohrkapsel.png` (Konzept D). Optionen von `klappknoten.py`: `--zu`,
+  `rohrkapsel_render.py` das Bild `rohrkapsel.png` (Konzept D), `ansichten.py` 3D-Ansichten aus 12 Blickwinkeln
+  (`ansichten.png`, Einzelbilder in `ansichten/`, pyvista). Optionen von `klappknoten.py`: `--zu`,
   `--ohne-schild`, `--grosses-schild`.
 
 ## Voraussetzungen
