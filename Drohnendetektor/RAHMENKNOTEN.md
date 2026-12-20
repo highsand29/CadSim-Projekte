@@ -20,7 +20,7 @@ in `fertigung/`, die sich noch auf das bisherige Modell beziehen.
 | Platte | 500 × 500 × 6 (ASA, real verrippt) im Südrahmen, 2 mm Luft zu den Schenkeln, Ecken am First an den Biegeradius angepasst. Befestigung: 4 Klemmstücke zwischen Plattenkante und Schenkel mit Blindnieten. Die Oberseite liegt 3 mm unter der Rohrmitte. |
 | Schutzgitter | Edelstahldraht Ø 2 mm, Masche 50 mm, Kreuzungen und Enden verschweißt, in der Rahmenebene 3 mm über dem Modulglas. Oberkante 3 mm unter der Rohroberkante: Das Gitter liegt ganz innerhalb der Rohrhülle. |
 | Elektronikwanne | Unverändert (hinterlüftet, 20 mm Spalt, Auslegung nach `THERMIK.md`), an derselben Stelle unter der Platte. Zugeklappt taucht sie durch die offene Mitte des Nordrahmens. |
-| Regenschutz | Die bisherige Regenblende oben am Bügel würde beim Zuklappen gegen die Wanne stoßen. Ersatz: eine **Regenhaube** (Blechwinkel 1,5 mm) vor dem oberen Ende des Lüftungsspalts an der Platte. Die warme Luft tritt seitlich aus. |
+| Regenschutz | Die bisherige Regenblende oben am Bügel würde beim Zuklappen gegen die Wanne stoßen. Ersatz: eine **Regenhaube** (Blechwinkel 1,5 mm, 30 mm tiefer als im ersten Entwurf, siehe Abschnitt 5) vor dem oberen Ende des Lüftungsspalts an der Platte. Die warme Luft tritt seitlich aus. |
 | Antenne | LoRa-Antenne auf einem Sattel auf der Achsmitte, steckbar. Sie ist das einzige Teil über dem Rahmen und wird zum Transport abgenommen. |
 
 **Maße und Masse**
@@ -101,10 +101,7 @@ Ja, ein Drahtgitter schützt die Solarseite gut, und es kostet wenig Energie:
 - Etwa 0,7 kg schwerer, aufgeklappt größere Grundfläche.
 - Kosten: Rahmen und Gitter kosten mehr als der bisherige Bügel; die einfachere Platte spart etwas. Grob geschätzt
   5–12 € mehr je Knoten; genauer erst mit Angeboten für das Biegen.
-- Die Regenhaube ersetzt die Regenblende; ob sie die Wanne gleich gut vor Schlagregen schützt und wie sie die
-  Hinterlüftung ändert, ist nicht gerechnet. Schlagregen (`sim/schlagregen.py`) und Thermik (`fem/thermik/`) sollten
-  für die neue Geometrie wiederholt werden.
-- Standsicherheit: Die Füße stehen auf 4 Punkten mit Erdankern. Windlast und Ankerkräfte sind nicht gerechnet.
+- Schlagregen, Thermik und Windlast: siehe Abschnitt 5.
 - Windgeräusch: Die unteren Kapseln sitzen jetzt in den Schenkeln nahe am Boden, wie bisher M5/M6; neu ist, dass
   auch die oberen Kapseln in einem Rohr direkt unter dem Bogen liegen. Am Muster messen.
 - Das Spreizseil liegt 4–5 cm über dem Boden im Dreieck; Tiere oder Mäher können daran hängen bleiben. Alternative:
@@ -112,3 +109,40 @@ Ja, ein Drahtgitter schützt die Solarseite gut, und es kostet wenig Energie:
 
 **Vereinfachungen im Modell:** Platte voll statt verrippt, Schellen und Niete vereinfacht, keine Kabel (sie laufen
 im Rohr zum First und über die Achse in die Platte).
+
+## 5. Schlagregen, Thermik und Windlast
+
+**Schlagregen** (`sim/schlagregen_rahmen.py` → `ergebnisse/schlagregen_rahmen.md`, Strahlverfolgung wie
+`sim/schlagregen.py`). Benetzte projizierte Fläche der Wanne in cm²:
+
+| Variante | N30 | N45 | N60 | NW45 | NW60 | W60 / O60 |
+|---|---|---|---|---|---|---|
+| ohne Haube | 40 | 83 | 240 | 75 | 169 | 15 |
+| Haube erster Entwurf | 6 | 59 | 183 | 50 | 135 | 15 |
+| **Haube 30 mm tiefer (übernommen)** | **0** | **0** | **113** | **21** | **77** | 15 |
+
+Der Lüftungsspalt bleibt mit Haube trocken außer bei Regen aus NW unter 60° (7 cm² von der Seite). Die übrige
+Benetzung trifft die dichte Wannenaußenseite: Regen steiler als 45° erreicht den 45° geneigten Wannenboden.
+Der Klapp-Knoten mit Regenblende war bei N45/N60 fast trocken; dafür war er nicht so kompakt.
+
+**Thermik** (`fem/thermik/rechnen_rahmen.sh` → `ergebnisse/thermik_rahmen.md`, 8 gültige Läufe, Halbmodell):
+- Sommer (35 °C, 1000 W/m²): Akku 38,4 °C ohne, 39,0 °C mit Regenhaube, 40,4 °C bei angenommenem Luftstau.
+  Klapp-Knoten mit Nordschild: 42,9 °C. Das Gitter kühlt das Modul um 2,5 K, den Akku nicht messbar.
+- Winter (−5 °C): wie Klapp-Knoten ohne Schild; 1 W Heizung hebt den Akku auf etwa +5,7 °C.
+- Netzstudie (h_max 12 mm): Akku ±0,01 K. Spaltwärmeübergang mit Haube ist angenommen, nicht strömungstechnisch
+  gerechnet.
+
+**Windlast** (`fem/wind/` → `ergebnisse/windlast_rahmen.md`, Balkenmodell beamshell, 4 Lastfälle, alle gültig):
+- Annahmen: Böengeschwindigkeitsdruck q_p = 0,65 kN/m² (Binnenland, ca. 32 m/s Böe), Kraftbeiwert Platte 1,2,
+  Rohrwiderstand zusätzlich; Gelenk am First starr; Spreizseil nicht als Bauteil modelliert (die Spreizkraft folgt
+  aus den Fußreaktionen); Füße gelenkig in x/y/z gehalten (Anker).
+- Abheben nur bei Wind von Norden: 37 N Zug je Nordanker (Küste, q_p 0,95 kN/m²: ca. 54 N). Ein 30-cm-Erdanker
+  hält in normalem Boden ein Mehrfaches; Standsicherheit gegeben, Anker trotzdem Pflicht.
+- Spreizkraft im Seil nur 3–14 N.
+- Spannungen: Rahmen ≤ 28 MPa (Al 6060-T66 Rp0,2 150 MPa), Laschen ≤ 31 MPa, Achse Ø8 ≤ 94 MPa (Küste ca.
+  137 MPa gegen 230 MPa Streckgrenze, 1,5-fache Sicherheit knapp). Empfehlung: Achse Ø10.
+- Verformung ≤ 1,7 mm. Netzstudie h 30/15/7,5 mm: Spannung 24,4/24,4/24,6 MPa.
+- Kraftbilanzfehler ≤ 7·10⁻⁴ (Toolchain-Grenze 10⁻²), aus dem Schwerkraftanteil an gelagerten Knoten.
+
+**3D-Viewer:** `viewer/rahmenknoten_3d.html` (eine Datei, offline, auch Handy; erzeugt mit `cad/viewer3d.py`).
+Für Onshape die STEP-Dateien `cad/rahmenknoten.step` und `cad/rahmenknoten_zu.step` importieren.

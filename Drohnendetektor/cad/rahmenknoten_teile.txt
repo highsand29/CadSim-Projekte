@@ -105,7 +105,7 @@
 105 Akku_LiFePO4_18650_2               V =      17.3 cm3  bbox x   -95.0..  -30.0  y  -148.9.. -130.5  z   223.1..  241.5
 106 Akku_LiFePO4_18650_3               V =      17.3 cm3  bbox x   -95.0..  -30.0  y  -133.3.. -114.9  z   238.6..  257.0
 107 Pruef_Lautsprecher                 V =       1.4 cm3  bbox x    46.5..   73.5  y  -133.6.. -112.8  z   219.6..  240.4
-108 Regenhaube                         V =      21.9 cm3  bbox x  -135.0..  135.0  y   -60.8..  -29.3  z   344.4..  383.6
+108 Regenhaube                         V =      34.0 cm3  bbox x  -135.0..  135.0  y   -60.8..   -8.1  z   323.1..  383.6
 109 Antennensattel                     V =       6.2 cm3  bbox x   -15.0..   15.0  y    -8.0..    8.0  z   433.9..  449.9
 110 LoRa_Antenne                       V =      13.6 cm3  bbox x    -6.0..    6.0  y    -6.0..    6.0  z   449.9..  569.9
 111 Seilschelle_Sl                     V =       1.4 cm3  bbox x  -156.0.. -144.0  y  -401.9.. -385.9  z    46.2..   55.2

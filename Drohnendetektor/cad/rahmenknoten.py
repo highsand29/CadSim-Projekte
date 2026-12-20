@@ -250,8 +250,8 @@ for k, a_ in enumerate(akkus):
 teile["Pruef_Lautsprecher"] = platte_lok(cq.Solid.makeCylinder(13.5, 2.5, V(60, y0w + 60, zb), EZ))
 # Regenhaube: Blech 1,5 mm, Winkel vor dem oberen Spaltende (Platte -> 20 mm unter den Deckel), Breite Wanne + 30
 hb = (wb + 30) / 2
-haube = cq.Solid.makeBox(2 * hb, 1.5, SPALT + T_DE + T_DI + 18, V(-hb, y0w + wl + 12, -T_PL - (SPALT + T_DE + T_DI + 18)))
-haube = haube.fuse(cq.Solid.makeBox(2 * hb, 12.5, 1.5, V(-hb, y0w + wl + 1, -T_PL - (SPALT + T_DE + T_DI + 18))))
+haube = cq.Solid.makeBox(2 * hb, 1.5, SPALT + T_DE + T_DI + 48, V(-hb, y0w + wl + 12, -T_PL - (SPALT + T_DE + T_DI + 48)))
+haube = haube.fuse(cq.Solid.makeBox(2 * hb, 12.5, 1.5, V(-hb, y0w + wl + 1, -T_PL - (SPALT + T_DE + T_DI + 48))))
 teile["Regenhaube"] = platte_lok(haube)
 
 # ---------------- im aufgestellten Zustand: Antenne, Spreizseil

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Drohnendetektor – Rahmen-Knoten 3D</title>
+<style>
+html,body{margin:0;height:100%;overflow:hidden;font:14px system-ui,sans-serif;background:#e9eef4}
+#c{width:100%;height:100%;display:block;touch-action:none}
+#panel{position:absolute;top:8px;left:8px;background:rgba(255,255,255,.92);border-radius:8px;padding:8px 10px;max-width:270px;max-height:calc(100% - 32px);overflow:auto;box-shadow:0 1px 4px rgba(0,0,0,.2)}
+#panel h1{font-size:15px;margin:0 0 6px}
+button{font:inherit;margin:2px 2px 2px 0;padding:5px 9px;border:1px solid #889;border-radius:5px;background:#fff;cursor:pointer}
+button.an{background:#1f3b73;color:#fff}
+label{display:block;white-space:nowrap}
+#tip{position:absolute;pointer-events:none;background:#222;color:#fff;padding:3px 7px;border-radius:4px;font-size:12px;display:none}
+#lade{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:18px}
+details summary{cursor:pointer;margin-top:6px}
+.hint{color:#555;font-size:12px;margin-top:6px}
+</style></head><body>
+<canvas id="c"></canvas><div id="lade">Lade Modell …</div>
+<div id="panel"><h1>Rahmen-Knoten</h1>
+<div><button id="b_auf" class="an">aufgestellt</button><button id="b_zu">zugeklappt</button></div>
+<div><button data-v="so">SO</button><button data-v="nw">NW</button><button data-v="o">Ost</button><button data-v="oben">oben</button><button data-v="unten">unten</button></div>
+<label><input type="checkbox" id="gitter" checked> Schutzgitter</label>
+<label><input type="checkbox" id="modul" checked> Platte und Modul</label>
+<label><input type="checkbox" id="xray"> durchscheinend</label>
+<details><summary>Bauteile</summary><div id="liste"></div></details>
+<div class="hint">Drehen: ziehen · Zoom: Mausrad/zwei Finger · Verschieben: rechte Maustaste/zwei Finger. Antippen zeigt den Teilenamen. Maße in mm, z nach oben, Süden = −y.</div>
+</div><div id="tip"></div>
+<script type="text/plain" id="daten">__DATEN__</script>
+<script type="text/plain" id="three">__THREE__</script>
+<script type="text/plain" id="orbit">__ORBIT__</script>
+<script type="module">
+const $=id=>document.getElementById(id);
+async function gunzip(b64){const bin=Uint8Array.from(atob(b64),c=>c.charCodeAt(0));
+ return await new Response(new Blob([bin]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer();}
+async function modul(b64,rep){let s=new TextDecoder().decode(await gunzip(b64));if(rep)s=s.replaceAll(rep[0],rep[1]);
+ return URL.createObjectURL(new Blob([s],{type:"text/javascript"}));}
+const threeUrl=await modul($("three").textContent);const THREE=await import(threeUrl);
+const {OrbitControls}=await import(await modul($("orbit").textContent,["from 'three'",`from '${threeUrl}'`]));
+const daten=JSON.parse(new TextDecoder().decode(await gunzip($("daten").textContent)));
+const dec=(b,T)=>new T(Uint8Array.from(atob(b),c=>c.charCodeAt(0)).buffer);
+const r=new THREE.WebGLRenderer({canvas:$("c"),antialias:true});r.setPixelRatio(Math.min(devicePixelRatio,2));
+const sc=new THREE.Scene();sc.background=new THREE.Color(0xe9eef4);
+THREE.Object3D.DEFAULT_UP.set(0,0,1);
+const cam=new THREE.PerspectiveCamera(35,1,5,20000);cam.up.set(0,0,1);
+sc.add(new THREE.HemisphereLight(0xffffff,0x88aa77,1.6));const dl=new THREE.DirectionalLight(0xffffff,1.6);dl.position.set(800,-1200,1500);sc.add(dl);
+const dl2=new THREE.DirectionalLight(0xffffff,0.6);dl2.position.set(-900,1000,300);sc.add(dl2);
+const boden=new THREE.Mesh(new THREE.CircleGeometry(1100,64),new THREE.MeshLambertMaterial({color:0xa8c48a,transparent:true,opacity:.55}));sc.add(boden);
+const ctl=new OrbitControls(cam,r.domElement);ctl.target.set(0,0,220);ctl.enableDamping=true;
+const gruppen={};
+function baue(teile){const g=new THREE.Group();for(const t of teile){const geo=new THREE.BufferGeometry();
+ geo.setAttribute("position",new THREE.BufferAttribute(dec(t.p,Float32Array),3));geo.setIndex(new THREE.BufferAttribute(dec(t.i,Uint32Array),1));
+ geo.computeVertexNormals();const m=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:t.farbe,metalness:.15,roughness:.6,side:THREE.DoubleSide}));
+ m.userData=t;g.add(m);}return g;}
+const auf=baue(daten.auf),zu=baue(daten.zu);sc.add(auf);sc.add(zu);zu.visible=false;
+let aktiv=auf;
+const namen=[...new Set(daten.auf.map(t=>t.gruppe))].sort();
+$("liste").innerHTML=namen.map(n=>`<label><input type="checkbox" data-g="${n}" checked> ${n}</label>`).join("");
+function sicht(){const aus=new Set([...document.querySelectorAll("[data-g]")].filter(e=>!e.checked).map(e=>e.dataset.g));
+ const xr=$("xray").checked;for(const g of [auf,zu])for(const m of g.children){const n=m.userData.name;let v=!aus.has(m.userData.gruppe);
+ if(!$("gitter").checked&&/Schutzgitter/.test(n))v=false;if(!$("modul").checked&&/Solarmodul|Platte/.test(n))v=false;m.visible=v;
+ m.material.transparent=xr;m.material.opacity=xr&&!/Mikrofon|Sinter|Akku|Platine/.test(n)?0.25:1;m.material.depthWrite=!xr||m.material.opacity==1;}}
+document.querySelectorAll("input").forEach(e=>e.onchange=sicht);
+function zustand(z){auf.visible=z=="auf";zu.visible=z=="zu";aktiv=z=="auf"?auf:zu;$("b_auf").classList.toggle("an",z=="auf");$("b_zu").classList.toggle("an",z=="zu");
+ const b=new THREE.Box3().setFromObject(aktiv);const c=b.getCenter(new THREE.Vector3());ctl.target.copy(c);boden.visible=z=="auf";}
+$("b_auf").onclick=()=>zustand("auf");$("b_zu").onclick=()=>zustand("zu");
+const V={so:[1,-1.4,.75],nw:[-1.1,1.3,.6],o:[1.8,0,.1],oben:[.01,-.02,2],unten:[.5,.3,-1]};
+function blick(k){const d=new THREE.Vector3(...V[k]).normalize().multiplyScalar(1900);cam.position.copy(ctl.target).add(d);}
+document.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>blick(b.dataset.v));
+zustand("auf");blick("so");
+const ray=new THREE.Raycaster(),ms=new THREE.Vector2();
+r.domElement.addEventListener("pointerup",e=>{const rc=r.domElement.getBoundingClientRect();ms.set((e.clientX-rc.left)/rc.width*2-1,-(e.clientY-rc.top)/rc.height*2+1);
+ ray.setFromCamera(ms,cam);const h=ray.intersectObjects(aktiv.children.filter(m=>m.visible))[0];const tip=$("tip");
+ if(h){tip.textContent=h.object.userData.name.replaceAll("_"," ");tip.style.left=(e.clientX+10)+"px";tip.style.top=(e.clientY+10)+"px";tip.style.display="block";}else tip.style.display="none";});
+function groesse(){const w=innerWidth,h=innerHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();}
+addEventListener("resize",groesse);groesse();$("lade").remove();
+(function loop(){requestAnimationFrame(loop);ctl.update();r.render(sc,cam);})();
+</script></body></html>
