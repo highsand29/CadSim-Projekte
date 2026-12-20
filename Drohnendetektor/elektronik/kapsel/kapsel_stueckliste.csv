@@ -1,0 +1,6 @@
+Referenz;Wert;Bauform;Hinweis;Blatt
+U1;IM72D128VV01;PG-LLGA-5-3 (4×3 mm);Schallöffnung nach Datenblatt, Platinenloch unter der Öffnung;Kapselplatine
+C1;100n;0402;;Kapselplatine
+C2;1µ;0402;;Kapselplatine
+JP1;LR-Wahl;Lötbrücke 3-pol.;Mikrofon A eines Paars: GND (linker Kanal), B: VDD;Kapselplatine
+J1;Kabel zur Hauptplatine;Lötpads;4 Adern geschirmt, Schirm an GND;Kapselplatine

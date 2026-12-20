@@ -146,7 +146,7 @@ Die genaue Belegung legt der Device Configurator von ModusToolbox fest; ob die 6
 
 ### 5.1 Aufbau
 
-- **Gehäuse:** Sechseckiger Kopf aus ASA (Ø ca. 70 mm, 60 mm hoch) auf dem mittleren Scharnier, dicht
+- **Gehäuse:** Sechseckiger Kopf aus ASA (Schlüsselweite 87 mm, Eckmaß 100 mm, 78 mm hoch; CAD `cad/funkkopf.py`) auf dem mittleren Scharnier, dicht
   verschlossen, mit Druckausgleichsmembran. Kunststoff ist für die Funkwellen durchlässig; die Wand
   sollte dünn und ohne Ruß sein (Ruß macht Kunststoff leitfähig und dämpft).
 - **Antennen:** 6 senkrechte Antennenplatinen à 60° und eine waagrechte oben. Jede trägt ein Patch
@@ -234,7 +234,7 @@ Kabel 6-adrig: 3V3, GND, UART TX, UART RX (1 Mbit/s), EN, IRQ.
 | Stecker | Gegenstelle | Pole | Typ (Vorschlag) |
 |---|---|---|---|
 | J1 | Solarmodul | 2 | Federklemme, verpolgeschützt |
-| J2 | Akkuhalter (+, −, 2 NTC) | 4 | JST XH oder vergleichbar |
+| J2 | Akkuhalter (+, −, 2 NTC, NTC-Masse) | 5 | JST XH oder vergleichbar (5. Pol: eigene NTC-Masse, da Akku-Minus hinter den Schutz-FETs liegt) |
 | J3 | Heizfolie | 2 | JST PH |
 | J4–J6 | Mikrofonpaare | je 2 × 4 | JST GH 1,25 mm, verriegelnd |
 | J7 | Funkkopf | 6 | JST GH, verriegelnd |
@@ -244,6 +244,25 @@ Kabel 6-adrig: 3V3, GND, UART TX, UART RX (1 Mbit/s), EN, IRQ.
 
 In der Serie können die Mikrofonkabel direkt verlötet und vergossen werden (spart ca. 1,5 €, siehe
 `KOSTEN.md`); im Muster werden Stecker verwendet, damit Kapseln getauscht werden können.
+
+### 7.1 Schaltpläne und CAD (Entwurf A, 20.12.2026)
+
+| Baugruppe | Schaltplan (KiCad 9, PDF) | Bauteile | ERC |
+|---|---|---|---|
+| Hauptplatine | `elektronik/hauptplatine/hauptplatine.pdf` (Energie, Prozessor, Audio, Funk und Sensoren) | 161 | 0 Fehler, 0 Warnungen |
+| Funkkopf | `elektronik/funkkopf/funkkopf.pdf` (Antennen und Umschalter, Empfänger, MCU und Versorgung) | 82 | 0 Fehler, 0 Warnungen |
+| Kapselplatine | `elektronik/kapsel/kapsel.pdf` | 5 | 0 Fehler, 0 Warnungen |
+
+- Erzeugt aus Python-Netzlisten (`elektronik/hauptplatine.py`, `elektronik/funkkopf_schaltplan.py`,
+  Generator `elektronik/kisch.py`); Änderungen dort vornehmen und neu erzeugen, nicht im KiCad-Editor.
+  Je Projekt liegen KiCad-Dateien, PDF, ERC-Bericht, Netzliste und Stückliste (CSV) im Ordner.
+- Darstellung: Netzlabels an den Pinenden statt gezeichneter Leitungen; gleiche Namen sind verbunden.
+- **Grenzen:** Pinnummern der ICs sind Platzhalter (Pins nach Funktion benannt), außer W25Q128JW,
+  IM72D128VV01 und Steckverbindern. Werte sind Startwerte; HF-Anpassungen (SX1262, SX1280, LNA) als
+  Blöcke „nach Referenzdesign“. Footprints fehlen noch. Der ERC prüft Verbindungen und Pintypen,
+  nicht die Schaltungsfunktion.
+- CAD Funkkopf: `cad/funkkopf.py` → `funkkopf.step`, Ansichten `cad/funkkopf_ansichten.png`. Der Kopf
+  sitzt mit einem Sattel und 2 × M3 auf dem mittleren Scharnierauge, der LoRa-Stab oben auf dem Radom.
 
 ## 8. Leiterplatten, EMV und Schutz
 

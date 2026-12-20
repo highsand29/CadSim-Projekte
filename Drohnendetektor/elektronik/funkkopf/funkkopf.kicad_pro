@@ -1,0 +1,24 @@
+{
+  "meta": {
+    "filename": "funkkopf.kicad_pro",
+    "version": 1
+  },
+  "sheets": [
+    [
+      "16e38c92-8ab1-4f54-a178-3cfc35acc5af",
+      ""
+    ],
+    [
+      "145c3ec0-90e3-45f2-8d2d-2f183bf882fb",
+      "Antennen und Umschalter"
+    ],
+    [
+      "a474642f-1569-4a57-9eec-68b4a1552a7d",
+      "Empf\u00e4nger"
+    ],
+    [
+      "9b10d01f-24b2-461f-80e3-2d382c770378",
+      "MCU und Versorgung"
+    ]
+  ]
+}

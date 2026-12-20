@@ -1,0 +1,83 @@
+Referenz;Wert;Bauform;Hinweis;Blatt
+AE1;Patch 2,4 GHz S1;Antennenplatine;Koax/Mikrostreifen zur Basisplatine, Längen je Band gleich;Antennen und Umschalter
+C1;10p;0402;DC-Sperre;Antennen und Umschalter
+AE2;Patch 2,4 GHz S2;Antennenplatine;Koax/Mikrostreifen zur Basisplatine, Längen je Band gleich;Antennen und Umschalter
+C2;10p;0402;DC-Sperre;Antennen und Umschalter
+AE3;Patch 2,4 GHz S3;Antennenplatine;Koax/Mikrostreifen zur Basisplatine, Längen je Band gleich;Antennen und Umschalter
+C3;10p;0402;DC-Sperre;Antennen und Umschalter
+AE4;Patch 2,4 GHz S4;Antennenplatine;Koax/Mikrostreifen zur Basisplatine, Längen je Band gleich;Antennen und Umschalter
+C4;10p;0402;DC-Sperre;Antennen und Umschalter
+AE5;Patch 2,4 GHz S5;Antennenplatine;Koax/Mikrostreifen zur Basisplatine, Längen je Band gleich;Antennen und Umschalter
+C5;10p;0402;DC-Sperre;Antennen und Umschalter
+AE6;Patch 2,4 GHz S6;Antennenplatine;Koax/Mikrostreifen zur Basisplatine, Längen je Band gleich;Antennen und Umschalter
+C6;10p;0402;DC-Sperre;Antennen und Umschalter
+AE7;Patch 2,4 GHz OBEN;Deckplatine;Koax/Mikrostreifen zur Basisplatine, Längen je Band gleich;Antennen und Umschalter
+C7;10p;0402;DC-Sperre;Antennen und Umschalter
+C8;10p;0402;DC-Sperre;Antennen und Umschalter
+R1;49,9 (HF-Abschluss);0402;Referenzeingang: Rauschboden;Antennen und Umschalter
+U1;SKY13418-485LF (2,4 GHz);QFN-20 4×4;Steuerpegel/VDD gegen Datenblatt prüfen (ggf. 1,8-V-Variante); Pinnummern vorläufig – vor Layout gegen Datenblatt prüfen;Antennen und Umschalter
+C9;100n;0402;;Antennen und Umschalter
+C10;10p;0402;DC-Sperre;Antennen und Umschalter
+AE8;Patch 5,8 GHz S1;Antennenplatine;Koax/Mikrostreifen zur Basisplatine, Längen je Band gleich;Antennen und Umschalter
+C11;2p2;0402;DC-Sperre;Antennen und Umschalter
+AE9;Patch 5,8 GHz S2;Antennenplatine;Koax/Mikrostreifen zur Basisplatine, Längen je Band gleich;Antennen und Umschalter
+C12;2p2;0402;DC-Sperre;Antennen und Umschalter
+AE10;Patch 5,8 GHz S3;Antennenplatine;Koax/Mikrostreifen zur Basisplatine, Längen je Band gleich;Antennen und Umschalter
+C13;2p2;0402;DC-Sperre;Antennen und Umschalter
+AE11;Patch 5,8 GHz S4;Antennenplatine;Koax/Mikrostreifen zur Basisplatine, Längen je Band gleich;Antennen und Umschalter
+C14;2p2;0402;DC-Sperre;Antennen und Umschalter
+AE12;Patch 5,8 GHz S5;Antennenplatine;Koax/Mikrostreifen zur Basisplatine, Längen je Band gleich;Antennen und Umschalter
+C15;2p2;0402;DC-Sperre;Antennen und Umschalter
+AE13;Patch 5,8 GHz S6;Antennenplatine;Koax/Mikrostreifen zur Basisplatine, Längen je Band gleich;Antennen und Umschalter
+C16;2p2;0402;DC-Sperre;Antennen und Umschalter
+AE14;Patch 5,8 GHz OBEN;Deckplatine;Koax/Mikrostreifen zur Basisplatine, Längen je Band gleich;Antennen und Umschalter
+C17;2p2;0402;DC-Sperre;Antennen und Umschalter
+C18;2p2;0402;DC-Sperre;Antennen und Umschalter
+R2;49,9 (HF-Abschluss);0402;Referenzeingang: Rauschboden;Antennen und Umschalter
+U2;SKY13418-485LF (5,8 GHz);QFN-20 4×4;Steuerpegel/VDD gegen Datenblatt prüfen (ggf. 1,8-V-Variante); Pinnummern vorläufig – vor Layout gegen Datenblatt prüfen;Antennen und Umschalter
+C19;100n;0402;;Antennen und Umschalter
+C20;2p2;0402;DC-Sperre;Antennen und Umschalter
+FL1;SAW-Bandpass 2400–2483,5 MHz;1,4×1,1;unterdrückt LTE B7/B40;Empfänger
+N1;Anpassung SX1280 RFIO;diskret;nach Semtech-Referenzdesign SX1280 (nur Empfang, kein PA-Zweig);Empfänger
+U3;SX1280 (Pegelempfänger 2,4 GHz);QFN-24 4×4;RSSI je Kanal, ELRS-Pakete; Pinnummern vorläufig – vor Layout gegen Datenblatt prüfen;Empfänger
+Y1;52 MHz;2016;Lastkapazität intern (Datenblatt);Empfänger
+L1;15 µH (DC-DC);0805;;Empfänger
+C21;470n;0402;;Empfänger
+C22;10µ;0603;;Empfänger
+C23;100n;0402;;Empfänger
+FL2;Bandpass 5725–5875 MHz;LTCC 2,0×1,25;;Empfänger
+U4;BGAU1A10 (LNA 1);TSNP-6;Anpassung/DC-Sperren nach Datenblatt; Pinnummern vorläufig – vor Layout gegen Datenblatt prüfen;Empfänger
+C24;1p5;0402;DC-Sperre;Empfänger
+C25;1p5;0402;DC-Sperre;Empfänger
+U5;BGAU1A10 (LNA 2);TSNP-6;Pinnummern vorläufig – vor Layout gegen Datenblatt prüfen;Empfänger
+C26;1p5;0402;DC-Sperre;Empfänger
+U6;AD8317 (Log-Detektor);LFCSP-8 2×3;Messbetrieb (VOUT=VSET); Pinnummern vorläufig – vor Layout gegen Datenblatt prüfen;Empfänger
+R3;52,3;0402;Eingangsabschluss nach Datenblatt;Empfänger
+C27;1p5;0402;AC-Masse INLO;Empfänger
+C28;offen;0402;Videobandbreite: ohne C ca. 10 MHz, für 2 MS/s ggf. 10–22 pF;Empfänger
+R4;TADJ;0402;Temperaturabgleich bei 5,8 GHz nach Datenblatt;Empfänger
+C29;1µ;0402;;Empfänger
+C30;100n;0402;;Empfänger
+C31;100n;0402;;Empfänger
+R5;100;0402;;Empfänger
+C32;1n;0402;Antialiasing;Empfänger
+J1;Kabel zur Hauptplatine (J7);JST GH 6-pol.;Kabel durch die Kabelverschraubung M12;MCU und Versorgung
+FB1;Ferrit 600 Ω@100 MHz;0603;;MCU und Versorgung
+C33;10µ;0603;;MCU und Versorgung
+C34;10µ;0603;;MCU und Versorgung
+D1;ESD 3,3 V;SOD-882;;MCU und Versorgung
+R6;47;0402;;MCU und Versorgung
+R7;47;0402;;MCU und Versorgung
+R8;47;0402;;MCU und Versorgung
+R9;1k;0402;Hauptplatine hält den Kopf im Reset (EN);MCU und Versorgung
+R10;10k;0402;;MCU und Versorgung
+C35;100n;0402;;MCU und Versorgung
+U7;STM32G031K8 (Kopf-MCU);LQFP-32;ADC 2,5 MS/s; Portnamen nach Funktion gewählt, Zuordnung mit CubeMX prüfen; Pinnummern vorläufig – vor Layout gegen Datenblatt prüfen;MCU und Versorgung
+C36;4µ7;0603;;MCU und Versorgung
+C37;100n;0402;;MCU und Versorgung
+C38;100n;0402;;MCU und Versorgung
+RT1;NTC 10k (Kopf);0402;Temperaturgang der Antennenpegel;MCU und Versorgung
+R11;10k 0,1 %;0402;;MCU und Versorgung
+J2;Tag-Connect TC2030 (SWD);TC2030-IDC-NL Pads;;MCU und Versorgung
+U8;TPS22917 (5,8-GHz-Kette);SOT-23-6;5,8-GHz-Kette nur während der Messfenster an (115 mW); Pinnummern vorläufig – vor Layout gegen Datenblatt prüfen;MCU und Versorgung
+R12;100k;0402;;MCU und Versorgung

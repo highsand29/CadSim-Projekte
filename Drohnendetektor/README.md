@@ -33,6 +33,9 @@ Funkpeilung: `sim/funkpeilung.py`; Optik: `sim/optik.py`.
   Ergebnisse landen in `ergebnisse/`. Kernmodule: `akustik.py` (Ausbreitung, Hintergrund, Empa-Quellmodelle),
   `doa.py` / `gehaeuse_doa.py` (Monte-Carlo-Peilung), `geometrien_aufloesung.py` (Cramér-Rao-Schranke).
 - `ergebnisse/` – Tabellen und Diagramme der Simulationen.
+- `elektronik/` – Schaltpläne (KiCad 9) der Hauptplatine, des Funkkopfs und der Kapselplatine, erzeugt aus
+  Python-Netzlisten (`python hauptplatine.py`, `python funkkopf_schaltplan.py`; braucht `kicad-cli` ≥ 8).
+  PDF, ERC-Bericht, Netzliste und Stückliste liegen im jeweiligen Unterordner.
 - `daten/pvgis/` – stündliche Einstrahlung und Temperatur 2015–2020 von PVGIS (EU JRC), gzip-komprimiert.
 - `fem/` – Schalenmodelle des Sensorkopfs (Scheibe V1–V4, Pyramide p35/p50) und das Thermik-Modell der
   Elektronikwanne (`fem/thermik/`, Startbefehle in `rechnen.sh`) für die FEM-Toolchain
@@ -43,7 +46,8 @@ Funkpeilung: `sim/funkpeilung.py`; Optik: `sim/optik.py`.
   `--zu` `klappknoten_zu.step` (Transportzustand); `render.py` erzeugt `klappknoten.png`; Teilelisten in `*_teile.txt`.
   `kapseln.py` erzeugt die Kapselkonzepte `kapsel_A/B/C/D.step` und `kapseln_kennwerte.json` (für
   `sim/kapsel_akustik.py`), `kapseln_render.py` die Bilder `kapseln_3d.png` und `kapseln_schnitt.png`,
-  `rohrkapsel_render.py` das Bild `rohrkapsel.png` (Konzept D), `ansichten.py` 3D-Ansichten aus 12 Blickwinkeln
+  `rohrkapsel_render.py` das Bild `rohrkapsel.png` (Konzept D), `funkkopf.py` den Funkkopf (`funkkopf.step`),
+  `funkkopf_ansichten.py` dessen Bilder (`funkkopf_ansichten.png`), `ansichten.py` 3D-Ansichten aus 12 Blickwinkeln
   (`ansichten.png`, Einzelbilder in `ansichten/`, pyvista). Optionen von `klappknoten.py`: `--zu`,
   `--ohne-schild`, `--grosses-schild`.
 

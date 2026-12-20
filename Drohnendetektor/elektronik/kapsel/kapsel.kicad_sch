@@ -1,0 +1,6 @@
+(kicad_sch (version 20230121) (generator eeschema) (uuid f3bf8a3a-6090-4db9-959b-14447e0c4209) (paper "A4")
+(title_block (title "Drohnendetektor Kapselplatine - Übersicht") (date "2026-12-20") (rev "A (Entwurf)") (company "Drohnendetektor Klapp-Knoten") (comment 1 "Entwurf, nicht geprüft") (comment 2 "Pinnummern ICs vorläufig"))
+(lib_symbols)
+(sheet (at 20 60) (size 70 25) (fields_autoplaced) (stroke (width 0.1524) (type solid)) (fill (color 0 0 0 0.0000)) (uuid 18e242a0-23b4-4d91-b519-433f71d0c153) (property "Sheetname" "Kapselplatine" (at 20 59.30 0) (effects (font (size 1.6 1.6)) (justify left bottom))) (property "Sheetfile" "kapsel_mic.kicad_sch" (at 20 85.60 0) (effects (font (size 1.27 1.27)) (justify left top))) (instances (project "kapsel" (path "/f3bf8a3a-6090-4db9-959b-14447e0c4209" (page "2")))))
+(sheet_instances (path "/" (page "1")))
+)
