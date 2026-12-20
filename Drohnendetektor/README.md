@@ -58,5 +58,5 @@ Python ≥ 3.11 mit numpy, scipy, matplotlib; für `cad/` zusätzlich cadquery. 
   Stromaufnahmen, Preise). Die Dokumente nennen jeweils Quelle und Grenzen. Vor Entscheidungen durch Messungen am
   Funktionsmuster ersetzen.
 - Werkstoffwerte in `fem/` sind Platzhalter, nicht für Kundenberichte.
-- Ursprünglich entstanden in `highsand29/Simulations`, Ordner `konzepte/drohnendetektor/`
+- Ursprünglich entstanden in `highsand29/Simulations`, Ordner `konzepte/drohnendetektor/` (dort seit 20.12.2026 entfernt; dieser Ordner ist die einzige Fassung)
   (Branch `claude/intelligent-edison-bx9ui4`).
