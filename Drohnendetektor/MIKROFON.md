@@ -16,7 +16,7 @@ Zweitquelle: TDK T5838. Kein Elektret.
 | Gleichlauf im Array | ab Werk gut, im Feld driftend | ab Werk eng, bleibt stabil |
 | Elektronik | Vorverstärker + 6 ADC-Kanäle nötig, analoge Kabel zu den Stützen störanfällig | PDM direkt in die MDF des STM32U5, digitale Kabel, kein ADC |
 | Fertigung | meist Handlöten / Stecker | Reflow-Lötung auf die Kapselplatine |
-| Größe, Preis | Ø6–10 mm, 0,3–1 € | 3,5 × 2,65 mm, 0,4–1,5 € |
+| Größe, Preis | Ø6–10 mm, 0,3–1 € | 4 × 3 × 1,2 mm (IM72D128), 0,4–1,5 € |
 
 Der Ausschlag gibt die **Laufzeitstabilität über Jahre im Freien**. Elektret gewinnt nur beim Eigenrauschen, und das rechnet sich nicht (siehe unten).
 
@@ -68,11 +68,11 @@ Jedes MEMS-Mikrofon hat eine Tiefenabsenkung durch eine winzige Ausgleichsöffnu
 ## Betrieb
 
 - **Stromsparend schalten:** Ist die Umgebung lauter als etwa 35 dB(A) (Tag, Wind), laufen die Mikrofone im Low-Power-Modus: 6 × 160 µA ≈ 1,7 mW. Ist es ruhig (Nacht), im High-Performance-Modus: 6 × 430 µA ≈ 4,6 mW. Der Modus wird über den PDM-Takt der MDF umgeschaltet.
-  - Ob die 71,5 dB SNR nur im High-Performance-Modus gelten, steht nicht im Produktbrief und ist im Datenblatt zu prüfen.
+  - Geklärt mit dem Datenblatt: 71,5 dB SNR gelten bei 3,072 MHz Takt; bei 1,536 MHz sind es 70 dB (0,35 mA), bei 768 kHz 67 dB (0,16 mA). Details in `ELEKTRONIK.md`.
   - Das Energiebudget (`ENERGIEBILANZ.md`, unkritisch bis etwa 25 mW) verkraftet beides.
 - **Die Weckfunktion des T5838 wird nicht gebraucht**, weil das Array ohnehin dauerhaft läuft. Fällt die Wahl doch auf „Array nur bei Verdacht“, ist der T5838 dafür die beste Wahl.
 - **Kosten:** 6 × IM72D128VV01 kosten etwa 7–9 € statt 4,5 € (`KOSTEN.md` angepasst: 65–80 € Herstellkosten).
-- **Lieferbarkeit:** Ein Distributor nennt 30 Wochen Lieferzeit, andere haben Lagerbestand. Deshalb die Platine so auslegen, dass auch der T5838 passt. Beide haben die gleiche Gehäusegröße (3,5 × 2,65 mm) mit Schallöffnung unten. Die Pinbelegung ist zu prüfen, eventuell sind zwei Footprint-Varianten nötig.
+- **Lieferbarkeit:** Ein Distributor nennt 30 Wochen Lieferzeit, andere haben Lagerbestand. Deshalb die Platine so auslegen, dass auch der T5838 passt. Korrektur Dezember 2026: Das IM72D128VV01 misst laut Datenblatt 4 × 3 × 1,2 mm (PG-LLGA-5-3), der T5838 ist kleiner. Die Kapselplatine braucht deshalb zwei Footprint-Varianten. Das IM73D122V01 hat dasselbe Gehäuse und dieselbe Pinbelegung wie das IM72D128 (siehe `ELEKTRONIK.md`).
 
 ## Am Muster prüfen
 

@@ -63,7 +63,7 @@ Bisherige Stückliste (`PRODUKT.md` 4.3, 1000 Stück): 100–120 €, mit Reserv
 | Baugruppe | Lösung | € |
 |---|---|---|
 | Mikrofone | 6 × Infineon IM72D128VV01 (ca. 1,2–1,5 €), alle gleich, Array dauerhaft aktiv; Begründung in `MIKROFON.md`. Sparvariante: 2 × T5838 + 4 × einfache PDM-Mikrofone, 4,5 € | 7–9 |
-| Prozessor | STM32U5 kleine Variante; 6 Mikrofone über die Hardware-Filter (MDF), kein FPGA | 4 |
+| Prozessor | STM32U5 kleine Variante; 6 Mikrofone über die Hardware-Filter (MDF), kein FPGA. Neuer Stand `ELEKTRONIK.md`: PSoC Edge E83 (+5 € mit 6-Lagen-Platine), STM32U5 als Sparvariante | 4 |
 | Funk | LoRa-Chip SX1262 direkt auf der Platine, Leiterbahnantenne oder Draht in der Stütze | 4 |
 | Remote-ID-Empfänger | ESP32-C3-Modul (Wi-Fi + Bluetooth); dient auch für die Einrichtung per Smartphone | 2 |
 | Lage | Beschleunigung + Magnetometer (Ausrichtung automatisch) | 1,5 |

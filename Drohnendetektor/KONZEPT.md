@@ -271,6 +271,9 @@ Folgerungen:
 
 ## 5. Bauteile
 
+> **Stand Dezember 2026:** Die Elektronik ist in `ELEKTRONIK.md` neu ausgelegt: PSoC Edge E83 statt STM32U5
+> (STM32U5 bleibt Sparvariante), 6 × IM72D128VV01, LoRaWAN mit Server-Fusion. Dieser Abschnitt ist der ältere Stand.
+
 ### Mikrofone
 
 - **TDK T5838** (PDM, 68 dB(A) SNR, Low-Power 130 µA, High-Performance 330 µA, eingebaute

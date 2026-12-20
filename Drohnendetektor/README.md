@@ -19,8 +19,10 @@ ein flächendeckendes, redundantes Sensornetz. Stand 16.12.2026.
 | `KAPSELN.md` | Mikrofonkapseln: Konzepte A–C (Lochkappe, Schaum, Sinterkuppel) und **D, die Rohrkapsel im Rahmen (aktuell)**, mit CAD, Schnitten, Akustikmodell und Bewertung |
 | `MIKROFON.md` | Mikrofonwahl: MEMS statt Elektret, Infineon IM72D128VV01 (Zweitquelle TDK T5838), Reichweite gegen Eigenrauschen |
 | `THERMIK.md` | Thermik der Elektronikwanne (FEM): Sommer/Winter, Nordschild, Dämmung, Hinterlüftung, Akkuheizung |
+| `ELEKTRONIK.md` | **Elektronik:** IM72D128VV01, PSoC Edge E83, Blockschaltbild, Pins, Energiebudget, Stückliste, Peilung im Knoten, Triangulation am Server, LoRaWAN-Protokoll, Flottensteuerung |
 
 Schlagregen auf die Wanne und Regenblende Nord: `KLAPPKNOTEN.md`, Abschnitt 3 (`sim/schlagregen.py`).
+Elektronik-Rechnungen: `sim/doa_pipeline.py` (Peilung SRP-PHAT), `sim/fusion.py` (Triangulation, LoRa-Funkzeit), `sim/blockschaltbild.py`.
 
 ## Ordner
 
