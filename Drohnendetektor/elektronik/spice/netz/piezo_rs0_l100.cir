@@ -1,0 +1,37 @@
+* Piezo H-Bruecke Rs=0
+Vbat vb 0 3.3
+Rq vb vq 0.1
+Lq vq vm 2e-08
+Cvm vm cvm1 1e-06
+Resr cvm1 cvm2 0.01
+Lesl cvm2 0 5e-10
+Vah gah 0 PULSE(0 1 1e-07 1e-07 1e-07 0.0001247 0.00025)
+Val gal 0 PULSE(0 1 0.0001251 1e-07 1e-07 0.0001247 0.00025)
+Vbh gbh 0 PULSE(0 1 0.0001251 1e-07 1e-07 0.0001247 0.00025)
+Vbl gbl 0 PULSE(0 1 1e-07 1e-07 1e-07 0.0001247 0.00025)
+Bah vm oa I=V(vm,oa)*(1e-8+V(gah)**3/0.15)
+Bal oa 0 I=V(oa)*(1e-8+V(gal)**3/0.15)
+Bbh vm ob I=V(vm,ob)*(1e-8+V(gbh)**3/0.15)
+Bbl ob 0 I=V(ob)*(1e-8+V(gbl)**3/0.15)
+Dah oa vm dk
+Dal 0 oa dk
+Dbh ob vm dk
+Dbl 0 ob dk
+.model dk d is=1e-9 n=1.2 rs=0.1 cjo=50p
+Coa oa 0 20p
+Cob ob 0 20p
+Ra oa pa 0.001
+La pa p1 5e-08
+Rb ob pb 0.001
+Lb pb p2 5e-08
+C0 p1 p2 1e-08
+Rm p1 m1 1326
+Lm m1 m2 1.583
+Cm m2 m3 1e-09
+Vmess m3 p2 0
+.options method=gear reltol=1e-4 abstol=1e-9
+.control
+tran 2n 1.000000e-02
+wrdata /home/user/Simulations/CadSim-Projekte/Drohnendetektor/elektronik/spice/netz/piezo_rs0_l100.dat v(vm) i(Lq) i(La) v(p1,p2) i(Vmess)
+.endc
+.end

@@ -1,7 +1,7 @@
 (export (version "E")
   (design
     (source "/home/user/Simulations/CadSim-Projekte/Drohnendetektor/elektronik/kapsel/kapsel.kicad_sch")
-    (date "2026-12-20T12:27:37+0000")
+    (date "2026-12-20T13:22:17+0000")
     (tool "Eeschema 9.0.9-9.0.9~ubuntu24.04.1")
     (sheet (number "1") (name "/") (tstamps "/")
       (title_block
@@ -19,7 +19,7 @@
         (comment (number "7") (value ""))
         (comment (number "8") (value ""))
         (comment (number "9") (value ""))))
-    (sheet (number "2") (name "/Kapselplatine/") (tstamps "/18e242a0-23b4-4d91-b519-433f71d0c153/")
+    (sheet (number "2") (name "/Kapselplatine/") (tstamps "/aed490fb-b9fb-49d0-b5d2-ad57b6f173b2/")
       (title_block
         (title "Drohnendetektor Kapselplatine - Kapselplatine")
         (company "Drohnendetektor Klapp-Knoten")
@@ -47,8 +47,8 @@
       (property (name "Bauform") (value "0402"))
       (property (name "Sheetname") (value "Kapselplatine"))
       (property (name "Sheetfile") (value "kapsel_mic.kicad_sch"))
-      (sheetpath (names "/Kapselplatine/") (tstamps "/18e242a0-23b4-4d91-b519-433f71d0c153/"))
-      (tstamps "d722d50f-fb40-496d-97e1-db8fa30b7ab8"))
+      (sheetpath (names "/Kapselplatine/") (tstamps "/aed490fb-b9fb-49d0-b5d2-ad57b6f173b2/"))
+      (tstamps "0be90d15-fb2d-41e4-a7d0-bdd326383d8c"))
     (comp (ref "C2")
       (value "1µ")
       (fields
@@ -60,8 +60,8 @@
       (property (name "Bauform") (value "0402"))
       (property (name "Sheetname") (value "Kapselplatine"))
       (property (name "Sheetfile") (value "kapsel_mic.kicad_sch"))
-      (sheetpath (names "/Kapselplatine/") (tstamps "/18e242a0-23b4-4d91-b519-433f71d0c153/"))
-      (tstamps "93eb9d6e-cbca-4288-a9c1-c8c7b086adb8"))
+      (sheetpath (names "/Kapselplatine/") (tstamps "/aed490fb-b9fb-49d0-b5d2-ad57b6f173b2/"))
+      (tstamps "150703ef-3464-4267-a683-8c16ec1621bf"))
     (comp (ref "J1")
       (value "Kabel zur Hauptplatine")
       (fields
@@ -75,8 +75,8 @@
       (property (name "Hinweis") (value "4 Adern geschirmt, Schirm an GND"))
       (property (name "Sheetname") (value "Kapselplatine"))
       (property (name "Sheetfile") (value "kapsel_mic.kicad_sch"))
-      (sheetpath (names "/Kapselplatine/") (tstamps "/18e242a0-23b4-4d91-b519-433f71d0c153/"))
-      (tstamps "61015be7-9083-455f-9733-adf1d785e9eb"))
+      (sheetpath (names "/Kapselplatine/") (tstamps "/aed490fb-b9fb-49d0-b5d2-ad57b6f173b2/"))
+      (tstamps "8ca28eb5-6821-4312-82d7-47ac4cdcda52"))
     (comp (ref "JP1")
       (value "LR-Wahl")
       (fields
@@ -90,8 +90,8 @@
       (property (name "Hinweis") (value "Mikrofon A eines Paars: GND (linker Kanal), B: VDD"))
       (property (name "Sheetname") (value "Kapselplatine"))
       (property (name "Sheetfile") (value "kapsel_mic.kicad_sch"))
-      (sheetpath (names "/Kapselplatine/") (tstamps "/18e242a0-23b4-4d91-b519-433f71d0c153/"))
-      (tstamps "6298955f-f393-45a0-b885-e41c56105d18"))
+      (sheetpath (names "/Kapselplatine/") (tstamps "/aed490fb-b9fb-49d0-b5d2-ad57b6f173b2/"))
+      (tstamps "8749b027-b8d5-4f23-a248-c8984ff183b4"))
     (comp (ref "U1")
       (value "IM72D128VV01")
       (fields
@@ -105,8 +105,8 @@
       (property (name "Hinweis") (value "Schallöffnung nach Datenblatt, Platinenloch unter der Öffnung"))
       (property (name "Sheetname") (value "Kapselplatine"))
       (property (name "Sheetfile") (value "kapsel_mic.kicad_sch"))
-      (sheetpath (names "/Kapselplatine/") (tstamps "/18e242a0-23b4-4d91-b519-433f71d0c153/"))
-      (tstamps "67711e64-9050-4ca1-8a2b-c19ddd192094")))
+      (sheetpath (names "/Kapselplatine/") (tstamps "/aed490fb-b9fb-49d0-b5d2-ad57b6f173b2/"))
+      (tstamps "384ea8c1-aedc-442e-989f-e1d648ff7743")))
   (libparts
     (libpart (lib "dd") (part "C")
       (fields

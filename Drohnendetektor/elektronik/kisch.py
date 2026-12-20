@@ -120,7 +120,7 @@ class Sym:
         if self.kind == "FLAG":
             P.append(f'(pin power_out line (at 0 0 90) (length 0) hide (name "pwr" {e}) (number "1" {e}))')
         else:
-            ln = G if self.kind == "box" else 0
+            ln = G  # Zweipole: Pin bei ±2G, Strich bis zur Grafik bei ±G
             for nm, nr, t, x, y, side in self.pins():
                 ang = 0 if side == "L" else 180
                 P.append(f'(pin {t} line (at {x:.3f} {y:.3f} {ang}) (length {ln}) (name {q(nm)} {e}) (number {q(nr)} {e}))')

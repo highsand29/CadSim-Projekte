@@ -121,6 +121,8 @@ C46;1µ;0402;;Audio
 C47;100n;0402;;Audio
 R33;100k;0402;;Audio
 R34;100k;0402;;Audio
+R50;22;0603;Dämpfung Umladestrom, spice/piezo.py;Audio
+R51;22;0603;Dämpfung Umladestrom, spice/piezo.py;Audio
 LS1;Piezo 12 mm, ca. 4 kHz;J9 Lötpads;ca. 7 Vss an VBAT;Audio
 U18;SX1262 (LoRa);QFN-24 4×4;Pinnummern vorläufig – vor Layout gegen Datenblatt prüfen;Funk und Sensoren
 L5;15 µH (DC-DC);0805;;Funk und Sensoren

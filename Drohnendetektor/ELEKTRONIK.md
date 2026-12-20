@@ -88,8 +88,8 @@ Akku (67 dB, 1,7 mW). Ausgabe immer 16 kHz.
   Scharnierachse: hochflexibles Kabel mit TPE-Mantel und Schlaufe.
 - **Hauptplatine:** 33 Ω im Takt nahe am Prozessor, TVS-Array mit niedriger Kapazität an jedem
   Stecker, Lastschalter je Paar.
-- **Zeitreserve:** Datenausgabe spätestens 100 ns nach der Taktflanke. Halbe Periode bei 3,072 MHz:
-  163 ns, Kabel ca. 10 ns/m hin und zurück, Setup 10 ns: knapp, bei 1,536 MHz reichlich. Am Muster messen.
+- **Zeitreserve:** Datenausgabe spätestens 100 ns nach der Taktflanke. SPICE (Abschnitt 7.2): bei 1,536 MHz
+  über 180 ns Reserve, bei 3,072 MHz und 0,8 m nur ca. 20 ns, abhängig vom Mikrofontreiber. Am Muster messen.
 
 ## 4. Prozessor
 
@@ -249,20 +249,74 @@ In der Serie können die Mikrofonkabel direkt verlötet und vergossen werden (sp
 
 | Baugruppe | Schaltplan (KiCad 9, PDF) | Bauteile | ERC |
 |---|---|---|---|
-| Hauptplatine | `elektronik/hauptplatine/hauptplatine.pdf` (Energie, Prozessor, Audio, Funk und Sensoren) | 161 | 0 Fehler, 0 Warnungen |
+| Hauptplatine | `elektronik/hauptplatine/hauptplatine.pdf` (Energie, Prozessor, Audio, Funk und Sensoren) | 163 | 0 Fehler, 0 Warnungen |
 | Funkkopf | `elektronik/funkkopf/funkkopf.pdf` (Antennen und Umschalter, Empfänger, MCU und Versorgung) | 82 | 0 Fehler, 0 Warnungen |
 | Kapselplatine | `elektronik/kapsel/kapsel.pdf` | 5 | 0 Fehler, 0 Warnungen |
 
 - Erzeugt aus Python-Netzlisten (`elektronik/hauptplatine.py`, `elektronik/funkkopf_schaltplan.py`,
   Generator `elektronik/kisch.py`); Änderungen dort vornehmen und neu erzeugen, nicht im KiCad-Editor.
   Je Projekt liegen KiCad-Dateien, PDF, ERC-Bericht, Netzliste und Stückliste (CSV) im Ordner.
-- Darstellung: Netzlabels an den Pinenden statt gezeichneter Leitungen; gleiche Namen sind verbunden.
+- Darstellung Entwurf A: Netzlabels an den Pinenden statt gezeichneter Leitungen; gleiche Namen sind verbunden.
+- **Entwurf B mit gezeichneten Leitungen** (gleiche Netzliste, nur andere Darstellung):
+  `elektronik/hauptplatine_linien/hauptplatine.pdf` (Energie auf 2 Blätter geteilt, 5 Blätter A3),
+  `elektronik/funkkopf_linien/funkkopf.pdf`, `elektronik/kapsel_linien/kapsel.pdf`.
+  - Erzeugt mit `elektronik/hauptplatine_linien.py` und `elektronik/funkkopf_linien.py` (Platzierung von
+    Hand im Skript, Leitungen automatisch gesucht mit `elektronik/linien.py`).
+  - Versorgungen als Versorgungssymbole, Netze zwischen den Blättern als globale Labels. Wo keine Leitung
+    gefunden wird, setzt das Skript lokale Labels (Hauptplatine: ESP_IO2, Funkkopf: SWDIO).
+  - Prüfung: ERC 0 Fehler, 0 Warnungen. Die von KiCad exportierte Netzliste wird automatisch mit der
+    Soll-Netzliste verglichen: Hauptplatine 141/141, Funkkopf 87/87, Kapsel 5/5 Netze gleich.
+  - Schönheitsfehler: Lange Leitungswege und einzelne überlappende Texte (Versorgungssymbole an
+    Pinnamen). Für das Layout ist das ohne Bedeutung; für eine Freigabefassung im Editor nachziehen.
+- **Entwurf A1 (20.12.2026):** R50/R51 (je 22 Ω) zwischen DRV8837 und Piezo, aus der SPICE-Rechnung (7.2).
 - **Grenzen:** Pinnummern der ICs sind Platzhalter (Pins nach Funktion benannt), außer W25Q128JW,
   IM72D128VV01 und Steckverbindern. Werte sind Startwerte; HF-Anpassungen (SX1262, SX1280, LNA) als
   Blöcke „nach Referenzdesign“. Footprints fehlen noch. Der ERC prüft Verbindungen und Pintypen,
   nicht die Schaltungsfunktion.
 - CAD Funkkopf: `cad/funkkopf.py` → `funkkopf.step`, Ansichten `cad/funkkopf_ansichten.png`. Der Kopf
   sitzt mit einem Sattel und 2 × M3 auf dem mittleren Scharnierauge, der LoRa-Stab oben auf dem Radom.
+
+### 7.2 Schaltungssimulation (SPICE, ngspice)
+
+Modelle und Skripte in `elektronik/spice/`, Ergebnisse in `pdm_ergebnis.md` und `piezo_ergebnis.md`. Werte,
+die nicht aus dem Schaltplan stammen (Treiberstärken, Kapazitäten, Kabeldaten, Piezo-Ersatzschaltbild),
+sind Annahmen und in den Skripten aufgeführt. Gemessen ist nichts.
+
+**PDM-Leitungen** (`pdm.py`): Takt über 33 Ω und Stern auf zwei Kabel, Daten beider Mikrofone zurück; Takt-
+und Datenader als gekoppelte Leitung im Schirm (5 ns/m, ca. 50 Ω). Reserve = Zeit, um die die Daten vor
+Abtastzeitpunkt minus 10 ns Setup stabil anliegen; Datenausgabe 100 ns nach der Taktflanke (Grenzwert).
+
+| Takt | Kabel | Reserve | Bemerkung |
+|---|---|---|---|
+| 1,536 MHz | 0,3–0,8 m | 185–201 ns | reichlich |
+| 3,072 MHz | 0,3 m | 38 ns | ausreichend |
+| 3,072 MHz | 0,8 m | 23 ns | knapp; mit schwachem Mikrofontreiber (200 Ω) −3 ns, also Bitfehler möglich |
+| 3,072 MHz | 1,5 m | 2 ns, bei starker Ader-Kopplung Bitfehler | nicht zulässig |
+
+- Der Takt kommt an beiden Mikrofonen ohne Doppelflanken an, auch ohne Serienwiderstand und mit
+  verschieden langen Kabeln. 33 Ω sind gut, 68 Ω verzögern ihn durch eine Stufe in der Flanke um 8 ns.
+- Engpass ist der Rückweg der Daten: Der Mikrofontreiber lädt das Kabel in mehreren Stufen um. Ein
+  Serienwiderstand in der Datenader an der Kapsel verschlechtert das (33 Ω: 15 statt 23 ns), also keiner.
+- Folgerung: Normalbetrieb 1,536 MHz ist sicher. Die Betriebsart 3,072 MHz (+1,5 dB SNR, +2 % Reichweite)
+  nur nach Messung am Muster freigeben oder auf die kurzen Kabel (M1–M4) beschränken. Kabel mit
+  Masseader zwischen CLK und DATA wählen (Kopplung klein halten). Am Muster: Augendiagramm an J4–J6
+  mit dem echten Kabel und Ausgangsstrom des IM72D128 aus dem Datenblatt nachtragen.
+
+**Prüflautsprecher** (`piezo.py`): DRV8837 an VBAT_PIEZO (1 µF), Piezo als Butterworth-Van-Dyke-Modell
+(C0 10 nF, Resonanz 4 kHz, Güte 30), Zuleitung 30–100 nH. Schall = Grundwelle des Stroms in der
+Bewegungsreihe; Handrechnung 3,2 mA, SPICE 3,1 mA.
+
+| Serienwiderstand gesamt | Spitzenstrom | Nachschwingen | Störung VBAT_PIEZO | Schall |
+|---|---|---|---|---|
+| 0 Ω (Entwurf A) | 1,5–1,7 A | 5–8 MHz | 80–110 mVss | Bezug |
+| 2 × 10 Ω | 0,45 A | keins | 50 mVss | −0,1 dB |
+| **2 × 22 Ω (übernommen)** | **0,13 A** | **keins** | **17 mVss** | **−0,3 dB** |
+| 2 × 47 Ω | 0,06 A | keins | 9 mVss | −0,6 dB |
+
+- Ohne Widerstand lädt die H-Brücke C0 über die Zuleitungsinduktivität: Spitzen bis 1,7 A (Grenze des
+  DRV8837 ca. 1,8 A) und ein Schwingen bei 5–8 MHz, genau während die Mikrofone den Prüfton aufnehmen.
+- Die Umladeverluste C0 · (2 · VBAT)² · f ≈ 1,7–1,9 mW hängen nicht vom Widerstand ab, sie entstehen nur
+  an einer anderen Stelle. Je 22 Ω in 0603 reichen (ca. 1 mW je Widerstand).
 
 ## 8. Leiterplatten, EMV und Schutz
 

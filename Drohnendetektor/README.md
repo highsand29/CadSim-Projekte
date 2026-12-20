@@ -36,6 +36,10 @@ Funkpeilung: `sim/funkpeilung.py`; Optik: `sim/optik.py`.
 - `elektronik/` – Schaltpläne (KiCad 9) der Hauptplatine, des Funkkopfs und der Kapselplatine, erzeugt aus
   Python-Netzlisten (`python hauptplatine.py`, `python funkkopf_schaltplan.py`; braucht `kicad-cli` ≥ 8).
   PDF, ERC-Bericht, Netzliste und Stückliste liegen im jeweiligen Unterordner.
+  Fassung mit gezeichneten Leitungen: `python hauptplatine_linien.py`, `python funkkopf_linien.py`
+  (Ordner `*_linien/`, mit automatischem Netzlistenvergleich). `elektronik/spice/`: ngspice-Modelle der
+  PDM-Leitungen (`pdm.py`) und des Piezo-Treibers (`piezo.py`). KiCad 9 und ngspice sind nicht
+  vorinstalliert und müssen je Sitzung nachinstalliert werden (KiCad 9 aus dem PPA kicad-9.0-releases).
 - `daten/pvgis/` – stündliche Einstrahlung und Temperatur 2015–2020 von PVGIS (EU JRC), gzip-komprimiert.
 - `fem/` – Schalenmodelle des Sensorkopfs (Scheibe V1–V4, Pyramide p35/p50) und das Thermik-Modell der
   Elektronikwanne (`fem/thermik/`, Startbefehle in `rechnen.sh`) für die FEM-Toolchain

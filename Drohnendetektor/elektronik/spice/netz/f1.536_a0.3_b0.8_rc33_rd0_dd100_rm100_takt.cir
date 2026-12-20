@@ -1,0 +1,22 @@
+* PDM-Paar f=1.536 MHz, Kabel A 0.3 m, B 0.8 m, R_clk 33.0, R_dat 0.0
+.model kab cpl R=0.15 0 0.15 L=2.4846e-07 3.5494e-08 2.4846e-07 G=0 0 0 C=1.0500e-10 -1.5000e-11 1.0500e-10 length=1
+Vclk ck0 0 PULSE(0 1.8 2e-08 2e-09 2e-09 3.2352083333333333e-07 6.510416666666666e-07)
+Rmcu ck0 ck1 25.0
+Rs ck1 ck2 33.0
+Tbahn ck2 0 ckj 0 Z0=50 TD=3e-10
+Cesdc ckj 0 5e-13
+Tbahnd dj 0 dmcu 0 Z0=50 TD=3e-10
+Cmcu dmcu 0 5e-12
+Cesdd dj 0 5e-13
+Pa ckj dj 0 cka dka 0 kab len=0.3
+Pb ckj dj 0 ckb dkb 0 kab len=0.8
+Cca cka 0 5e-12
+Ccb ckb 0 5e-12
+Rla dka 0 1e9
+Rlb dkb 0 1e9
+.options method=gear reltol=1e-4
+.control
+tran 0.05n 2.6242e-06
+wrdata /home/user/Simulations/CadSim-Projekte/Drohnendetektor/elektronik/spice/netz/f1.536_a0.3_b0.8_rc33_rd0_dd100_rm100_takt.dat v(ck1) v(cka) v(ckb) v(dmcu) v(dka) v(dkb)
+.endc
+.end

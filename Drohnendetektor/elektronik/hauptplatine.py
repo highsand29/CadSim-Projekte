@@ -248,9 +248,12 @@ for k, (paar, j) in enumerate([("12", "J4"), ("34", "J5"), ("56", "J6")]):
 A += [
     Part(nxt("U"), DRV8837, "DRV8837 (Piezo Gegentakt)", {"VM": "VBAT_PIEZO", "VCC": "V1V8", "IN1": "PIEZO_A",
                                                            "IN2": "PIEZO_B", "nSLEEP": "EN_PIEZO", "GND": "GND",
-                                                           "OUT1": "PIEZO_P", "OUT2": "PIEZO_N"}, "WSON-8", HIN),
+                                                           "OUT1": "PIEZO_OP", "OUT2": "PIEZO_ON"}, "WSON-8", HIN),
     c("1µ", "VBAT_PIEZO"), c("100n", "V1V8"),
     r("100k", "PIEZO_A", "GND"), r("100k", "PIEZO_B", "GND"),
+    # Serienwiderstände dämpfen den Umladestrom in C0 des Piezos (SPICE: spice/piezo.py, 1,5 A -> 0,13 A, -0,3 dB Schall)
+    Part("R50", R, "22", {"1": "PIEZO_OP", "2": "PIEZO_P"}, "0603", "Dämpfung Umladestrom, spice/piezo.py"),
+    Part("R51", R, "22", {"1": "PIEZO_ON", "2": "PIEZO_N"}, "0603", "Dämpfung Umladestrom, spice/piezo.py"),
     Part("LS1", PIEZO, "Piezo 12 mm, ca. 4 kHz", {"1": "PIEZO_P", "2": "PIEZO_N"}, "J9 Lötpads", "ca. 7 Vss an VBAT"),
 ]
 
