@@ -297,6 +297,8 @@ Abtastzeitpunkt minus 10 ns Setup stabil anliegen; Datenausgabe 100 ns nach der 
   verschieden langen Kabeln. 33 Ω sind gut, 68 Ω verzögern ihn durch eine Stufe in der Flanke um 8 ns.
 - Engpass ist der Rückweg der Daten: Der Mikrofontreiber lädt das Kabel in mehreren Stufen um. Ein
   Serienwiderstand in der Datenader an der Kapsel verschlechtert das (33 Ω: 15 statt 23 ns), also keiner.
+- Längere Kabel bei 1,536 MHz (Mikrofontreiber 100 / 200 Ω): 1,5 m 164 / 118 ns, 2 m 149 / 87 ns,
+  3 m 118 / 27 ns, 5 m 59 ns / Bitfehler. Bis ca. 2 m ist der Normalbetrieb also unkritisch.
 - Folgerung: Normalbetrieb 1,536 MHz ist sicher. Die Betriebsart 3,072 MHz (+1,5 dB SNR, +2 % Reichweite)
   nur nach Messung am Muster freigeben oder auf die kurzen Kabel (M1–M4) beschränken. Kabel mit
   Masseader zwischen CLK und DATA wählen (Kopplung klein halten). Am Muster: Augendiagramm an J4–J6
