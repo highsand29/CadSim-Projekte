@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Akustisches Drohnen-Sensornetz – Investorendossier</title>
+<style>
+@page { size: A4; margin: 17mm 17mm 18mm 17mm;
+  @bottom-left { content: "Akustisches Drohnen-Sensornetz · Investorendossier · vertraulich"; font: 7.5pt Inter; color: #888; }
+  @bottom-right { content: counter(page) " / " counter(pages); font: 7.5pt Inter; color: #888; } }
+@page cover { margin: 0; @bottom-left { content: none; } @bottom-right { content: none; } }
+* { box-sizing: border-box; }
+body { font-family: Inter, sans-serif; font-size: 9.2pt; line-height: 1.4; color: #1d1f22; }
+h1 { font-size: 21pt; font-weight: 700; margin: 0 0 4mm 0; letter-spacing: -0.3pt; color: #10233f; }
+h2 { font-size: 15pt; font-weight: 700; color: #10233f; margin: 0 0 3mm 0; padding-bottom: 1.5mm; border-bottom: 1.5pt solid #257de0; }
+h3 { font-size: 10.5pt; font-weight: 600; color: #10233f; margin: 4.5mm 0 1.5mm 0; }
+p { margin: 0 0 2.4mm 0; }
+.seite { page-break-before: always; }
+ul { margin: 0 0 2.5mm 0; padding-left: 4.5mm; }
+li { margin-bottom: 1mm; }
+.lead { font-size: 10.6pt; color: #333; }
+.klein { font-size: 7.8pt; color: #666; }
+img { max-width: 100%; }
+figure { margin: 2mm 0 3mm 0; }
+figcaption { font-size: 7.8pt; color: #666; margin-top: 1mm; }
+table { border-collapse: collapse; width: 100%; margin: 1.5mm 0 3mm 0; font-size: 8.6pt; }
+th { text-align: left; font-weight: 600; color: #10233f; border-bottom: 1pt solid #9fb3c8; padding: 1.4mm 1.5mm; }
+td { border-bottom: 0.5pt solid #dde3ea; padding: 1.3mm 1.5mm; vertical-align: top; }
+td.z, th.z { text-align: right; white-space: nowrap; }
+.kacheln { display: flex; flex-wrap: wrap; gap: 2.5mm; margin: 2mm 0 2mm 0; }
+.kachel { width: 54mm; border: 0.6pt solid #d5dde6; border-radius: 2mm; padding: 2mm 2.6mm; background: #f7f9fb; }
+.kachel .w { font-size: 15pt; font-weight: 700; color: #257de0; line-height: 1.1; }
+.kachel .t { font-size: 8.2pt; color: #333; margin-top: 1mm; }
+.zwei { display: flex; gap: 5mm; }
+.zwei > div { flex: 1; }
+.kasten { border-left: 2.5pt solid #257de0; background: #f2f6fb; padding: 2.5mm 3.5mm; margin: 3mm 0; }
+.warn { border-left: 2.5pt solid #f47230; background: #fdf4ef; padding: 2.5mm 3.5mm; margin: 3mm 0; }
+.platzhalter { background: #fff6d6; padding: 0 1mm; }
+/* Titelseite */
+.cover { page: cover; position: relative; width: 210mm; height: 297mm; overflow: hidden; background: #0f2240; color: white; }
+.cover .bild { position: absolute; top: 0; left: 0; width: 210mm; height: 175mm; overflow: hidden; }
+.cover .bild img { width: 210mm; }
+.cover .text { position: absolute; top: 182mm; left: 18mm; right: 18mm; }
+.cover .titel { font-size: 30pt; font-weight: 700; line-height: 1.08; letter-spacing: -0.6pt; }
+.cover .unter { font-size: 13pt; color: #c9d6e8; margin-top: 4mm; }
+.cover .meta { position: absolute; bottom: 16mm; left: 18mm; right: 18mm; font-size: 9pt; color: #9fb3c8; border-top: 0.6pt solid #35507a; padding-top: 3mm; }
+.cover .band { margin-top: 8mm; display: flex; gap: 8mm; font-size: 9.5pt; color: #e8eef6; }
+.cover .band b { display: block; font-size: 16pt; color: #7fb6f3; }
+</style>
+</head>
+<body>
+
+<!-- ============================================================ Titel -->
+<div class="cover">
+  <div class="bild"><img src="bilder/r_hero.png"></div>
+  <div class="text">
+    <div class="titel">Akustisches Drohnen-Sensornetz</div>
+    <div class="unter">Autarke Sensorknoten, die Drohnen hören, anpeilen und im Verbund orten –<br>für die flächendeckende Überwachung kritischer Infrastruktur zu einem Bruchteil heutiger Kosten.</div>
+    <div class="band">
+      <div><b>≤ 200 €</b>Verkaufspreis je Knoten</div>
+      <div><b>310–860 m</b>Erkennungsreichweite</div>
+      <div><b>0 W</b>Netzanschluss: Solar, ganzjährig</div>
+      <div><b>~6 m</b>Ortung im Netz</div>
+    </div>
+  </div>
+  <div class="meta">Investorendossier · Dezember 2026 · vertraulich<br>
+  Kontakt: <span class="platzhalter" style="color:#1d1f22">[Name, Unternehmen, E-Mail, Telefon]</span></div>
+</div>
+
+<!-- ============================================================ Auf einen Blick -->
+<div class="seite">
+<h1>Auf einen Blick</h1>
+<p class="lead">Drohnen über Flughäfen, Energieanlagen, Militär- und Industriegelände sind in Deutschland zu einem
+täglichen Sicherheitsproblem geworden. Radar- und Funkdetektion schützen einzelne Objekte, sind aber zu teuer, um
+Flächen von vielen Quadratkilometern lückenlos abzudecken. Wir entwickeln einen <b>kleinen, solarbetriebenen
+Sensorknoten, der Drohnen am Geräusch erkennt und ihre Richtung bestimmt</b>. Viele Knoten bilden ein Funknetz; ein
+Server berechnet daraus Position und Flugbahn.</p>
+
+<div class="kacheln">
+  <div class="kachel"><div class="w">310 / 645 m</div><div class="t">Reichweite je Knoten tagsüber / nachts im ländlichen Raum (Drohne 0,76 kg, Simulation auf Basis von Empa-Messdaten)</div></div>
+  <div class="kachel"><div class="w">≤ 200 €</div><div class="t">Zielverkaufspreis je Knoten; Herstellkosten 70–90 € bei 5000 Stück</div></div>
+  <div class="kachel"><div class="w">ca. 6 m</div><div class="t">Lagefehler der Position (Median) im 350-m-Raster aus der Kreuzpeilung mehrerer Knoten</div></div>
+  <div class="kachel"><div class="w">10–14 mW</div><div class="t">Leistungsaufnahme im Dauerbetrieb; ein 10-Wp-Modul trägt den Knoten ganzjährig in Deutschland</div></div>
+  <div class="kachel"><div class="w">0 Kabel</div><div class="t">Aufstellen statt montieren: Klappgestell mit Erdankern, kein Mast, kein Strom, kein Netzwerkkabel</div></div>
+  <div class="kachel"><div class="w">~190 k€</div><div class="t">Hardware je 100 km² bei doppelter Abdeckung jedes Punktes (800 Knoten inkl. Aufstellung)</div></div>
+</div>
+
+<h3>Warum jetzt</h3>
+<ul>
+<li>2025 meldete die Deutsche Flugsicherung 225 Behinderungen des Luftverkehrs durch Drohnen (2024: 161); der
+geschätzte Schaden lag bei rund 60 Mio. €. Das BKA erfasste bis Mitte Dezember 2025 mehr als 1000 verdächtige
+Drohnenflüge, darunter eine niedrige vierstellige Zahl über Rüstungsbetrieben, militärischen Anlagen und KRITIS.</li>
+<li>Seit 17. März 2026 verpflichtet das KRITIS-Dachgesetz Betreiber kritischer Anlagen zu Risikoanalyse und
+physischen Schutzmaßnahmen.</li>
+<li>Marktforscher erwarten für Drohnendetektion ein Wachstum von knapp 29 % pro Jahr bis 2029.</li>
+</ul>
+
+<h3>Was uns unterscheidet</h3>
+<ul>
+<li><b>Fläche statt Punkt:</b> Hunderte günstige Knoten statt weniger teurer Sensoren.</li>
+<li><b>Peilung in jedem Knoten:</b> 6 Mikrofone im Rahmen bestimmen Richtung und Höhenwinkel; zwei Knoten genügen für die Position.</li>
+<li><b>Erkennt auch „stumme“ Drohnen:</b> Akustik funktioniert unabhängig von Funkprotokoll und Fernidentifikation, auch bei autonom fliegenden Drohnen ohne Funkverbindung.</li>
+<li><b>Aufstellen und vergessen:</b> Solar, Selbstkalibrierung, Selbstdiagnose, keine geplante Wartung. Es wird nie Audio gespeichert oder übertragen.</li>
+</ul>
+
+<div class="kasten"><b>Stand:</b> Konzept, Simulationen, CAD und Schaltpläne sind ausgearbeitet; die Leistungsdaten sind
+Simulationsergebnisse auf Basis veröffentlichter Messungen. Als Nächstes folgt ein Funktionsmuster (Material ca. 1 k€),
+danach Prototypen und Pilotinstallationen. <b>Gesucht wird eine Finanzierung für Prototyp, Pilotprojekte und Zulassung
+(Abschnitt 9).</b></div>
+</div>
+
+<!-- ============================================================ Problem und Markt -->
+<div class="seite">
+<h2>1. Problem und Markt</h2>
+<h3>Drohnen sind ein wachsendes Sicherheitsrisiko</h3>
+<table>
+<tr><th>Kennzahl</th><th class="z">Wert</th><th>Quelle</th></tr>
+<tr><td>Behinderungen des Luftverkehrs durch Drohnen in Deutschland 2025 (2024)</td><td class="z">225 (161)</td><td>DFS, Jahresbilanz 2025</td></tr>
+<tr><td>Drohnenstörfälle mit Voll- oder Teilsperrung an Verkehrsflughäfen 2025</td><td class="z">116 an 25 Flughäfen</td><td>DLR-Auswertung 2026</td></tr>
+<tr><td>Geschätzter Schaden für den Luftverkehr 2025</td><td class="z">ca. 60 Mio. €</td><td>DLR-Auswertung 2026</td></tr>
+<tr><td>Verdächtige Drohnenflüge über Deutschland, bis Mitte Dezember 2025</td><td class="z">&gt; 1000</td><td>BKA, laut Presseberichten</td></tr>
+</table>
+<p>Betroffen sind nicht nur Flughäfen: Gemeldet werden Überflüge über Bundeswehrliegenschaften, Häfen, Rüstungsbetrieben,
+Energie- und Industrieanlagen. Die Erfassung war bisher lückenhaft – auch, weil es an bezahlbarer Sensorik für
+große Flächen fehlt.</p>
+
+<h3>Regulatorischer Rückenwind</h3>
+<ul>
+<li><b>KRITIS-Dachgesetz</b> (in Kraft seit 17.03.2026): Betreiber kritischer Anlagen müssen Risiken analysieren,
+Resilienzmaßnahmen umsetzen und Störungen binnen 24 h melden. Drohnenlagen gehören zu den physischen Risiken.</li>
+<li><b>EU-Drohnenverordnung:</b> Drohnen der Klassen C1–C3 senden eine Fernidentifikation. Wer sie nicht sendet, ist
+verdächtig – genau diese Drohnen findet unser Netz akustisch und markiert sie als „nicht gemeldet“.</li>
+</ul>
+
+<h3>Marktgröße</h3>
+<table>
+<tr><th>Segment</th><th class="z">2025</th><th class="z">Prognose</th><th class="z">Wachstum p. a.</th><th>Quelle</th></tr>
+<tr><td>Drohnendetektion, weltweit</td><td class="z">0,85 Mrd. US$</td><td class="z">2,3 Mrd. US$ (2029)</td><td class="z">28,7 %</td><td>MarketsandMarkets</td></tr>
+<tr><td>Drohnendetektion, weltweit (andere Abgrenzung)</td><td class="z">1,8 Mrd. US$</td><td class="z">–</td><td class="z">–</td><td>Fortune Business Insights</td></tr>
+<tr><td>Drohnenabwehr gesamt (Detektion + Abwehr)</td><td class="z">4,5 Mrd. US$</td><td class="z">14,5 Mrd. US$ (2030)</td><td class="z">26,5 %</td><td>MarketsandMarkets</td></tr>
+</table>
+<p class="klein">Die Studien grenzen den Markt unterschiedlich ab; die Zahlen sind nicht direkt vergleichbar.</p>
+
+<h3>Zielkunden</h3>
+<table>
+<tr><th>Segment</th><th>Bedarf</th><th>Warum unser Netz passt</th></tr>
+<tr><td>Energie: Solarparks, Umspannwerke, Windparks, Leitungstrassen</td><td>große Flächen, oft ohne Strom- und Netzanschluss am Zaun</td><td>autark, günstig je km², schnelle Installation</td></tr>
+<tr><td>Militärische Liegenschaften, Übungsplätze, Häfen</td><td>Lagebild über viele km², Schwärme, Nacht</td><td>Reichweite nachts 645 m, viele Knoten = Redundanz</td></tr>
+<tr><td>Industrie, Logistik, Chemie, JVA</td><td>Spionage, Schmuggel, Nachweis gegenüber Behörden</td><td>Ortung und Spur, Ereignisprotokoll</td></tr>
+<tr><td>Veranstaltungen, temporäre Lagen</td><td>schneller Auf- und Abbau</td><td>klappbar, flach verpackt, in Minuten aufgestellt</td></tr>
+</table>
+</div>
+
+<!-- ============================================================ Lösung -->
+<div class="seite">
+<h2>2. Die Lösung: ein Netz, das Drohnen hört</h2>
+<figure><img src="bilder/a_netz.png"></figure>
+<div class="zwei">
+<div>
+<h3>So funktioniert es</h3>
+<ol style="padding-left:4.5mm; margin:0">
+<li><b>Hören:</b> Jeder Knoten wertet sechs Mikrofone dauerhaft aus und erkennt das typische Rotorgeräusch
+(Blattfolgeton und breitbandiges Rauschen 1–5 kHz).</li>
+<li><b>Peilen:</b> Aus den Laufzeitunterschieden zwischen den Mikrofonen bestimmt der Knoten Richtung und
+Höhenwinkel der Schallquelle.</li>
+<li><b>Melden:</b> Der Knoten sendet nur Ereignis und Peilwinkel per LoRa-Funk, einige Byte je Meldung. Wenige
+Gateways verbinden das Netz mit dem Server.</li>
+<li><b>Orten:</b> Der Server schneidet die Peilstrahlen mehrerer Knoten, verfolgt die Spur und gleicht sie mit
+empfangenen Fernidentifikationen ab.</li>
+</ol>
+</div>
+<div>
+<h3>Ausbaustufen</h3>
+<ul>
+<li><b>Funkkopf</b> (Option am Knoten): peilt die Funksignale bei 2,4/5,8 GHz und erkennt die Fernsteuerung.</li>
+<li><b>Funk-Peilstation</b> am Gateway-Mast: ortet den <b>Piloten</b> auf 30–100 m – oft wertvoller als die Position der Drohne.</li>
+<li><b>Schnittstellen</b> zu Leitstellen, Videosystemen und Abwehrmitteln Dritter. Das Netz selbst stört und bekämpft nichts.</li>
+</ul>
+<div class="kasten">Die Position kommt aus dem Netz, nicht aus dem einzelnen Gerät. Deshalb muss der einzelne Knoten
+weder teuer noch extrem genau sein – er muss <b>empfindlich, robust und billig</b> sein.</div>
+</div>
+</div>
+</div>
+
+<!-- ============================================================ Produkt -->
+<div class="seite">
+<h2>3. Das Produkt: der Klapp-Knoten</h2>
+<div class="zwei">
+<div><figure><img src="bilder/r_hero.png"><figcaption>Aufgestellt, Ansicht von Süden: Solarmodul in der 45°-Platte, Funkkopf mit LoRa-Antenne auf dem First.</figcaption></figure></div>
+<div><figure><img src="bilder/r_nord.png"><figcaption>Von Norden: Bügel aus Aluminiumrohr, Schutzplatte über der Elektronik.</figcaption></figure></div>
+</div>
+<div class="zwei">
+<div><figure><img src="bilder/r_giebel.png"><figcaption>Von der Seite: Dreieck mit 93° am First, Elektronikwanne hinterlüftet unter dem Modul.</figcaption></figure></div>
+<div><figure><img src="bilder/r_zu.png"><figcaption>Zugeklappt für Transport und Lager: ca. 71 × 54 × 10,5 cm.</figcaption></figure></div>
+</div>
+<table>
+<tr><th>Merkmal</th><th>Umsetzung</th><th>Nutzen</th></tr>
+<tr><td>Bauform</td><td>Platte 50 × 50 cm, 45° geneigt, Klappbügel, 2,8–3,3 kg</td><td>kein Mast, Aufstellen in Minuten; Schnee und Laub rutschen ab</td></tr>
+<tr><td>Mikrofone</td><td>6 × Infineon IM72D128 (71,5 dB SNR) in Rohrkapseln im Rahmen, bis 73 cm Abstand</td><td>hohe Empfindlichkeit, geschützt gegen Wetter, Tiere, Mäher</td></tr>
+<tr><td>Energie</td><td>10-Wp-Solarmodul, 3 × LiFePO4 (14 Wh), Akkuheizung für Frost</td><td>ganzjährig autark, 6–10 Jahre ohne Akkutausch (Ziel)</td></tr>
+<tr><td>Rechner</td><td>Infineon PSoC Edge (Arm Cortex-M55 mit KI-Beschleuniger)</td><td>Erkennung und Peilung im Knoten, nur Ergebnisse werden gesendet</td></tr>
+<tr><td>Funk</td><td>LoRa 868 MHz; Fernidentifikation über WLAN/Bluetooth</td><td>km-Reichweite, geringe Energie, keine SIM in jedem Knoten</td></tr>
+<tr><td>Selbsttest</td><td>Prüflautsprecher spielt alle 15–60 min einen Ton über alle Mikrofone</td><td>erkennt verdeckte oder defekte Mikrofone, kalibriert sich selbst</td></tr>
+</table>
+</div>
+
+<!-- ============================================================ Technologie -->
+<div class="seite">
+<h2>4. Technologie im Detail</h2>
+<h3>Mikrofonkapsel: Akustik und Schutz in einem</h3>
+<figure><img src="../cad/rohrkapsel.png" style="width:72%"><figcaption>Rohrkapsel im Rahmenrohr: Nur ein Stopfen aus rußstabilisiertem Sinter-Polyethylen (Ø 10 mm) schaut heraus. Dahinter
+sitzen eine wasserdichte ePTFE-Membran und das vergossene MEMS-Mikrofon. Der Stopfen ist von außen tauschbar.</figcaption></figure>
+<div class="zwei">
+<div>
+<h3>Elektronik</h3>
+<ul>
+<li>Eine Hauptplatine in der abgedichteten, hinterlüfteten Wanne; Mikrofone über eingegossene Kabel, keine Stecker im Freien.</li>
+<li>Schaltpläne für Hauptplatine, Funkkopf und Kapselplatine liegen vor (KiCad, automatisch geprüft).</li>
+<li>Kritische Schaltungsteile per SPICE nachgerechnet: Mikrofonleitungen bis 2 m Kabel, Treiber des Prüflautsprechers.</li>
+</ul>
+</div>
+<div>
+<h3>Signalverarbeitung</h3>
+<ul>
+<li>Dauerhaft aktive Erkennung mit allen 6 Mikrofonen (verdoppelt die überwachte Fläche gegenüber einem Wecker mit 2 Mikrofonen).</li>
+<li>Peilung per Laufzeitdifferenz (SRP-PHAT) im Band 0,3–5 kHz, Mittelung über 0,5–1 s.</li>
+<li>Am Server: Kreuzpeilung, Spurfilter (Kalman), Zuordnung zur Fernidentifikation.</li>
+</ul>
+</div>
+</div>
+<figure><img src="../ergebnisse/elektronik_block.png" style="width:74%"><figcaption>Blockschaltbild des Knotens (Entwurf).</figcaption></figure>
+</div>
+
+<!-- ============================================================ Simulation -->
+<div class="seite">
+<h2>5. Simulation und Validierung</h2>
+<p>Alle Kennzahlen stammen aus physikalischen Modellen, die wir mit veröffentlichten Messdaten abgeglichen haben.
+Grundlage der Akustik sind die Schallmessungen der Empa (Wunderli et al. 2023) an drei Drohnen von 0,8 bis 3,4 kg.</p>
+<h3>Reichweite</h3>
+<figure><img src="bilder/a_reichweite.png" style="width:88%"></figure>
+<p>Tagsüber begrenzt der Umgebungslärm die Reichweite, nachts das Eigenrauschen der Mikrofone – deshalb die
+hochwertigen Infineon-Mikrofone. Eine schwerere Drohne (2,85 kg) wird tagsüber bis ca. 410 m erkannt.</p>
+<h3>Messdaten als Grundlage</h3>
+<figure><img src="../ergebnisse/reichweite_empa.png"><figcaption>Links: gemessene Schallleistung der drei Empa-Drohnen im Schwebeflug. Rechts: Drohnensignal am Mikrofon in 300 m Entfernung gegen
+Hintergrundlärm (ländlich tagsüber, Stadtrand).</figcaption></figure>
+</div>
+
+<div class="seite">
+<h3>Richtungsgenauigkeit</h3>
+<figure><img src="../ergebnisse/doa_pipeline.png" style="width:82%"><figcaption>Winkelfehler der Peilung abhängig vom Signal-Rausch-Abstand je Mikrofon. Ab etwa −10 dB treten keine
+Ausreißer mehr auf, ab 0 dB liegt der Fehler unter 0,3°. Auch mit zwei verdeckten Mikrofonen bleibt die Peilung nutzbar.</figcaption></figure>
+<h3>Ortung im Netz</h3>
+<figure><img src="../ergebnisse/fusion.png" style="width:82%"><figcaption>Links: Lagefehler der Kreuzpeilung je Knotenabstand und Ausrichtungsfehler. Rechts: simulierter Überflug mit
+15 m/s; die Spur folgt der Drohne mit ca. 6 m Median-Fehler.</figcaption></figure>
+<h3>Thermik und Robustheit (FEM)</h3>
+<figure><img src="../ergebnisse/thermik_wanne.png" style="width:62%"><figcaption>Temperatur der Elektronik im Sommer (35 °C, volle Sonne). Die hinterlüftete Wanne hält den Akku unter der Ladegrenze von 45 °C;
+im ersten Entwurf wären es über 60 °C gewesen.</figcaption></figure>
+<p class="klein">Weitere Rechnungen: Energiebilanz mit 6 Jahren Wetterdaten (PVGIS) für Hamburg und München, Schlagregen auf die Wanne,
+Verdeckung von Mikrofonen durch Schnee und Laub, Eigenfrequenzen der Struktur, Funkbilanzen für LoRa und Funkpeilung.</p>
+</div>
+
+<!-- ============================================================ Wettbewerb -->
+<div class="seite">
+<h2>6. Wettbewerb und Alleinstellung</h2>
+<table>
+<tr><th>Ansatz</th><th>Stärken</th><th>Schwächen für Flächenüberwachung</th></tr>
+<tr><td>Radar</td><td>große Reichweite, jedes Wetter</td><td>teuer, Netzstrom, Genehmigung; Probleme mit kleinen, langsamen Zielen in Bodennähe</td></tr>
+<tr><td>Funkdetektion (RF)</td><td>erkennt Fernsteuerung, oft Pilotposition</td><td>blind für autonome Drohnen ohne Funkverbindung; teuer; protokollabhängig</td></tr>
+<tr><td>Kamera / Wärmebild</td><td>Bildbeweis, Typbestimmung</td><td>kleiner Sichtbereich, braucht Einweisung, Nacht und Dunst begrenzen</td></tr>
+<tr><td>Apps für die Fernidentifikation</td><td>kostenlos</td><td>sehen nur Drohnen, die sich freiwillig melden</td></tr>
+<tr><td>Akustische Großarrays (z. B. Squarehead)</td><td>sehr genaue Peilung</td><td>teuer, groß, Einzelstandort, Militärbeschaffung</td></tr>
+<tr><td>Akustische Sensoren mit zentraler KI (z. B. Neuron Soundware)</td><td>günstiger Sensor, KI-Klassifikation</td><td>Netzstrom und Server vor Ort; keine Peilung je Sensor beschrieben</td></tr>
+<tr><td><b>Unser Netz</b></td><td><b>autark, Peilung und Ortung, günstig je km², erkennt auch funkstille Drohnen</b></td><td>Reichweite je Knoten begrenzt (wird durch Knotenzahl ausgeglichen); in lauter Umgebung kleiner</td></tr>
+</table>
+<h3>Unsere Alleinstellungsmerkmale</h3>
+<ol style="padding-left:4.5mm">
+<li><b>Netzarchitektur aus billigen, peilenden Knoten</b> – Kosten je km² statt Kosten je Gerät sind die entscheidende Größe; die Auslegung (dauerhaft aktives 6-Mikrofon-Array) halbiert die nötige Knotenzahl.</li>
+<li><b>Vollständig autark</b> – Solar, Funk, Selbstkalibrierung: Installation ohne Elektriker, Tiefbau oder IT.</li>
+<li><b>Ergänzt Funkdetektion</b> dort, wo sie blind ist; mit dem optionalen Funkkopf und Peilstationen wird das System hybrid.</li>
+<li><b>Robuste Mechanik</b> – Mikrofone im Rahmen, nichts steht ab, Schnee rutscht ab, keine Stecker im Freien.</li>
+<li><b>Engineering-Kompetenz:</b> eigene Simulationskette (Akustik, FEM, Elektronik) verkürzt Entwicklungsschleifen.</li>
+</ol>
+<div class="kasten">Mögliche Schutzrechte (zu prüfen): Rohrkapsel mit tauschbarem Sinterstopfen im Tragrohr, Klappgestell mit
+integriertem Mikrofonarray, Selbstkalibrierung im Feld mit eingebautem Prüflautsprecher. Eine Recherche zum Stand der Technik ist eingeplant.</div>
+</div>
+
+<!-- ============================================================ Geschäftsmodell -->
+<div class="seite">
+<h2>7. Geschäftsmodell und Wirtschaftlichkeit</h2>
+<div class="zwei">
+<div>
+<h3>Erlösquellen</h3>
+<ul>
+<li><b>Hardware:</b> Knoten für ≤ 200 €, Gateways, Funk-Peilstationen (1,5–3 k€) als Option.</li>
+<li><b>Software-Abonnement</b> je Knoten bzw. je km²: Lagebild, Alarmierung, Updates des Klassifikators, Fernwartung. Preis wird in Pilotprojekten ermittelt.</li>
+<li><b>Dienstleistung:</b> Planung der Knotendichte, Aufstellung, Betrieb über Errichter von Sicherheitstechnik.</li>
+</ul>
+<h3>Vertrieb</h3>
+<p>Über Errichter und Sicherheitsdienstleister, die bereits Zaun-, Video- und Einbruchmeldetechnik für KRITIS-Betreiber
+installieren; direkt bei großen Energieversorgern und Behörden.</p>
+</div>
+<div>
+<h3>Netzkosten je 100 km² (Hardware inkl. Aufstellung)</h3>
+<table>
+<tr><th>Abdeckung</th><th class="z">Knoten</th><th class="z">Kosten</th></tr>
+<tr><td>jeder Punkt von ≥ 2 Knoten erfasst</td><td class="z">800</td><td class="z">ca. 193 k€</td></tr>
+<tr><td>≥ 3 Knoten (Ausfallreserve)</td><td class="z">1200</td><td class="z">ca. 289 k€</td></tr>
+<tr><td>zum Vergleich: Knoten mit nur 2 aktiven Mikrofonen</td><td class="z">1760</td><td class="z">ca. 335 k€</td></tr>
+</table>
+<p class="klein">Annahmen: Drohne 0,76 kg, ländlich tagsüber, 40 € Aufstellung je Knoten, Gateways (3–6 k€ je 100 km²) zusätzlich.</p>
+</div>
+</div>
+<h3>Herstellkosten je Knoten</h3>
+<figure><img src="bilder/a_kosten.png" style="width:86%"></figure>
+<p>Größte Hebel bereits umgesetzt: Solarmodul nur so groß wie nötig (5–10 Wp statt vollflächig), LoRa statt Mobilfunk
+in jedem Knoten, Selbstkalibrierung statt teurer Endprüfung, keine Stecker. Einmalkosten bis zur Serie: Spritzgusswerkzeuge
+25–45 k€, CE-/Funkzulassung 15–30 k€.</p>
+</div>
+
+<!-- ============================================================ Roadmap -->
+<div class="seite">
+<h2>8. Entwicklungsstand und Fahrplan</h2>
+<table>
+<tr><th>Bereich</th><th>Stand Dezember 2026</th></tr>
+<tr><td>Konzept und Anforderungen</td><td>fertig: Produktkonzept, Lastenheft-Entwurf, Kostenmodell, Netzauslegung</td></tr>
+<tr><td>Akustik und Signalverarbeitung</td><td>simuliert mit Empa-Messdaten: Reichweite, Peilung, Ortung, Weckerkennung, Mikrofonauswahl</td></tr>
+<tr><td>Mechanik</td><td>3D-CAD des Knotens und des Funkkopfs; FEM-Thermik; Fertigungsdaten für das Funktionsmuster (STL, Zuschnitt)</td></tr>
+<tr><td>Elektronik</td><td>Blockschaltbild, Bauteilauswahl, Schaltpläne (KiCad), SPICE-Rechnungen, Energiebudget</td></tr>
+<tr><td>Funk und Server</td><td>LoRa-Protokoll, Fusionsalgorithmus, Konzept der Funkpeilung</td></tr>
+<tr><td>Hardware</td><td>noch keine – Bestellliste für das Funktionsmuster liegt vor</td></tr>
+</table>
+
+<h3>Meilensteine</h3>
+<table>
+<tr><th>Phase</th><th>Inhalt</th><th>Ergebnis</th><th class="z">Dauer (Plan)</th></tr>
+<tr><td>1 Funktionsmuster</td><td>Evaluierungskits, Druckrahmen, Firmware für Aufnahme, Erkennung, Peilung</td><td>Reichweite und Peilung mit echter Drohne gemessen</td><td class="z">3–4 Monate</td></tr>
+<tr><td>2 Prototyp</td><td>eigene Platinen, Fertigungs-CAD, 10–20 Knoten, Server</td><td>Netz im Feldtest, Wetter- und Langzeittest</td><td class="z">6–9 Monate</td></tr>
+<tr><td>3 Pilotkunden</td><td>2–3 Installationen (z. B. Solarpark, Umspannwerk, Liegenschaft), je 20–50 Knoten</td><td>Fehlalarmrate, Kundennutzen, Preisfindung</td><td class="z">6–12 Monate</td></tr>
+<tr><td>4 Zulassung und Serie</td><td>CE/RED inkl. Cybersicherheit, Spritzgusswerkzeuge, Fertigungspartner</td><td>Serienprodukt, Markteintritt</td><td class="z">6–9 Monate</td></tr>
+</table>
+</div>
+
+<!-- ============================================================ Finanzierung -->
+<div class="seite">
+<h2>9. Finanzierungsbedarf und Mittelverwendung</h2>
+<p>Die Sachkosten bis zur Serie lassen sich aus der bisherigen Planung abschätzen. Personal- und Gemeinkosten sowie
+die Zielbewertung sind noch einzutragen.</p>
+<table>
+<tr><th>Position</th><th class="z">Sachkosten (Schätzung)</th></tr>
+<tr><td>Funktionsmuster: Kits, Mikrofone, Mechanik, Messmittel</td><td class="z">1–3 k€</td></tr>
+<tr><td>Prototyp: Platinen-Layout (extern), 20 Prototypen, Mechanikmuster, Testdrohnen</td><td class="z">15–30 k€</td></tr>
+<tr><td>Pilotinstallationen: 60–150 Knoten, Gateways, Funk-Peilstation</td><td class="z">20–50 k€</td></tr>
+<tr><td>Zulassung: CE/RED inkl. EN 18031, Batterie- und Transportprüfungen</td><td class="z">15–30 k€</td></tr>
+<tr><td>Serienwerkzeuge (Spritzguss) und Prüfadapter</td><td class="z">30–55 k€</td></tr>
+<tr><td>Schutzrechte, Rechtsberatung (Datenschutz, Funk)</td><td class="z">10–25 k€</td></tr>
+<tr><td><b>Summe Sachkosten</b></td><td class="z"><b>ca. 90–190 k€</b></td></tr>
+<tr><td>Personal (Firmware, Elektronik, Server, Vertrieb) über ca. 24 Monate</td><td class="z"><span class="platzhalter">[eintragen]</span></td></tr>
+<tr><td><b>Finanzierungsbedarf gesamt</b></td><td class="z"><span class="platzhalter">[eintragen]</span></td></tr>
+</table>
+<h3>Was Investoren erhalten</h3>
+<ul>
+<li>Eintritt in einen schnell wachsenden Markt mit regulatorischem Treiber (KRITIS-Dachgesetz) in einer frühen Phase.</li>
+<li>Ein technisch weit ausgearbeitetes Konzept mit geringem Kapitalbedarf bis zum Funktionsnachweis.</li>
+<li>Skalierbares Geschäft aus Hardware und wiederkehrenden Software-Erlösen.</li>
+<li>Förderprogramme (z. B. EXIST, ZIM, Sicherheitsforschung des BMFTR, EU-Verteidigungsfonds) können die Mittel ergänzen – zu prüfen.</li>
+</ul>
+<h3>Team</h3>
+<p><span class="platzhalter">[Gründer, Rollen, Erfahrung, Beirat, Partner eintragen]</span></p>
+</div>
+
+<!-- ============================================================ Risiken -->
+<div class="seite">
+<h2>10. Risiken und Gegenmaßnahmen</h2>
+<table>
+<tr><th>Risiko</th><th>Bewertung</th><th>Gegenmaßnahme</th></tr>
+<tr><td>Leistung im Feld unter der Simulation (Wind, Turbulenz, Bodenreflexion)</td><td>mittel</td><td>Funktionsmuster als erster Schritt; Netzauslegung mit Reserve (≥ 3 Knoten je Punkt)</td></tr>
+<tr><td>Sehr kleine Drohnen (&lt; 250 g) leiser als die Auslegungsdrohne</td><td>mittel</td><td>Messungen geplant; Knotendichte je Kundenanforderung</td></tr>
+<tr><td>Fehlalarme (Fahrzeuge, Maschinen, Vögel)</td><td>mittel</td><td>Klassifikator mit Trainingsdaten aus Piloten; Bestätigung durch mehrere Knoten und Fernidentifikation</td></tr>
+<tr><td>Laute Umgebung (Straße, Industrie)</td><td>bekannt</td><td>Fokus auf ländliche und weitläufige Flächen; dichtere Knoten in lauten Zonen</td></tr>
+<tr><td>Recht: Datenschutz, Funkpeilung</td><td>gering bis mittel</td><td>kein Audio gespeichert; nur Pegel und Richtung von Funksignalen; juristische Prüfung eingeplant</td></tr>
+<tr><td>Vandalismus, Diebstahl, Tiere</td><td>mittel</td><td>Erdanker, unauffällige Bauform, Selbstdiagnose meldet Ausfälle; Netz verkraftet Einzelausfälle</td></tr>
+<tr><td>Lieferkette einzelner Bauteile</td><td>gering</td><td>Zweitquellen festgelegt (z. B. STM32U5 statt PSoC Edge, alternative Mikrofone)</td></tr>
+</table>
+<h3>Rechtlicher Rahmen</h3>
+<p>Das Netz ist <b>passiv</b>: Es empfängt Schall und Funk, sendet nur eigene Meldungen über eine zugelassene Funkfrequenz und
+greift nicht in den Flug ein. Störsender oder Abwehrmittel sind nicht Teil des Produkts; sie bleiben Behörden vorbehalten.
+Die Fernidentifikation ist für jedermann bestimmt und darf ausgewertet werden. Audio wird nicht gespeichert.</p>
+
+<h3>Hinweis zu den Zahlen</h3>
+<p class="klein">Leistungsdaten sind Ergebnisse von Simulationen mit veröffentlichten Messdaten und dokumentierten Annahmen;
+Kosten sind Schätzungen auf Basis von Distributorpreisen und Erfahrungswerten. Sie werden mit dem Funktionsmuster und den
+Pilotprojekten überprüft. Alle Rechnungen, Modelle und Annahmen sind im Projektarchiv nachvollziehbar dokumentiert.</p>
+
+<h3>Quellen</h3>
+<ul class="klein">
+<li>Wunderli, J. M. et al. (2023): Sound Power Level Measurements of Drones. Int. J. Environ. Res. Public Health 20(1), 96. doi:10.3390/ijerph20010096</li>
+<li>DFS Deutsche Flugsicherung, Jahresbilanz 2025, berichtet von aerotelegraph.com (2026)</li>
+<li>DLR: Millionenkosten durch Drohnenvorfälle an deutschen Flughäfen in 2025, dlr.de, 2026</li>
+<li>BKA-Zahlen zu verdächtigen Drohnenflügen 2025, berichtet u. a. von orf.at, tt.com, Berliner Zeitung (Dezember 2025)</li>
+<li>KRITIS-Dachgesetz, BGBl. 2026 I Nr. 66; Bundesregierung, GÖRG (Inkrafttreten 17.03.2026)</li>
+<li>MarketsandMarkets: Drone Detection Market; Anti-Drone Market (2025); Fortune Business Insights: Drone Detection Market (2025)</li>
+<li>Herstellerdaten Infineon (IM72D128VV01, PSoC Edge), Semtech (SX1262), PVGIS (EU JRC) für Solardaten</li>
+</ul>
+</div>
+
+</body>
+</html>
