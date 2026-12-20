@@ -17,7 +17,8 @@ FARBE = [("Solarmodul", "#1f3b73"), ("Plattentraeger", "#c9c9c9"), ("Stuetzbuege
          ("Druckausgleich", "#00bcd4"), ("Elektronikwanne", "#2ca02c"), ("Wannendeckel", "#5fbf5f"),
          ("Haltedom", "#5fbf5f"), ("Reflexfolie", "#b0b0b0"), ("Daemmung", "#f2d64b"), ("Akkuunterlage", "#f2d64b"),
          ("Heizfolie", "#ff7f0e"), ("NTC", "#e377c2"), ("Akku", "#8c564b"),
-         ("", "#17becf")]
+         ("Rahmen", "#9aa4ad"), ("Fusskappe", "#222222"), ("Schutzgitter", "#6b6b6b"), ("Regenhaube", "#8c8c8c"),
+         ("Spreizseil", "#555555"), ("", "#17becf")]
 
 
 INNEN = ("Rohreinsatz", "O_Ring_1", "O_Ring_2", "Verguss", "Membran", "_Dichtung", "Mikrofonplatine", "MEMS",

@@ -16,6 +16,7 @@ ein flächendeckendes, redundantes Sensornetz. Stand 16.12.2026.
 | `ROBUSTHEIT.md` | Verdeckte Mikrofone (Schnee, Laub, Eis), Selbsterkennung, wartungsarme Gestaltung |
 | `KOSTEN.md` | Kostentreiber, Stückliste für ≤ 200 € Verkaufspreis, Klapp-Knoten, Netzkosten pro km² |
 | `KLAPPKNOTEN.md` | **Aktueller Entwurf:** Mikrofonplätze und -anzahl, Bodenreflexion, CAD-Modell |
+| `RAHMENKNOTEN.md` | **Neue Bauform (Vorschlag 20.12.2026):** zwei baugleiche Rohrrahmen, Mikrofone im Rahmen, Schutzgitter; Vergleich mit dem Klapp-Knoten |
 | `KAPSELN.md` | Mikrofonkapseln: Konzepte A–C (Lochkappe, Schaum, Sinterkuppel) und **D, die Rohrkapsel im Rahmen (aktuell)**, mit CAD, Schnitten, Akustikmodell und Bewertung |
 | `MIKROFON.md` | Mikrofonwahl: MEMS statt Elektret, Infineon IM72D128VV01 (Zweitquelle TDK T5838), Reichweite gegen Eigenrauschen |
 | `THERMIK.md` | Thermik der Elektronikwanne (FEM): Sommer/Winter, Nordschild, Dämmung, Hinterlüftung, Akkuheizung |
