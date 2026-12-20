@@ -390,6 +390,9 @@ mit 6-Lagen-Platine (+5 €), Flash, Fuel Gauge und eigene Kapselplatinen. Mit S
 Fuel Gauge und mit eingegossenen Kabeln statt Steckern sind es etwa 33–36 €. Die Herstellkosten des
 Knotens steigen damit von 65–80 € auf etwa 70–90 €; der Verkaufspreis von 200 € bleibt erreichbar.
 
+> Ergänzung: Ein optionaler Funkkopf (2,4/5,8 GHz, 6+1 Sektorantennen, Pegeldetektor am ADC) ist in
+> `FUNKPEILUNG.md` beschrieben. Auf der Hauptplatine dafür einen Stecker, 3 GPIO und einen ADC-Eingang vorsehen.
+
 ## 10. Offene Punkte und nächste Schritte
 
 1. **Evaluierungskit PSoC Edge E84** (Kit mit Mikrofonen) beschaffen: 6 PDM-Kanäle, Strom im LP-Modus,

@@ -21,9 +21,11 @@ ein flächendeckendes, redundantes Sensornetz. Stand 16.12.2026.
 | `THERMIK.md` | Thermik der Elektronikwanne (FEM): Sommer/Winter, Nordschild, Dämmung, Hinterlüftung, Akkuheizung |
 | `ELEKTRONIK.md` | **Elektronik:** IM72D128VV01, PSoC Edge E83, Blockschaltbild, Pins, Energiebudget, Stückliste, Peilung im Knoten, Triangulation am Server, LoRaWAN-Protokoll, Flottensteuerung |
 | `OPTIK.md` | Feinortung per Kamera, Wärmebild, Lidar: Reichweiten, Energie, Präzisionsstation mit akustischer Einweisung, Alarmkamera im Knoten |
+| `FUNKPEILUNG.md` | Funkpeilung 2,4/5,8 GHz: Reichweite, Funkkopf im Knoten (6+1 Sektoren), Peilstation am Gateway-Mast, Pilotenortung, Recht (§ 5 TDDDG) |
 
 Schlagregen auf die Wanne und Regenblende Nord: `KLAPPKNOTEN.md`, Abschnitt 3 (`sim/schlagregen.py`).
 Elektronik-Rechnungen: `sim/doa_pipeline.py` (Peilung SRP-PHAT), `sim/fusion.py` (Triangulation, LoRa-Funkzeit), `sim/blockschaltbild.py`.
+Funkpeilung: `sim/funkpeilung.py`; Optik: `sim/optik.py`.
 
 ## Ordner
 
