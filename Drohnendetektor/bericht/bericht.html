@@ -1,0 +1,172 @@
+<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><title>Designbericht Rahmen-Knoten</title><style>
+@page { size: A4; margin: 17mm 17mm 18mm 17mm;
+  @bottom-left { content: "Drohnendetektor · Designbericht Rahmen-Knoten · Stand 20.12.2026"; font: 7.5pt Inter; color: #888; }
+  @bottom-right { content: counter(page) " / " counter(pages); font: 7.5pt Inter; color: #888; } }
+@page cover { margin: 0; @bottom-left { content: none; } @bottom-right { content: none; } }
+* { box-sizing: border-box; }
+body { font-family: Inter, sans-serif; font-size: 9.2pt; line-height: 1.4; color: #1d1f22; }
+h1 { font-size: 21pt; font-weight: 700; margin: 0 0 4mm 0; letter-spacing: -0.3pt; color: #10233f; }
+h2 { font-size: 15pt; font-weight: 700; color: #10233f; margin: 0 0 3mm 0; padding-bottom: 1.5mm; border-bottom: 1.5pt solid #257de0; }
+h3 { font-size: 10.5pt; font-weight: 600; color: #10233f; margin: 4.5mm 0 1.5mm 0; }
+p { margin: 0 0 2.4mm 0; }
+.seite { page-break-before: always; }
+ul { margin: 0 0 2.5mm 0; padding-left: 4.5mm; }
+li { margin-bottom: 1mm; }
+.lead { font-size: 10.6pt; color: #333; }
+.klein { font-size: 7.8pt; color: #666; }
+img { max-width: 100%; }
+figure { margin: 2mm 0 3mm 0; }
+figcaption { font-size: 7.8pt; color: #666; margin-top: 1mm; }
+table { border-collapse: collapse; width: 100%; margin: 1.5mm 0 3mm 0; font-size: 8.6pt; }
+th { text-align: left; font-weight: 600; color: #10233f; border-bottom: 1pt solid #9fb3c8; padding: 1.4mm 1.5mm; }
+td { border-bottom: 0.5pt solid #dde3ea; padding: 1.3mm 1.5mm; vertical-align: top; }
+td.z, th.z { text-align: right; white-space: nowrap; }
+.kacheln { display: flex; flex-wrap: wrap; gap: 2.5mm; margin: 2mm 0 2mm 0; }
+.kachel { width: 54mm; border: 0.6pt solid #d5dde6; border-radius: 2mm; padding: 2mm 2.6mm; background: #f7f9fb; }
+.kachel .w { font-size: 15pt; font-weight: 700; color: #257de0; line-height: 1.1; }
+.kachel .t { font-size: 8.2pt; color: #333; margin-top: 1mm; }
+.zwei { display: flex; gap: 5mm; }
+.zwei > div { flex: 1; }
+.kasten { border-left: 2.5pt solid #257de0; background: #f2f6fb; padding: 2.5mm 3.5mm; margin: 3mm 0; }
+.warn { border-left: 2.5pt solid #f47230; background: #fdf4ef; padding: 2.5mm 3.5mm; margin: 3mm 0; }
+.platzhalter { background: #fff6d6; padding: 0 1mm; }
+/* Titelseite */
+.cover { page: cover; position: relative; width: 210mm; height: 297mm; overflow: hidden; background: #0f2240; color: white; }
+.cover .bild { position: absolute; top: 0; left: 0; width: 210mm; height: 175mm; overflow: hidden; }
+.cover .bild img { width: 210mm; }
+.cover .text { position: absolute; top: 182mm; left: 18mm; right: 18mm; }
+.cover .titel { font-size: 30pt; font-weight: 700; line-height: 1.08; letter-spacing: -0.6pt; }
+.cover .unter { font-size: 13pt; color: #c9d6e8; margin-top: 4mm; }
+.cover .meta { position: absolute; bottom: 16mm; left: 18mm; right: 18mm; font-size: 9pt; color: #9fb3c8; border-top: 0.6pt solid #35507a; padding-top: 3mm; }
+.cover .band { margin-top: 8mm; display: flex; gap: 8mm; font-size: 9.5pt; color: #e8eef6; }
+.cover .band b { display: block; font-size: 16pt; color: #7fb6f3; }
+</style>
+<style>.titelblock{border-bottom:2pt solid #257de0;padding-bottom:3mm;margin-bottom:4mm} figure img{border:0.4pt solid #dde3ea}
+.zwei figure{margin:0}</style></head><body>
+
+<div class="titelblock"><h1>Designbericht Rahmen-Knoten</h1>
+<p class="lead">Akustischer Drohnendetektor · zweite Bauform des Sensorknotens mit zwei baugleichen Rohrrahmen,
+Abstandsscharnier, Schutzgitter und Mikrofonen im Rahmen · Stand 20.12.2026, Entwurf</p></div>
+
+<div class="kacheln">
+<div class="kachel"><div class="w">11,2 cm</div><div class="t">zugeklappt, stapelbar: beide Außenseiten sind Rohrrahmen</div></div>
+<div class="kachel"><div class="w">0</div><div class="t">Teile über dem Rahmen (außer Antenne und Firstkappe, zum Transport abnehmbar)</div></div>
+<div class="kachel"><div class="w">0,05°</div><div class="t">Peilgrenze Azimut (Cramer-Rao, −10 dB), 86 cm Apertur</div></div>
+<div class="kachel"><div class="w">39 °C</div><div class="t">Akku im Sommer (35 °C, volle Sonne); Ladegrenze 45 °C</div></div>
+<div class="kachel"><div class="w">36 N</div><div class="t">größte Ankerzugkraft bei Sturmböe (Binnenland)</div></div>
+<div class="kachel"><div class="w">+0,2 mW</div><div class="t">GNSS-Option getaktet; Material +5–12 €</div></div>
+</div>
+
+<figure><img src="bilder/a01.jpg"><figcaption>Aufgestellt von Südosten: Solarseite mit Schutzgitter, Firstkappe mit LoRa-Antenne, Füße mit Erdankern.</figcaption></figure>
+
+<h2 class="seite">1. Aufbau</h2>
+<table>
+<tr><th>Baugruppe</th><th>Ausführung</th></tr>
+<tr><td>Rahmen</td><td>Zwei baugleiche U-Rahmen aus Aluminiumrohr Ø 20 × 1,5 mm (EN AW-6060), Biegeradius 40 mm; die offenen Rohrenden sind die Füße, je eine Querstrebe an der Plattenunterkante. Der Nordrahmen ist dasselbe Teil, um 180° gedreht.</td></tr>
+<tr><td>Scharnier</td><td><b>Abstandsscharnier:</b> je Rahmen 2 Laschen (Flachstahl 8 mm), versetzt, Achse <b>Ø 10 mm Edelstahl</b>, 430 mm, 46 mm innen unter den Firstrohren. Öffnungswinkel 90°.</td></tr>
+<tr><td>Distanzböcke</td><td>Je Rahmen 2 Kunststoffböcke 20 × 20 mm innen an der Querstrebe; zugeklappt steht Bock auf Bock.</td></tr>
+<tr><td>Platte, Modul, Gitter</td><td>Plattenträger 500 × 500 × 6 mm im Südrahmen, Solarmodul 34 × 25 cm (ca. 10 Wp), Schutzgitter Edelstahl Ø 2 mm, Masche 50 mm, innerhalb der Rohrhülle (ca. 8 % Verschattung).</td></tr>
+<tr><td>Elektronikwanne</td><td>Hinterlüftet (20 mm Spalt unter der Platte), abgedichtet mit Druckausgleich, Platine, 3 × LiFePO4 18650 (ca. 14 Wh) auf Schaumunterlage mit Heizfolie, Prüflautsprecher. Regenhaube vor dem oberen Spaltende.</td></tr>
+<tr><td>Mikrofone</td><td>6 Rohrkapseln (Sinterstopfen, Infineon IM72D128) in den Rahmenschenkeln: je Rahmen 2 unten (12 cm über Boden) und 1 oben unter dem Bogen. Keine Kapsel steht über die Rohrhülle.</td></tr>
+<tr><td>Firstkappe, Antenne</td><td>Blechstreifen über dem Spalt zwischen den Firstrohren, auf die Achse gesteckt, trägt die LoRa-Antenne; wird zum Transport abgenommen.</td></tr>
+<tr><td>Verankerung</td><td>4 Erdanker Ø 6 senkrecht durch die Rohrenden, EPDM-Fußkappen; 2 Spreizseile zwischen den Querstreben.</td></tr>
+</table>
+<div class="zwei"><figure><img src="bilder/a02.jpg"><figcaption>Von Nordwesten (Nordrahmen).</figcaption></figure>
+<figure><img src="bilder/a03.jpg"><figcaption>Von Osten: 90° Öffnung, Wanne unter der Platte.</figcaption></figure></div>
+<div class="zwei"><figure><img src="bilder/a05.jpg"><figcaption>First: Firstkappe mit Antenne über dem Scharnier.</figcaption></figure>
+<figure><img src="bilder/a04.jpg"><figcaption>Von unten in das Dreieck: Wanne, Distanzböcke, Spreizseile.</figcaption></figure></div>
+
+<h2 class="seite">2. Zuklappen und Stapeln</h2>
+<p>Im ersten Entwurf lag die Achse nur 10 mm innen; zugeklappt lagen die Rahmen Rohr an Rohr, und die Wanne ragte
+etwa 5 cm durch die offene Mitte des Nordrahmens. Damit war der Knoten nicht stapelbar. Mit dem Abstandsscharnier
+liegt die Achse 46 mm innen: Zugeklappt liegen die Rahmen parallel mit 92 mm Rohrachsabstand, die Wanne liegt
+dazwischen (3 mm Luft). Die Distanzböcke stützen das Paket unten ab, sodass ein Stapel über Rohre und Böcke trägt
+und nicht über die Wanne.</p>
+<table><tr><th></th><th class="z">Rahmen-Knoten (neu)</th><th class="z">erster Entwurf</th><th class="z">Klapp-Knoten</th></tr>
+<tr><td>Zugeklappt (B × T × H)</td><td class="z"><b>65 × 54 × 11,2 cm</b></td><td class="z">65 × 54 × 9,3 cm</td><td class="z">71 × 54 × 10,5 cm</td></tr>
+<tr><td>Stapelbar</td><td class="z"><b>ja</b></td><td class="z">nein (Wanne steht über)</td><td class="z">nein</td></tr>
+<tr><td>Aufgestellt (ohne Antenne)</td><td class="z">54 × 96 × 44 cm</td><td class="z">54 × 94 × 45 cm</td><td class="z">63 × 75 × 36 cm</td></tr>
+<tr><td>Gewicht (Schätzung)</td><td class="z">3,7–4,4 kg</td><td class="z">3,5–4,1 kg</td><td class="z">2,8–3,3 kg</td></tr></table>
+<p class="klein">Prüfung: Kollisionsprüfung aller Teile aufgeklappt und zugeklappt ohne Überschneidung; die Toolchain-Prüfung
+(step_check) meldet in beiden Zuständen einen zusammenhängenden Aufbau. Zugeklappt liegt kein Teil außerhalb der
+beiden Rahmen-Außenflächen.</p>
+<div class="zwei"><figure><img src="bilder/a09.jpg"><figcaption>Drei Knoten gestapelt.</figcaption></figure>
+<figure><img src="bilder/a10.jpg"><figcaption>Stapel von der Seite: Rohr auf Rohr, Wannen dazwischen.</figcaption></figure></div>
+<div class="zwei"><figure><img src="bilder/a07.jpg"><figcaption>Zugeklappt, Solarseite.</figcaption></figure>
+<figure><img src="bilder/a08.jpg"><figcaption>Zugeklappt, Nordseite.</figcaption></figure></div>
+
+<h2 class="seite">3. Mikrofone und Peilgenauigkeit</h2>
+<table><tr><th>Mikrofon</th><th class="z">x [mm]</th><th class="z">y [mm]</th><th class="z">z [mm]</th></tr>
+<tr><td>Süd unten rechts / links</td><td class="z">±264,6</td><td class="z">−338,8</td><td class="z">123,0</td></tr>
+<tr><td>Nord unten rechts / links</td><td class="z">∓264,6</td><td class="z">338,8</td><td class="z">123,0</td></tr>
+<tr><td>Süd oben</td><td class="z">264,6</td><td class="z">−91,6</td><td class="z">370,2</td></tr>
+<tr><td>Nord oben</td><td class="z">−264,6</td><td class="z">91,6</td><td class="z">370,2</td></tr></table>
+<p>Cramer-Rao-Schranke (Freifeld ohne Bodenreflexion, SNR −10 dB je Mikrofon, Median über alle Richtungen bis 60° Elevation):</p>
+<table><tr><th>Bauform</th><th class="z">Apertur</th><th class="z">σ Azimut</th><th class="z">σ Elevation</th><th class="z">schlechtester Doppelausfall (Az / El)</th></tr>
+<tr><td>Klapp-Knoten</td><td class="z">73 cm</td><td class="z">0,060°</td><td class="z">0,080°</td><td class="z">0,134° / 0,141°</td></tr>
+<tr><td><b>Rahmen-Knoten</b></td><td class="z"><b>86 cm</b></td><td class="z"><b>0,050°</b></td><td class="z"><b>0,069°</b></td><td class="z">0,118° / 0,130°</td></tr></table>
+<p class="klein">Die Schranke ist eine theoretische Untergrenze; in der Praxis bestimmen Kalibrierung und Nordrichtung (0,5–3°) die Genauigkeit am Server.</p>
+
+<h2>4. Schlagregen auf die Elektronikwanne</h2>
+<p>Strahlverfolgung gegen die Regenrichtung, benetzte projizierte Fläche der Wanneneinheit in cm² (Winkel = Neigung des Regens gegen die Senkrechte):</p>
+<table><tr><th>Variante</th><th class="z">N 30°</th><th class="z">N 45°</th><th class="z">N 60°</th><th class="z">NW 45°</th><th class="z">NW 60°</th><th class="z">O/W 60°</th></tr>
+<tr><td>ohne Regenhaube</td><td class="z">0</td><td class="z">52</td><td class="z">227</td><td class="z">21</td><td class="z">143</td><td class="z">15</td></tr>
+<tr><td><b>Regenhaube (vertieft)</b></td><td class="z"><b>0</b></td><td class="z"><b>0</b></td><td class="z"><b>113</b></td><td class="z"><b>21</b></td><td class="z"><b>74</b></td><td class="z">15</td></tr></table>
+<p>Der Lüftungsspalt bleibt trocken außer bei Regen aus NW unter 60° (7 cm² von der Seite). Die übrige Benetzung trifft
+die dichte Außenwand und den Boden der Wanne. Die Firstkappe hält den Spalt zwischen den Firstrohren dicht.</p>
+<figure><img src="bilder/regen.jpg"><figcaption>Benetzte Stellen bei Regen aus Norden (45° blau, 60° rot), Schnitt in der y-z-Ebene.</figcaption></figure>
+
+<h2 class="seite">5. Thermik der Elektronikwanne</h2>
+<p>Stationäre FEM-Rechnung (CalculiX, Halbmodell, alle 8 Läufe gültig). Annahmen: Sommer 35 °C Luft und 1000 W/m² auf der
+Modulebene, Winter −5 °C; Wärmeübergänge im Lüftungsspalt angenommen, nicht strömungstechnisch gerechnet.</p>
+<table><tr><th>Lastfall</th><th class="z">Modul max</th><th class="z">Akku mittel (min–max)</th><th class="z">Platine max</th></tr>
+<tr><td>Sommer, ohne Gitter</td><td class="z">66,6 °C</td><td class="z">38,4 (37,8–38,6) °C</td><td class="z">39,0 °C</td></tr>
+<tr><td>Sommer, mit Gitter</td><td class="z">64,1 °C</td><td class="z">38,4 °C</td><td class="z">39,0 °C</td></tr>
+<tr><td><b>Sommer, Gitter + Regenhaube</b></td><td class="z">64,2 °C</td><td class="z"><b>39,0 (38,4–39,3) °C</b></td><td class="z">39,7 °C</td></tr>
+<tr><td>Sommer, Luftstau unter der Haube</td><td class="z">64,2 °C</td><td class="z">40,4 (39,5–40,8) °C</td><td class="z">41,4 °C</td></tr>
+<tr><td>Vergleich Klapp-Knoten mit Nordschild</td><td class="z">69,0 °C</td><td class="z">42,9 °C</td><td class="z">43,4 °C</td></tr>
+<tr><td>Winter, trüb, ohne Heizung</td><td class="z">−2,7 °C</td><td class="z">−4,7 °C</td><td class="z">−4,7 °C</td></tr>
+<tr><td>Winter, trüb, 1 W Heizung</td><td class="z">−2,7 °C</td><td class="z">+5,7 (2,7–7,4) °C</td><td class="z">6,4 °C</td></tr></table>
+<ul><li>Der Akku bleibt im Sommer mit 39–41 °C unter der Ladegrenze von 45 °C und 2–4 K kühler als beim Klapp-Knoten mit Nordschild.</li>
+<li>Im Winter muss der Akku zum Laden geheizt werden; 1 W aus dem Solarüberschuss reicht bei −5 °C.</li>
+<li>Netzstudie: gröberes Netz ändert die Akkutemperatur um 0,01 K.</li></ul>
+
+<h2>6. Windlast und Standsicherheit</h2>
+<p>Balkenmodell der Rahmen, Laschen und Achse (CalculiX, alle Läufe gültig). Annahmen: Böengeschwindigkeitsdruck 0,65 kN/m²
+(Binnenland, ca. 32 m/s), Kraftbeiwert 1,2 auf Platte und Rohre, Füße in den Ankern gelenkig gehalten, Gelenk am First starr,
+Spreizseil nicht als Bauteil (Spreizkraft aus den Fußkräften).</p>
+<table><tr><th>Lastfall</th><th class="z">Ankerzug max</th><th class="z">Spreizkraft</th><th class="z">Rahmen σ_v</th><th class="z">Laschen</th><th class="z">Achse Ø10</th><th class="z">Verschiebung</th></tr>
+<tr><td>Eigengewicht</td><td class="z">0 N</td><td class="z">6 N</td><td class="z">2 MPa</td><td class="z">2 MPa</td><td class="z">3 MPa</td><td class="z">0,1 mm</td></tr>
+<tr><td>Wind aus Süden</td><td class="z">0 N</td><td class="z">16 N</td><td class="z">27 MPa</td><td class="z">30 MPa</td><td class="z">31 MPa</td><td class="z">1,7 mm</td></tr>
+<tr><td>Wind aus Norden</td><td class="z"><b>36 N</b></td><td class="z">4 N</td><td class="z">24 MPa</td><td class="z">25 MPa</td><td class="z">26 MPa</td><td class="z">1,5 mm</td></tr>
+<tr><td>Wind aus Osten</td><td class="z">2 N</td><td class="z">6 N</td><td class="z">5 MPa</td><td class="z">3 MPa</td><td class="z">4 MPa</td><td class="z">0,5 mm</td></tr></table>
+<ul><li>Abheben droht nur bei Wind von Norden (36 N je Nordanker, an der Küste etwa 53 N); Erdanker sind Pflicht, ihre Haltekraft im Boden ist am Muster zu prüfen.</li>
+<li>Spannungen weit unter der Dehngrenze (Aluminium 150 MPa, Edelstahlachse 230 MPa). Die Achse Ø 10 senkt die Achsspannung gegenüber Ø 8 im ersten Entwurf von 94 auf 31 MPa.</li>
+<li>Netzstudie (Elementlänge 30 / 15 / 7,5 mm): Rahmenspannung 23,9 / 24,0 / 24,2 MPa. Kraftbilanzfehler höchstens 6·10⁻⁴.</li></ul>
+
+<h2 class="seite">7. Option: GNSS (GPS)</h2>
+<table><tr><th></th><th>Wert</th></tr>
+<tr><td>Material</td><td>ca. 5–12 € (Empfänger 3–10 €, Patchantenne 1–2 €, Kleinteile); bei gleicher Marge etwa +12–30 € Verkaufspreis</td></tr>
+<tr><td>Leistung dauernd</td><td>25 mW (u-blox MAX-M10S), mehr als der ganze Knoten (10–15 mW)</td></tr>
+<tr><td>Leistung getaktet</td><td>0,06 mW (1 Positionsprüfung je Tag) · 0,2 mW (+ Zeitabgleich alle 15 min) · 0,7 mW (+ Dauerbetrieb bei Ereignissen, 0,5 h/Tag)</td></tr>
+<tr><td>Autonomie ohne Sonne</td><td>39–58 Tage ohne GNSS, 37–54 Tage getaktet, 15–17 Tage im Dauerbetrieb</td></tr>
+<tr><td>Nutzen</td><td>Position ohne Smartphone-App (1–3 m), Diebstahl- und Versetzungserkennung, µs-Zeitbasis, Erkennung von GNSS-Störsendern und Spoofing</td></tr>
+<tr><td>kein Nutzen</td><td>Nordrichtung (ein Empfänger liefert keine Richtung), Peil- und Ortungsgenauigkeit</td></tr>
+<tr><td>Antenne</td><td>Patch unter Kunststoffdeckel auf dem freien Plattenstreifen unter dem Modul (halber Himmel durch 45°-Neigung, am Muster prüfen) oder in der Firstkappe</td></tr></table>
+<p><b>Empfehlung:</b> Footprint und Antennenplatz vorsehen, getaktet betreiben. Der Knoten darf von GNSS nicht abhängen, weil bei
+Drohnenabwehr in der Nähe GNSS-Störer eingesetzt werden.</p>
+
+<h2>8. Offene Punkte</h2>
+<ul>
+<li>Windgeräusch an den Kapseln (untere Kapseln nahe am Boden, obere unter dem Bogen): am Muster messen.</li>
+<li>Lüftung unter Regenhaube und Firstkappe nicht strömungstechnisch gerechnet: Wannentemperatur im Sommer-Feldtest messen.</li>
+<li>Haltekraft der Erdanker im Boden, Rastung und Sicherung der Firstkappe, Ausführung der Distanzböcke (Klemmung, Werkstoff).</li>
+<li>Spreizseil 4–5 cm über dem Boden: Alternative gelenkige Spreizstrebe prüfen.</li>
+<li>Bestellliste, STL-Dateien, Maßblätter und Investorendossier gelten noch für den Klapp-Knoten und sind umzustellen.</li>
+<li>Werkstoffe für Thermik als Platzhalter; Kosten sind Schätzungen ohne Angebote.</li>
+</ul>
+<h3>Unterlagen</h3>
+<p class="klein">CAD: <code>cad/rahmenknoten.py</code>, <code>rahmenknoten.step</code>, <code>rahmenknoten_zu.step</code>; 3D-Viewer <code>viewer/rahmenknoten_3d.html</code>;
+Beschreibung <code>RAHMENKNOTEN.md</code>; Schlagregen <code>sim/schlagregen_rahmen.py</code>; Thermik <code>fem/thermik/rechnen_rahmen.sh</code>;
+Wind <code>fem/wind/</code>; GNSS <code>GNSS.md</code>, <code>sim/gnss.py</code>; Ergebnisse in <code>ergebnisse/</code>. Repository CadSim-Projekte, Ordner Drohnendetektor.</p>
+</body></html>

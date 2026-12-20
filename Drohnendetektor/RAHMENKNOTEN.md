@@ -14,24 +14,25 @@ in `fertigung/`, die sich noch auf das bisherige Modell beziehen.
 | Baugruppe | Umsetzung |
 |---|---|
 | Rahmen (2 ×, baugleich) | Aluminiumrohr Ø 20 × 1,5 (EN AW-6060), U-förmig gebogen (Biegeradius 40 mm), Schenkel 610 mm ab Firstrohr bis Boden, Breite 544 mm über alles. Querstrebe Ø 20 an der Plattenunterkante, angeschweißt. Der Nordrahmen ist dasselbe Teil, um 180° um die Hochachse gedreht: gleiche Bohrungen, gleiche Kapselplätze, gleiche Laschen. |
-| Scharnier | Je Rahmen 2 Laschen (Flachstahl 8 mm) am Firstrohr, gegeneinander versetzt (Süd x = +200/−180 mm, Nord gespiegelt), Achse Ø 8 Edelstahl, 430 mm. Die Achse liegt 25 mm vor und 10 mm innerhalb der Firstrohre. Dadurch liegen die Rahmen zugeklappt Rohr an Rohr flach aufeinander, und aufgeklappt bleiben zwischen den Firstrohren 50 mm Luft. |
+| Scharnier | **Abstandsscharnier (geändert 20.12.2026 für Stapelbarkeit):** Je Rahmen 2 Laschen (Flachstahl 8 mm) am Firstrohr, gegeneinander versetzt (Süd x = +200/−180 mm, Nord gespiegelt), Achse Ø 10 Edelstahl, 430 mm. Die Achse liegt 46 mm senkrecht innen unter den Firstrohren. Zugeklappt liegen die Rahmen dadurch parallel mit 92 mm Rohrachsabstand und schließen die Wanne zwischen sich ein; beide Außenseiten des Pakets sind Rohrrahmen. Aufgeklappt bleibt zwischen den Firstrohren ein Spalt von 45 mm, den die Firstkappe abdeckt. |
+| Distanzböcke | Je Rahmen 2 Kunststoff-Klemmböcke 20 × 20 × 41 mm innen an der Querstrebe (x = ±80 mm, baugleich). Zugeklappt steht Bock auf Bock: Das Paket ist unten abgestützt und klappert nicht; die Last eines Stapels geht über Rohre und Böcke, nicht über die Wanne. Aufgestellt ragen sie 25 mm nach innen und unten, mit 30 mm Bodenfreiheit. |
 | Füße | Die Rohrenden sind waagerecht abgeschnitten und tragen eine 3 mm EPDM-Fußkappe. Der Erdanker (Ø 6) steckt senkrecht durch eine Bohrung im Rohrende, 25 mm über dem Boden; sein Kopf liegt auf dem Rohr. Nichts steht seitlich über. Wie bisher 4 Anker, jetzt alle an den Füßen statt 2 an der Traverse und 2 durch die Platte. |
 | Spreizung | 2 Edelstahlseile Ø 4 zwischen den Querstreben (in Seilschellen) halten den Öffnungswinkel von 90°. Unter Last drücken die Rahmen nach außen, das Seil trägt auf Zug. Zum Zuklappen wird das Seil an einer Schelle ausgehängt. |
 | Platte | 500 × 500 × 6 (ASA, real verrippt) im Südrahmen, 2 mm Luft zu den Schenkeln, Ecken am First an den Biegeradius angepasst. Befestigung: 4 Klemmstücke zwischen Plattenkante und Schenkel mit Blindnieten. Die Oberseite liegt 3 mm unter der Rohrmitte. |
 | Schutzgitter | Edelstahldraht Ø 2 mm, Masche 50 mm, Kreuzungen und Enden verschweißt, in der Rahmenebene 3 mm über dem Modulglas. Oberkante 3 mm unter der Rohroberkante: Das Gitter liegt ganz innerhalb der Rohrhülle. |
-| Elektronikwanne | Unverändert (hinterlüftet, 20 mm Spalt, Auslegung nach `THERMIK.md`), an derselben Stelle unter der Platte. Zugeklappt taucht sie durch die offene Mitte des Nordrahmens. |
+| Elektronikwanne | Unverändert (hinterlüftet, 20 mm Spalt, Auslegung nach `THERMIK.md`), an derselben Stelle unter der Platte. Zugeklappt liegt sie zwischen den beiden Rahmen (3 mm Luft zum Nordrahmen). |
 | Regenschutz | Die bisherige Regenblende oben am Bügel würde beim Zuklappen gegen die Wanne stoßen. Ersatz: eine **Regenhaube** (Blechwinkel 1,5 mm, 30 mm tiefer als im ersten Entwurf, siehe Abschnitt 5) vor dem oberen Ende des Lüftungsspalts an der Platte. Die warme Luft tritt seitlich aus. |
-| Antenne | LoRa-Antenne auf einem Sattel auf der Achsmitte, steckbar. Sie ist das einzige Teil über dem Rahmen und wird zum Transport abgenommen. |
+| Firstkappe und Antenne | Blechstreifen 430 × 89 × 1,5 mm über dem Spalt zwischen den Firstrohren, mit einem Steg auf die Achsmitte gesteckt; trägt die LoRa-Antenne. Kappe und Antenne sind die einzigen Teile über dem Rahmen und werden zum Transport zusammen abgenommen. |
 
 **Maße und Masse**
 
 | | Rahmen-Knoten | Klapp-Knoten (bisher) |
 |---|---|---|
-| Aufgestellt (B × T × H, ohne Antenne) | 54 × 94 × 45 cm | 63 × 75 × 36 cm |
-| Zugeklappt (ohne Antenne) | **65 × 54 × 9,3 cm** | 71 × 54 × 10,5 cm |
-| Rahmen/Bügel | 2 × 0,53 kg Alu + Achse 0,17 kg | 0,48 kg Alu + Achse 0,25 kg |
+| Aufgestellt (B × T × H, ohne Antenne) | 54 × 96 × 44 cm | 63 × 75 × 36 cm |
+| Zugeklappt (ohne Antenne und Firstkappe) | **65 × 54 × 11,2 cm, stapelbar** | 71 × 54 × 10,5 cm |
+| Rahmen/Bügel | 2 × 0,53 kg Alu + Achse Ø10 0,27 kg | 0,48 kg Alu + Achse 0,25 kg |
 | Gitter | 0,25 kg | – |
-| Gesamt (Schätzung) | ca. 3,5–4,1 kg | ca. 2,8–3,3 kg |
+| Gesamt (Schätzung) | ca. 3,7–4,4 kg (Abstandsscharnier, Achse Ø10, Distanzböcke, Firstkappe) | ca. 2,8–3,3 kg |
 
 Aufgestellt braucht der Rahmen-Knoten mehr Grundfläche und steht höher: Die Schenkel reichen bis zum Boden, und
 die Plattenunterkante liegt etwa 6 cm über dem Boden statt darauf (gut gegen Schnee, Gras und Spritzwasser). Zugeklappt ist er
@@ -91,7 +92,8 @@ Ja, ein Drahtgitter schützt die Solarseite gut, und es kostet wenig Energie:
 **Besser**
 - Nichts steht über: Mikrofone, Achse und Kappen liegen in der Rohrhülle. Beim Tragen, Stapeln und Aufstellen
   stößt immer zuerst ein Rohr an.
-- Zugeklappt flacher und kleiner (65 × 54 × 9,3 cm), die Solarseite ist durch das Gitter geschützt.
+- Zugeklappt kompakt (65 × 54 × 11,2 cm) und stapelbar: Beide Außenseiten sind Rohrrahmen, die Wanne liegt dazwischen;
+  die Solarseite ist durch das Gitter geschützt. Stapelbild: `cad/ansichten_rahmen/09_stapel.png`, `10_stapel_seite.png`.
 - Zwei gleiche Rahmen: ein Biegewerkzeug, eine Bohrvorrichtung, weniger Teilenummern. Die angespritzten
   Kapselstutzen und Scharnieraugen an der Platte entfallen; die Platte wird einfacher.
 - Die Plattenunterkante liegt etwa 6 cm über dem Boden: weniger Schnee, Gras und Schmutz an der Unterkante.
@@ -117,9 +119,10 @@ im Rohr zum First und über die Achse in die Platte).
 
 | Variante | N30 | N45 | N60 | NW45 | NW60 | W60 / O60 |
 |---|---|---|---|---|---|---|
-| ohne Haube | 40 | 83 | 240 | 75 | 169 | 15 |
+| ohne Haube (Stand vor Abstandsscharnier) | 40 | 83 | 240 | 75 | 169 | 15 |
 | Haube erster Entwurf | 6 | 59 | 183 | 50 | 135 | 15 |
-| **Haube 30 mm tiefer (übernommen)** | **0** | **0** | **113** | **21** | **77** | 15 |
+| Haube 30 mm tiefer, altes Scharnier | 0 | 0 | 113 | 21 | 77 | 15 |
+| **Haube 30 mm tiefer, Abstandsscharnier mit Firstkappe (aktuell)** | **0** | **0** | **113** | **21** | **74** | 15 |
 
 Der Lüftungsspalt bleibt mit Haube trocken außer bei Regen aus NW unter 60° (7 cm² von der Seite). Die übrige
 Benetzung trifft die dichte Wannenaußenseite: Regen steiler als 45° erreicht den 45° geneigten Wannenboden.
@@ -136,12 +139,12 @@ Der Klapp-Knoten mit Regenblende war bei N45/N60 fast trocken; dafür war er nic
 - Annahmen: Böengeschwindigkeitsdruck q_p = 0,65 kN/m² (Binnenland, ca. 32 m/s Böe), Kraftbeiwert Platte 1,2,
   Rohrwiderstand zusätzlich; Gelenk am First starr; Spreizseil nicht als Bauteil modelliert (die Spreizkraft folgt
   aus den Fußreaktionen); Füße gelenkig in x/y/z gehalten (Anker).
-- Abheben nur bei Wind von Norden: 37 N Zug je Nordanker (Küste, q_p 0,95 kN/m²: ca. 54 N). Ein 30-cm-Erdanker
-  hält in normalem Boden ein Mehrfaches; Standsicherheit gegeben, Anker trotzdem Pflicht.
-- Spreizkraft im Seil nur 3–14 N.
-- Spannungen: Rahmen ≤ 28 MPa (Al 6060-T66 Rp0,2 150 MPa), Laschen ≤ 31 MPa, Achse Ø8 ≤ 94 MPa (Küste ca.
-  137 MPa gegen 230 MPa Streckgrenze, 1,5-fache Sicherheit knapp). Empfehlung: Achse Ø10.
-- Verformung ≤ 1,7 mm. Netzstudie h 30/15/7,5 mm: Spannung 24,4/24,4/24,6 MPa.
+- Abheben nur bei Wind von Norden: 36 N Zug je Nordanker (Küste, q_p 0,95 kN/m²: ca. 53 N). Ein 30-cm-Erdanker
+  hält in normalem Boden ein Mehrfaches (Schätzung, am Muster prüfen); Anker trotzdem Pflicht.
+- Spreizkraft im Seil nur 4–16 N.
+- Spannungen (Abstandsscharnier, Achse Ø10): Rahmen ≤ 27 MPa (Al 6060-T66 Rp0,2 150 MPa), Laschen ≤ 30 MPa,
+  Achse ≤ 31 MPa (230 MPa Streckgrenze). Mit dem alten Scharnier und Achse Ø8 waren es an der Achse 94 MPa.
+- Verformung ≤ 1,7 mm. Netzstudie h 30/15/7,5 mm: Spannung 23,9/24,0/24,2 MPa.
 - Kraftbilanzfehler ≤ 7·10⁻⁴ (Toolchain-Grenze 10⁻²), aus dem Schwerkraftanteil an gelagerten Knoten.
 
 **3D-Viewer:** `viewer/rahmenknoten_3d.html` (eine Datei, offline, auch Handy; erzeugt mit `cad/viewer3d.py`).

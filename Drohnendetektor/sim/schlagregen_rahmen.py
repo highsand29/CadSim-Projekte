@@ -37,9 +37,8 @@ def main():
     nv = np.cross(ziel[:, 1] - ziel[:, 0], ziel[:, 2] - ziel[:, 0])
     A = 0.5 * np.linalg.norm(nv, axis=1); nv = nv / (2 * A[:, None])
     # verlaengerte Haube: 30 mm weiter in den Innenraum (Plattennormale nach innen = (0, S, -S))
-    lang = haube.fuse(haube.translate(cq.Vector(0, 30 * S, -30 * S)))
-    VAR = {"ohne Regenhaube": [], "Regenhaube (Modell)": [dreiecke(haube, 0.5)],
-           "Haube 30 mm tiefer": [dreiecke(lang, 0.5)]}
+    # Stand 20.12.2026: Haube im Modell bereits vertieft, Abstandsscharnier mit Firstkappe
+    VAR = {"ohne Regenhaube": [], "Regenhaube (Modell, vertieft)": [dreiecke(haube, 0.5)]}
     erg = {}
     for vn, extra in VAR.items():
         T = np.concatenate(hind + extra)

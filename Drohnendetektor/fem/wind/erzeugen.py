@@ -1,6 +1,6 @@
 """Balkenmodell des Rahmen-Knotens fuer die Windlast (Toolchain, builder beamshell). Erzeugt wind_<fall>.yaml.
 Geometrie aus cad/rahmenknoten.py (Mittellinien): 2 U-Rahmen Rohr D20 x 1,5 (Bogen R40 in 4 Abschnitten),
-Querstreben, Scharnierlaschen 8 x 16, Achse D8, Spreizseile D4 (als Balken; Vorzeichen der Seilkraft pruefen).
+Querstreben, Scharnierlaschen 8 x 16 (Abstandsscharnier, Achse 46 mm innen), Achse D10, Spreizseile D4 (als Balken; Vorzeichen der Seilkraft pruefen).
 Lagerung: 4 Fuesse (Rohrenden, z = 3) unverschieblich (Erdanker + Boden), Drehungen frei.
 Vereinfachung: Scharnier biegesteif (CalculiX-Balken ohne Gelenk); Platte nicht als Tragwerk, ihre Last wirkt
 ueber die 4 Plattenhalter auf die Schenkel.
@@ -11,9 +11,10 @@ import json, os
 import numpy as np
 
 S = np.sqrt(0.5)
-L_F, C_ACH, X_L, R_B, S_Q = 610.0, 25.0, 262.0, 40.0, 12.0 + 500.0 + 10.0
-H_A = S * (L_F + C_ACH) - 10 * S
-P_S = np.array([0.0, -C_ACH * S - 10 * S, S * L_F])
+L_F, C_ACH, X_L, R_B, S_Q = 610.0, 0.0, 262.0, 40.0, 12.0 + 500.0 + 10.0
+A_ACH = 46.0
+H_A = S * (L_F + C_ACH - A_ACH)
+P_S = np.array([0.0, -C_ACH * S - A_ACH * S, S * L_F])
 Q_P, C_F = 0.65e-3, 1.2                       # N/mm2, -
 S_FUSS = L_F - 3.0 / S
 
@@ -38,8 +39,8 @@ rahmen = [u_rahmen(False), u_rahmen(True),
           [welt(-X_L, -S_Q), welt(-150, -S_Q), welt(150, -S_Q), welt(X_L, -S_Q)],
           [welt(-X_L, -S_Q, nord=True), welt(-150, -S_Q, nord=True), welt(150, -S_Q, nord=True), welt(X_L, -S_Q, nord=True)]]
 # Schenkel an den Querstreben und Lastpunkten teilen (gemeinsame Punkte fuer fragment)
-laschen = [[welt(x, 0), welt(x, C_ACH, -10)] for x in (200.0, -180.0)] + \
-          [[welt(x, 0, nord=True), welt(x, C_ACH, -10, nord=True)] for x in (200.0, -180.0)]
+laschen = [[welt(x, 0), welt(x, C_ACH, -A_ACH)] for x in (200.0, -180.0)] + \
+          [[welt(x, 0, nord=True), welt(x, C_ACH, -A_ACH, nord=True)] for x in (200.0, -180.0)]
 achse = [[-215.0, 0.0, float(H_A)]] + [[x, 0.0, float(H_A)] for x in (-200.0, -180.0, 180.0, 200.0)] + [[215.0, 0.0, float(H_A)]]
 seile = [[welt(x, -S_Q), welt(-x, -S_Q, nord=True)] for x in (-150.0, 150.0)]
 fuesse = [welt(sx * X_L, -S_FUSS, nord=n) for sx in (1, -1) for n in (False, True)]
@@ -76,7 +77,7 @@ for fall, wl in FAELLE.items():
                   "curves": {"polyline": pl}} for i, pl in enumerate(rahmen)] +
                 [{"name": f"Lasche{i}", "material": "S355", "section": {"type": "rect", "a": 8.0, "b": 16.0},
                   "orientation": [1, 0, 0], "curves": {"polyline": pl}} for i, pl in enumerate(laschen)] +
-                [{"name": "Achse", "material": "X5CrNi18-10", "section": {"type": "circ", "D": 8.0},
+                [{"name": "Achse", "material": "X5CrNi18-10", "section": {"type": "circ", "D": 10.0},
                   "curves": {"polyline": achse}}] +
                 ([{"name": f"Seil{i}", "material": "X5CrNi18-10", "section": {"type": "circ", "D": 4.0},
                    "curves": {"polyline": pl}} for i, pl in enumerate(seile)] if seil else [])},

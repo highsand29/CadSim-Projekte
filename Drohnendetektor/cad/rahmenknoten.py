@@ -6,8 +6,12 @@ Aufbau
   offenen Rohrenden sind die Fuesse; Querstrebe D20 an der Plattenunterkante. Der Nordrahmen ist der um 180 Grad um
   die Hochachse gedrehte Suedrahmen (gleiches Teil, gleiche Bohrungen).
 - Scharnier: je Rahmen 2 Laschen (Flachstahl 8 mm) am Firstrohr, versetzt (Sued x = +200/-180, Nord gespiegelt), Achse
-  D8 Edelstahl. Die Achse liegt 10 mm innen und C_ACH vor dem Firstrohr, so dass die Rahmen zugeklappt flach
-  aufeinanderliegen (Rohr an Rohr, 20 mm Achsabstand) und keiner den anderen umschliesst.
+  D10 Edelstahl. Abstandsscharnier (Aenderung 20.12.2026, Stapelbarkeit): die Achse liegt A_ACH = 46 mm innen
+  senkrecht unter dem Firstrohr. Zugeklappt liegen die Rahmen parallel im Abstand 2*A_ACH (Rohrachsen) und schliessen
+  die Wanne zwischen sich ein; beide Aussenseiten des Pakets sind Rohrrahmen -> stapelbar. Je Rahmen 2 Distanzboecke
+  an der Querstrebe stuetzen das Paket unten ab (Bock auf Bock, baugleich).
+- Firstkappe: Blechstreifen ueber dem Spalt zwischen den Firstrohren, auf der Achse gesteckt, traegt die LoRa-Antenne;
+  wird zum Transport mit der Antenne abgenommen.
 - Plattentraeger 500 x 500 x 6 im Suedrahmen, Oberseite 3 mm unter der Rohrmitte, Ecken am First ausgerundet
   (Biegeradius des Rahmens). Solarmodul, Elektronikwanne (hinterlueftet) wie klappknoten.py.
 - Schutzgitter ueber dem Solarmodul: Edelstahl-Drahtgitter 2 mm, Masche 50 mm, in der Rahmenebene (Gitter liegt
@@ -38,7 +42,9 @@ R_B = 40.0                   # Biegeradius am First (2 D)
 S_PL0 = 12.0                 # Plattenoberkante ab Firstrohrmitte (entlang Rahmen)
 S_Q = S_PL0 + L_PL + R_RO    # Querstrebe an der Plattenunterkante
 L_F = 610.0                  # Schenkellaenge ab Firstrohrmitte bis Boden (Rohrachse trifft z = 0)
-C_ACH = 25.0                 # Achse vor dem Firstrohr (entlang Rahmen), 10 mm innen
+C_ACH = 0.0                  # Achse entlang Rahmen auf Hoehe des Firstrohrs (sonst steht das Auge zugeklappt ueber)
+A_ACH = 46.0                 # Achse innen unter der Rohrachse; 2*A_ACH = Rohrachsabstand zugeklappt (Wanne passt dazwischen)
+R_ACH = 5.0                  # Achse D10
 Z_PLO = -3.0                 # Plattenoberseite ueber Rohrmitte (Rahmen-lokal)
 Z_PORT = 120.0               # Stopfenspitze der unteren Kapseln ueber Boden (wie klappknoten.py)
 S_OBEN = 85.0                # obere Kapsel: Abstand vom Firstrohr entlang Schenkel (unter dem Bogen)
@@ -51,10 +57,10 @@ SPALT = 20.0
 ZU = "--zu" in sys.argv
 
 S = np.sqrt(0.5)
-H_A = S * (L_F + C_ACH) - 10 * S                 # Achshoehe (Rohrachse trifft bei s = L_F den Boden)
+H_A = S * (L_F + C_ACH - A_ACH)                  # Achshoehe (Rohrachse trifft bei s = L_F den Boden)
 U_S, N_S = V(0, -S, -S), V(0, -S, S)             # Suedrahmen: entlang (abwaerts), Normale aussen
 ACHSE = V(0, 0, H_A)
-P_S = ACHSE + U_S * C_ACH + N_S * 10.0           # Firstrohrmitte Sued (Ursprung Rahmen-lokal)
+P_S = ACHSE + U_S * C_ACH + N_S * A_ACH           # Firstrohrmitte Sued (Ursprung Rahmen-lokal)
 EX, EY, EZ = V(1, 0, 0), V(0, 1, 0), V(0, 0, 1)
 
 
@@ -143,14 +149,14 @@ for nm, sx, s in KAPSELN:
         kap_lok[nm][k_st] = kap_lok[nm][k_st].intersect(zyl(R_RO + dr, V(sx * X_L, 0, 0), V(sx * X_L, -L_F, 0)))
 
 # Scharnierlaschen: Band vom Firstrohr zur Achse (lokal y = C_ACH, z = -10), Auge D18 mit Bohrung D8,2
-ach_lok = V(0, C_ACH, -10.0)
+ach_lok = V(0, C_ACH, -A_ACH)
 for xl in X_LASCHE:
     p0, p1 = V(xl - 4, 0, 0), V(xl - 4, ach_lok.y, ach_lok.z)
     d = (p1 - p0).normalized()
     band = cq.Solid.makeBox(8, (p1 - p0).Length, 16, V(0, 0, -8))
     band = band.rotate(V(0, 0, 0), EX, float(np.degrees(np.arctan2(d.z, d.y)))).translate(p0)
-    las = band.fuse(zyl_x(9, xl - 4, xl + 4, ach_lok.y, ach_lok.z))
-    las = las.cut(zyl_x(R_RO - W_RO, xl - 5, xl + 5)).cut(zyl_x(4.0, xl - 5, xl + 5, ach_lok.y, ach_lok.z))
+    las = band.fuse(zyl_x(R_ACH + 5, xl - 4, xl + 4, ach_lok.y, ach_lok.z))
+    las = las.cut(zyl_x(R_RO - W_RO, xl - 5, xl + 5)).cut(zyl_x(R_ACH, xl - 5, xl + 5, ach_lok.y, ach_lok.z))
     rahmen = rahmen.fuse(las)
 
 teile["Rahmen_Sued"] = lok(rahmen.clean())
@@ -178,9 +184,15 @@ for sx in (1, -1):
         teile[f"Erdanker_S{tag}"] = pin
         teile[f"Erdanker_N{tag}"] = nord(pin)
 teile["Rahmen_Nord"] = nord(teile["Rahmen_Sued"])
+# Distanzboecke (PA-Klemmbock 20 x 20) innen an der Querstrebe; zugeklappt Bock auf Bock in der Mitte (z = -A_ACH)
+for xd in (80.0, -80.0):
+    bock = cq.Solid.makeBox(20, 20, A_ACH - 0.2 - 5, V(xd - 10, -S_Q - 10, -A_ACH + 0.2)).cut(aussen)
+    tag = 'r' if xd > 0 else 'l'
+    teile[f"Distanzbock_S{tag}"] = lok(bock)
+    teile[f"Distanzbock_N{tag}"] = nord(lok(bock))
 
 # Achse D8 durch alle Laschen
-teile["Scharnierachse"] = zyl_x(4.0, -215, 215, 0, H_A)
+teile["Scharnierachse"] = zyl_x(R_ACH, -215, 215, 0, H_A)
 
 # ---------------- Platte (Ecken am First ausgerundet), Modul, Gitter
 pl = cq.Solid.makeBox(L_PL, L_PL, T_PL, V(-L_PL / 2, -L_PL, -T_PL))
@@ -256,9 +268,11 @@ teile["Regenhaube"] = platte_lok(haube)
 
 # ---------------- im aufgestellten Zustand: Antenne, Spreizseil
 if not ZU:
-    sattel = cq.Solid.makeBox(30, 16, 16, V(-15, -8, H_A - 8)).cut(zyl_x(4.0, -16, 16, 0, H_A))
-    teile["Antennensattel"] = sattel
-    teile["LoRa_Antenne"] = cq.Solid.makeCylinder(6, 120, V(0, 0, H_A + 8.0), EZ)
+    z_rt = P_S.z + R_RO                      # Oberkante Firstrohre
+    kappe = cq.Solid.makeBox(430, 2 * abs(P_S.y) + 24, 1.5, V(-215, -abs(P_S.y) - 12, z_rt))
+    steg = cq.Solid.makeBox(30, 16, z_rt - (H_A - R_ACH - 4), V(-15, -8, H_A - R_ACH - 4)).cut(zyl_x(R_ACH, -16, 16, 0, H_A))
+    teile["Firstkappe"] = kappe.fuse(steg)
+    teile["LoRa_Antenne"] = cq.Solid.makeCylinder(6, 120, V(0, 0, z_rt + 1.5), EZ)
     for xs in (-150, 150):   # Seil D4 unter den Querstreben, Enden in Seilschellen
         tag = 'r' if xs > 0 else 'l'
         pq = lok(cq.Vertex.makeVertex(xs, -S_Q, 0)).Center()           # Querstrebe Sued (Mitte)

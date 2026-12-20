@@ -6,24 +6,24 @@ Böengeschwindigkeitsdruck q_p = 0,65 kN/m² (Windzone 2 Binnenland, h ≤ 10 m)
 
 | Lastfall | Fuß Süd-Ost: Fx / Fy / Fz [N] | Fuß Süd-West: Fx / Fy / Fz [N] | Fuß Nord-Ost: Fx / Fy / Fz [N] | Fuß Nord-West: Fx / Fy / Fz [N] | größte Zugkraft im Anker [N] | Spreizkraft je Seite [N] |
 |---|---|---|---|---|---|---|
-| Eigengewicht | -0 / 5 / 10 | 0 / 5 / 11 | 0 / -5 / 6 | -0 / -5 / 6 | 0 | 5 |
-| Wind aus Süden + G | -1 / -35 / 37 | 2 / -35 / 37 | 6 / -63 / 48 | -6 / -63 / 48 | 0 | 14 |
-| Wind aus Norden + G | 1 / 46 / -16 | -1 / 45 / -16 | -5 / 52 / -37 | 6 / 52 / -36 | 37 | 3 |
-| Wind aus Osten + G | 9 / -3 / 3 | 10 / 13 / 18 | 10 / 3 / -2 | 9 / -13 / 14 | 2 | 5 |
+| Eigengewicht | 0 / 6 / 11 | -0 / 6 / 11 | 1 / -6 / 6 | -1 / -6 / 6 | 0 | 6 |
+| Wind aus Süden + G | 1 / -33 / 38 | -1 / -33 / 39 | 10 / -65 / 48 | -10 / -65 / 48 | 0 | 16 |
+| Wind aus Norden + G | -0 / 44 / -16 | 0 / 44 / -17 | -8 / 53 / -36 | 8 / 53 / -35 | 36 | 4 |
+| Wind aus Osten + G | 10 / -2 / 3 | 9 / 14 / 19 | 10 / 2 / -2 | 9 / -14 / 14 | 2 | 6 |
 
 ## Spannungen und Verformung
 
 | Lastfall | Rahmen Süd σ_v p99 / max [MPa] | Rahmen Nord | Querstreben | Laschen | Achse | größte Verschiebung [mm] |
 |---|---|---|---|---|---|---|
-| Eigengewicht | 2 / 2 | 1 / 1 | 0 / 0 | 3 / 3 | 7 / 7 | 0.11 |
-| Wind aus Süden + G | 28 / 28 | 15 / 17 | 2 / 2 | 31 / 31 | 91 / 94 | 1.72 |
-| Wind aus Norden + G | 24 / 24 | 13 / 15 | 2 / 2 | 26 / 27 | 78 / 80 | 1.50 |
-| Wind aus Osten + G | 4 / 5 | 3 / 4 | 8 / 9 | 3 / 3 | 8 / 8 | 0.47 |
+| Eigengewicht | 2 / 2 | 1 / 2 | 0 / 0 | 2 / 2 | 3 / 3 | 0.11 |
+| Wind aus Süden + G | 27 / 27 | 18 / 21 | 1 / 1 | 29 / 30 | 30 / 31 | 1.70 |
+| Wind aus Norden + G | 24 / 24 | 15 / 18 | 1 / 1 | 25 / 25 | 25 / 26 | 1.48 |
+| Wind aus Osten + G | 4 / 5 | 4 / 4 | 8 / 9 | 3 / 3 | 4 / 4 | 0.47 |
 
 ## Netzstudie (Wind aus Norden)
 
 | Netz h_beam [mm] | Rahmen Süd σ_v max [MPa] | größte Verschiebung [mm] |
 |---|---|---|
-| 30 | 24.4 | 1.499 |
-| 15 | 24.4 | 1.503 |
-| 7.5 | 24.6 | 1.507 |
+| 30 | 23.9 | 1.480 |
+| 15 | 24.0 | 1.484 |
+| 7.5 | 24.2 | 1.487 |
