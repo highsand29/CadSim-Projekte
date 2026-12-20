@@ -1,233 +1,329 @@
-# Elektronik des Klapp-Knotens: Mikrofone, Prozessor, Peilung, LoRa, Server
+# Elektronikkonzept des Klapp-Knotens mit Funkpeilung (Version 2)
 
-Stand 20.12.2026. Entwurf: Stückliste und Energiezahlen sind Schätzungen aus Datenblättern und
-Distributorpreisen und noch nicht an Musterplatinen gemessen. Rechnungen: `sim/doa_pipeline.py`
-(Peilung im Knoten), `sim/fusion.py` (Triangulation am Server, LoRa-Funkzeit), Blockschaltbild
-`sim/blockschaltbild.py` → `ergebnisse/elektronik_block.png`.
+Stand 20.12.2026. Entwurf auf Basis von Datenblättern, Distributorpreisen und eigenen Überschlägen;
+gemessen ist noch nichts. Gegenüber Version 1 neu: Funkkopf (Abschnitt 5), Funk-Peilstation
+(Abschnitt 14), Aufteilung der Platinen, Steckverbinder, Lagenaufbau, Firmware-Zustände,
+Fertigungsprüfung und Zulassung. Peilung im Knoten und Ortung am Server stammen unverändert aus
+Version 1.
+
+Rechnungen: `sim/doa_pipeline.py` (akustische Peilung), `sim/fusion.py` (Triangulation, LoRa-Funkzeit),
+`sim/funkpeilung.py` (Funkbilanz, Sektorpeilung, Pilotenortung). Bilder: `sim/blockschaltbild.py`.
+Hintergrund zur Funkpeilung: `FUNKPEILUNG.md`.
 
 ## Kurzfazit
 
-- **Mikrofone: 6 × Infineon IM72D128VV01** (71,5 dB(A) SNR bei 3,072 MHz, 70 dB bei 1,536 MHz,
-  0,35–0,43 mA). Das IM73D122V01 (73 dB) sitzt im selben Gehäuse PG-LLGA-5-3 mit gleicher
-  Pinbelegung und passt ohne Änderung auf die Kapselplatine. Es bringt nachts nur etwa 2 % mehr
-  Reichweite, kostet aber etwa 6 mW mehr für alle sechs. Deshalb nur als Option für sehr ruhige Standorte.
-- **Prozessor: Infineon PSoC Edge E83 (PSE833GMS2DBZQ3).** Er hat 6 PDM-Eingänge in Hardware,
-  einen sparsamen Cortex-M33 für den Dauerbetrieb und einen Cortex-M55 mit Helium und NPU (Ethos-U55),
-  der nur bei Verdacht startet. Nachteile: BGA-Gehäuse mit 0,65 mm Raster (6-Lagen-Platine),
-  externer Flash nötig, etwa 5–7 € teurer als die bisherige Lösung mit STM32U5. Der STM32U5 bleibt
-  die dokumentierte Sparvariante (Abschnitt 3).
-- **Peilung im Knoten:** GCC-PHAT/SRP-PHAT über alle 15 Mikrofonpaare, zweimal pro Sekunde.
-  Bei −9 dB SNR je Mikrofon etwa 0,7° Azimut und 1,1° Elevation, bei −15 dB beginnen Ausreißer.
-  Rechenlast etwa 20 Mio. Zyklen/s: Das schafft der M33 im Dauerbetrieb.
-- **Ortung am Server:** Triangulation aus den Peilungen mehrerer Knoten. Bei 350 m Knotenabstand
-  sehen nur 38 % der Positionen drei Knoten. Wichtigste Fehlerquelle ist die Nordrichtung der Knoten,
-  nicht die akustische Peilung. Lagefehler im Median 4–10 m je nach Nordfehler.
-- **Funk: LoRaWAN Klasse A über eigene Gateways**, Netzserver ChirpStack. Eine Peilmeldung hat 14 Byte;
-  die 1-%-Funkzeitgrenze erlaubt im Mittel eine Meldung alle 7–23 s. Kurze Ereignisse
-  mit Meldungen alle 2–6 s gehen, weil die Grenze über eine Stunde gemittelt wird.
-- **Energie im Dauerbetrieb etwa 8–12 mW**, mit Ereignissen im Mittel etwa 10–14 mW, also
-  unter den 23 mW, auf die Solar und Akku ausgelegt sind (`ENERGIEBILANZ.md`).
-- **Elektronik-Stückliste etwa 40–45 €** bei 5000 Stück (bisher in `KOSTEN.md` etwa 30–33 €).
+| Baugruppe | Wahl | Begründung in |
+|---|---|---|
+| Mikrofone | 6 × Infineon IM72D128VV01, paarweise an 3 PDM-Leitungen | 3 |
+| Prozessor | Infineon PSoC Edge E83 (M33 dauernd, M55 + NPU bei Verdacht); Sparvariante STM32U5 | 4 |
+| Funkkopf (Option) | 7 Sektorantennen je Band; 2,4 GHz: SX1280 als Pegelempfänger (Reichweite rechnerisch 4 km); 5,8 GHz: LNA + Pegeldetektor (0,4 km, FPV-Sender stärker bis 1,7 km); eigene kleine MCU | 5 |
+| LoRa | SX1262, LoRaWAN 1.0.4 Klasse A, λ/4-Stab auf dem Funkkopf | 6, 12 |
+| Remote ID, Einrichtung | ESP32-C3-MINI-1, nur bei Alarm und Einrichtung an | 6 |
+| Energie | 10 Wp, MPPT, 3 × LiFePO4 (14 Wh); 1V8 und 3V3 dauernd, alles andere schaltbar | 2 |
+| Verbrauch | Grundknoten 10–14 mW, mit Funkkopf 12–16 mW (ausgelegt 23 mW) | 10 |
+| Kosten Elektronik (5000 St.) | Grundknoten 40–45 €; Funkkopf 2,4 GHz +13–15 €, 2,4 + 5,8 GHz +20–24 € | 15 |
+| Peilstation am Gateway-Mast | SDR mit 2 kohärenten Kanälen, je Band 8 Antennen im Kreis, Peilung 1–3°, 1,5–3 k€ | 14 |
 
-![Blockschaltbild](ergebnisse/elektronik_block.png)
+![Blockschaltbild Knoten](ergebnisse/elektronik_block.png)
 
-## 1. Mikrofone
+## 1. Aufteilung in Platinen
 
-### 1.1 Auswahl
+| Platine | Ort | Größe, Lagen | Inhalt |
+|---|---|---|---|
+| Hauptplatine | Elektronikwanne unter der Platte | ca. 90 × 70 mm, 6 Lagen | PSoC Edge, Flash, Energie, LoRa, ESP32, Sensoren, Steckverbinder |
+| 6 Kapselplatinen | in den Rohrkapseln | Ø 12 mm, 2 Lagen, vergossen | Mikrofon, 1 µF, 33 Ω, Lötpads für das Kabel |
+| Funkkopf-Basis (Option) | im Kopf auf dem mittleren Scharnier | Sechseck ca. Ø 60 mm, 4 Lagen | Umschalter, Empfangsketten, Kopf-MCU |
+| 7 Antennenplatinen (Option) | 6 senkrecht im Sechseck, 1 waagrecht oben | ca. 35 × 55 mm bzw. Ø 55 mm, 2 Lagen | je ein Patch 2,4 GHz und ein Patch 5,8 GHz |
+| Akkuhalter | Wanne | – | 3 × 18650, NTC an kältester und wärmster Zelle, Sicherung |
+
+Die Hauptplatine ist für Grundknoten und Funkvariante gleich; der Funkkopf wird nur angesteckt.
+
+## 2. Energieversorgung
+
+### 2.1 Kette
+
+| Stufe | Bauteil (Vorschlag) | Daten, Hinweise |
+|---|---|---|
+| Eingang Solar | P-MOSFET als Verpolschutz, TVS 24 V (SMBJ-Klasse), Sicherung | Modul 10 Wp, Vmp etwa 6 V, Leerlauf < 9 V |
+| Laden | MPPT-Laderegler 1S LiFePO4, z. B. TI BQ24650 (Eingangsspannungsregelung) | Ladeschluss 3,6 V über Teiler; Ladesperre per Pin bei < +2 °C und > 45 °C an der jeweiligen Zelle. Typ am Muster mit Schwachlicht prüfen |
+| Akku | 3 × LiFePO4 18650 parallel, ca. 14 Wh | Schutz gegen Unter- und Überspannung sowie Überstrom (1S-Schutz-IC für LiFePO4), Sicherung im Halter |
+| Ladezustand | Fuel Gauge mit Coulomb-Zähler (z. B. MAX17260, LiFePO4-Eignung prüfen) | flache Spannungskurve, Spannung allein reicht nicht |
+| VBAT | 2,8–3,6 V | direkt an VBAT des PSoC Edge (zulässig 2,7–4,8 V), SX1262, Heizungs-FET |
+| 1V8 (immer an) | TI TPS62840, Ruhestrom 60 nA | VDDx des PSoC, Mikrofone, Sensoren, Flash |
+| 3V3 (immer an) | TI TPS63900 (Buck-Boost, 75 nA) | SX1262, VDDIO6 des PSoC, Fuel Gauge; über Lastschalter ESP32 und Funkkopf |
+| Lastschalter | z. B. TI TPS22917 (je ca. 0,2 €) | ESP32-C3, Funkkopf, je Mikrofonpaar (3×), Piezo-Treiber |
+| Heizung | N-MOSFET an VBAT bzw. direkt am Solareingang | Heizfolie 1–2 W, mittags aus dem Modul (`THERMIK.md`) |
+
+### 2.2 Schienen und Lasten
+
+| Schiene | Spitze | Dauer (Wachbetrieb) | Lasten |
+|---|---|---|---|
+| 1V8 | ca. 60 mA | ca. 5 mA | 6 Mikrofone (2,1 mA), PDM-Block, IO, Flash im Tiefschlaf, LSM303AGR |
+| VBAT direkt (PSoC-Kern) | ca. 40 mA (M55 + NPU) | ca. 1,1 mA | Regler im PSoC |
+| 3V3 | ca. 200 mA (ESP32-Empfang + Funkkopf) | < 0,1 mA | SX1262 (TX 14 dBm ca. 45 mA), ESP32, Funkkopf (43 mA) |
+
+## 3. Mikrofonkette
+
+### 3.1 Mikrofon
 
 | | IM72D128VV01 (gewählt) | IM73D122V01 (Option) |
 |---|---|---|
 | SNR bei 768 kHz / 1,536 / 3,072 MHz | 67 / 70 / 71,5 dB(A) | 69 / 71 / 73 dB(A) |
 | Strom bei 768 kHz / 1,536 / 3,072 MHz | 0,16 / 0,35 / 0,43 mA | 0,28 / 0,69 / 0,98 mA |
-| 6 Stück bei 1,8 V, 3,072 MHz | 4,6 mW | 10,6 mW |
-| Untere Grenzfrequenz (−3 dB) | 11 Hz | 20 Hz |
-| Phase bei 75 Hz | 11° | 20° |
+| Untere Grenzfrequenz, Phase bei 75 Hz | 11 Hz, 11° | 20 Hz, 20° |
 | Gruppenlaufzeit 250 Hz / 1 kHz | 60 / 6 µs | 60 / 7 µs |
 | Empfindlichkeit, Übersteuerung | −36 dBFS, 128 dBSPL | −26 dBFS, 122 dBSPL |
-| Gehäuse, Pins | PG-LLGA-5-3, 4 × 3 × 1,2 mm: DATA, VDD, CLOCK, LR, GND | gleich |
-| Schutz, Temperatur | IP57, −40…85 °C | IP57, −40…85 °C |
-| Reichweite (Tabelle `MIKROFON.md`), Nacht 30 dB(A) | 645 m | 656 m (+2 %) |
+| Gehäuse, Pins | PG-LLGA-5-3, 4 × 3 × 1,2 mm: DATA, VDD, CLOCK, LR, GND | gleich, ohne Änderung bestückbar |
+| Reichweite nachts 30 dB(A) (`MIKROFON.md`) | 645 m | 656 m (+2 %) bei 6 mW Mehrverbrauch |
 
-Begründung: Tagsüber und bei Wind überdeckt der Umgebungslärm das Eigenrauschen beider Mikrofone.
-Nachts gewinnt das IM73D122 nur 1,5 dB, und das Gesamtrauschen steigt dadurch kaum. Die 6 mW
-Mehrverbrauch wären ein Viertel des Energiebudgets. Die tiefere Grenzfrequenz des IM72D128 hilft beim
-Blattfolgeton (60–200 Hz).
+Betriebsarten über den PDM-Takt (Umschalten 20 ms): **Normal** 1,536 MHz (70 dB, 3,8 mW für 6 Stück),
+**hohe Leistung** 3,072 MHz in ruhigen Nächten (71,5 dB, 4,6 mW), **Sparbetrieb** 768 kHz bei leerem
+Akku (67 dB, 1,7 mW). Ausgabe immer 16 kHz.
 
-Korrektur: In `MIKROFON.md` stand für beide Gehäusemaß 3,5 × 2,65 mm; richtig ist laut Datenblatt
-4 × 3 × 1,2 mm. Ob der T5838 als Zweitquelle auf dieselbe Kapselplatine passt, muss deshalb mit
-einem eigenen Footprint geprüft werden.
+### 3.2 Anschluss
 
-### 1.2 Betriebsarten
+- **Paare:** M1/M2 (Firstkappen), M3/M4 (Plattenstutzen), M5/M6 (Bügelrohre) teilen je Takt und Daten;
+  LR-Pin fest auf GND bzw. VDD.
+- **Kabel:** 4 Adern, geschirmt (VDD, GND, CLK, DATA), 0,3–0,8 m. M5/M6 laufen durch die hohle
+  Scharnierachse: hochflexibles Kabel mit TPE-Mantel und Schlaufe.
+- **Hauptplatine:** 33 Ω im Takt nahe am Prozessor, TVS-Array mit niedriger Kapazität an jedem
+  Stecker, Lastschalter je Paar.
+- **Zeitreserve:** Datenausgabe spätestens 100 ns nach der Taktflanke. Halbe Periode bei 3,072 MHz:
+  163 ns, Kabel ca. 10 ns/m hin und zurück, Setup 10 ns: knapp, bei 1,536 MHz reichlich. Am Muster messen.
 
-Die Mikrofone wählen ihre Betriebsart selbst nach dem PDM-Takt, den der Prozessor vorgibt; das
-Umschalten dauert etwa 20 ms.
+## 4. Prozessor
 
-| Betrieb | PDM-Takt | SNR | 6 Mikrofone | Wann |
-|---|---|---|---|---|
-| Normal | 1,536 MHz | 70 dB(A) | 3,8 mW | Standard, tags und bei Wind |
-| Hohe Leistung | 3,072 MHz | 71,5 dB(A) | 4,6 mW | ruhige Nächte (Pegel < 35 dB(A)) |
-| Sparbetrieb | 768 kHz | 67 dB(A) | 1,7 mW | Akku unter 20 %, Notbetrieb |
+### 4.1 Wahl
 
-Die Ausgangsabtastrate ist in allen Fällen 16 kHz (Auswerteband 0,3–5 kHz, Blattfolgeton ab 60 Hz).
-
-### 1.3 Anschluss
-
-- **Paare:** Je zwei Mikrofone teilen sich Takt- und Datenleitung. Das eine gibt an der steigenden, das
-  andere an der fallenden Taktflanke aus (LR-Pin fest auf GND bzw. VDD). Die Paare entsprechen den Orten:
-  M1/M2 (Firstkappen), M3/M4 (Plattenstutzen), M5/M6 (Bügelrohre).
-- **Kapselplatine** (Ø 14 mm, 2 Lagen, in der Rohrkapsel vergossen): Mikrofon, 1 µF an VDD,
-  33 Ω in Serie in der Datenleitung, Stecker oder Lötpads für das Kabel.
-- **Kabel:** 4 Adern geschirmt (VDD 1,8 V, GND, CLK, DATA), 0,3–0,8 m. Die Kabel zu M5/M6 laufen durch
-  die hohle Scharnierachse und werden beim Klappen verdreht. Dafür braucht es hochflexibles Kabel mit
-  TPE-Mantel und eine Schlaufe im Scharnier.
-- **Auf der Hauptplatine:** 33 Ω in Serie im Takt nahe am Prozessor. Ein TVS-Array mit niedriger
-  Kapazität an jedem Kapselstecker. Je Paar ein Lastschalter in VDD, damit die Firmware ein defektes
-  Paar abschalten kann.
-- **Zeitreserve:** Das Mikrofon gibt seine Daten spätestens 100 ns nach der Taktflanke aus. Bei
-  3,072 MHz dauert eine halbe Taktperiode 163 ns; Kabellaufzeit hin und zurück (etwa 10 ns bei 1 m)
-  und 10 ns Setup-Zeit am Prozessor passen also hinein, aber knapp. Bei 1,536 MHz (325 ns) ist reichlich Reserve.
-  Die Signalqualität an den langen Kabeln muss am Muster mit dem Oszilloskop geprüft werden.
-
-## 2. Prozessor
-
-### 2.1 Vergleich
-
-| | PSoC Edge E83 (gewählt) | PSoC Edge E81 | STM32U5 (U575/U585) |
+| | PSoC Edge E83 (gewählt) | PSoC Edge E81 | STM32U5 (Sparvariante) |
 |---|---|---|---|
-| PDM-Eingänge in Hardware | 6 Kanäle (PDM/PCM mit CIC, FIR, Hochpass) | 6 | 6 Filter (MDF) |
-| Kerne | M33 (LP-Bereich) + M55 Helium | M33 + M55 | M33 160 MHz |
-| KI-Beschleuniger | NNLite (M33) + Ethos-U55 | nur NNLite | keiner |
-| SRAM | 1 MB (LP) + 2 MB | 1 MB + 2 MB | 786 KB |
-| Programmspeicher | 512 KB RRAM + externer QSPI-Flash | gleich | 2 MB Flash intern |
-| Strom Dauerbetrieb (M33, 50 MHz, aus SRAM) | 1,3 mA bei 3,3 V | 1,3 mA | ca. 0,8–1 mA (Herstellerangabe µA/MHz, nicht nachgerechnet) |
-| PDM im Tiefschlaf | nein (nur aktiv/Schlaf) | nein | MDF nein, ADF (1 Kanal) ja |
-| Gehäuse | BGA-220, 10 × 10 mm, 0,65 mm | gleich | LQFP-64 / UFQFPN-48 |
-| Platine | 6 Lagen, Röntgenprüfung der Lötstellen | gleich | 4 Lagen |
-| Temperaturbereich | −40…105 °C | gleich | −40…85/125 °C |
-| Preis (Hinweise) | ca. 7 € (element14: 10,77 S$ ab 250 St., andere Endung) | ca. 5,5 € (Avnet 6,69 $ ab 1680 St.) | ca. 4 € |
-| Sicherheit | Secure Enclave, Edge Protect | gleich | TrustZone, PSA-zertifiziert |
+| PDM-Eingänge | 6 (CIC, FIR, Hochpass) | 6 | 6 Filter (MDF) |
+| Kerne, KI | M33 (LP) + M55 Helium + Ethos-U55 + NNLite | ohne U55 | M33 160 MHz, kein Beschleuniger |
+| SRAM | 1 MB (LP) + 2 MB | gleich | 786 KB |
+| Programmspeicher | 512 KB RRAM + externer QSPI-Flash | gleich | 2 MB intern |
+| M33 bei 50 MHz | 1,3 mA bei 3,3 V (Datenblatt) | gleich | ca. 0,8–1 mA (nicht nachgerechnet) |
+| Gehäuse | BGA-220, 0,65 mm | gleich | LQFP-64 |
+| Preis (Hinweise) | ca. 7 € | ca. 5,5 € | ca. 4 € |
 
-### 2.2 Entscheidung
+Begründung: dauernd wacher M33 für Erkennung und Peilung, großer Kern mit NPU nur bei Verdacht
+(Klassifikator wird nach dem Feldtest eher größer), 2-s-Ringpuffer aller 6 Kanäle (384 KB) für den
+Rückblick, Mikrofone und Prozessor vom selben Hersteller. Dagegen: neu, lange Lieferzeiten,
+6-Lagen-Platine. Die Signalverarbeitung bleibt in C mit CMSIS-DSP und lässt sich auf den STM32U5 portieren.
 
-PSoC Edge E83, aus drei Gründen:
+### 4.2 Speicher und Takt
 
-1. **Eine Aufgabe teilt sich natürlich in zwei Kerne:** Der M33 im LP-Bereich hält das Array dauerhaft
-   wach und peilt (etwa 40 % Last bei 50 MHz). Der M55 mit NPU startet nur, wenn eine Erkennung
-   anschlägt, und rechnet dann einen größeren Klassifikator. Fehlalarme sind im Netz mit Hunderten
-   Knoten das Hauptproblem. Der Klassifikator wird nach dem Feldtest eher größer als kleiner; die NPU
-   gibt dafür Reserve, ohne den Dauerverbrauch zu erhöhen.
-2. **Speicher für einen Rückblick:** Ein Ringpuffer mit 2 s aller 6 Kanäle (16 kHz, 16 bit) braucht
-   384 KB. Damit wertet der M55 nach dem Wecken auch den Beginn des Ereignisses aus.
-3. **Mikrofone und Prozessor vom selben Hersteller:** Infineon liefert für den PSoC Edge
-   Audio-Software und ein Werkzeug für KI-Modelle (DEEPCRAFT). Das Evaluierungskit hat PDM-Mikrofone.
+| Bereich | Inhalt |
+|---|---|
+| RRAM 512 KB | sicherer Start, Schlüssel, Kalibrierdaten (Mikrofonlaufzeiten, Funkkopf-Antennenpegel) |
+| SRAM LP 1 MB | Ringpuffer 384 KB, FFT- und Kreuzspektrenpuffer, M33-Programm |
+| SRAM 2 MB | M55-Programm, Klassifikator (int8), Spur |
+| QSPI-NOR 128 Mbit (1,8 V) | Firmware zweimal (Update mit Rückfall, je 4 MB), Ereignis-Audio (je 10 s ausgerichtet, ca. 320 KB) |
+| Takt | Quarz für den Hauptoszillator nach Kit-Vorbild (z. B. 24 MHz), 32,768 kHz für Uhr und LoRaWAN |
 
-Dagegen spricht: Der Chip ist neu, die Lieferzeiten sind lang (DigiKey nennt für eine Variante
-97 Wochen), und er kostet mit Platine 5–7 € mehr. **Plan B STM32U5:** Die Signalverarbeitung ist
-in C mit CMSIS-DSP geschrieben und läuft auf beiden Cortex-M33. Zeigt der Feldtest, dass der
-Klassifikator klein bleibt (unter etwa 100 000 Parametern), kann die Serie auf den STM32U5 wechseln.
-
-Vor der Platine mit dem Evaluierungskit prüfen:
-- ob die 6 PDM-Kanäle als 3 Stereo-Paare an je einer Takt-/Datenleitung laufen;
-- den Strom im LP-Modus mit allen 6 PDM-Kanälen.
-
-### 2.3 Pinbelegung (Vorschlag, aus dem Datenblatt)
+### 4.3 Pinbelegung
 
 | Funktion | Pins | Spannung |
 |---|---|---|
-| PDM-Paar M1/M2 | pdm0: CLK P14.1, DATA P14.4 | 1,8 V |
-| PDM-Paar M3/M4 | pdm2: CLK P8.2, DATA P8.4 | 1,8 V |
-| PDM-Paar M5/M6 | pdm4: CLK P9.2, DATA P9.3 | 1,8 V |
-| Reserve (z. B. 7./8. Mikrofon, Pro-Version) | pdm1 P13.2/P13.3, pdm3 P8.5/P8.6, pdm5 P9.0/P9.1 | 1,8 V |
-| I²C Sensoren | scb0: SCL P8.0, SDA P8.1 | 1,8 V |
-| SPI SX1262, UART ESP32 | Port P16/P17 (VDDIO6 = 3,3 V) | 3,3 V |
+| PDM M1/M2 | pdm0: CLK P14.1, DATA P14.4 | 1,8 V |
+| PDM M3/M4 | pdm2: CLK P8.2, DATA P8.4 | 1,8 V |
+| PDM M5/M6 | pdm4: CLK P9.2, DATA P9.3 | 1,8 V |
+| PDM Reserve (Pro-Version) | pdm1 P13.2/P13.3, pdm3 P8.5/P8.6, pdm5 P9.0/P9.1 | 1,8 V |
+| I²C Sensoren, Fuel Gauge | scb0: SCL P8.0, SDA P8.1 (Fuel Gauge über Pegelwandler oder 1,8-V-Typ) | 1,8 V |
+| SPI SX1262 (+ BUSY, DIO1, NRESET) | Port P16/P17 (VDDIO6 = 3,3 V) | 3,3 V |
+| UART ESP32 (+ EN, BOOT) | P16/P17 | 3,3 V |
+| UART Funkkopf (+ EN, IRQ) | P16/P17; falls zu wenige Pins: Pegelwandler an 1,8-V-Port | 3,3 V |
 | QSPI-Flash | SMIF-Pins | 1,8 V |
-| Piezo (Gegentakt), Heizung, Lastschalter | TCPWM / GPIO | 1,8 V (Treiber-FETs) |
-| Akku- und NTC-Messung | SAR-ADC | 1,8 V |
+| Lastschalter, Heizung, Ladesperre | GPIO | 1,8 V |
+| Piezo Gegentakt | 2 × TCPWM über Treiber-FETs an VBAT | 1,8 V Ansteuerung |
+| Akkuspannung, 3 NTC, Solarspannung | SAR-ADC (Teiler schaltbar) | 1,8 V |
 
-Die übrigen Pins werden im Device Configurator von ModusToolbox festgelegt.
+Die genaue Belegung legt der Device Configurator von ModusToolbox fest; ob die 6 PDM-Kanäle als
+3 Stereo-Paare laufen, wird am Evaluierungskit geprüft.
 
-## 3. Weitere Baugruppen
+## 5. Funkkopf (Option)
 
-| Baugruppe | Bauteil | Aufgabe, Hinweise |
+![Funkkopf](ergebnisse/funkkopf_block.png)
+
+### 5.1 Aufbau
+
+- **Gehäuse:** Sechseckiger Kopf aus ASA (Ø ca. 70 mm, 60 mm hoch) auf dem mittleren Scharnier, dicht
+  verschlossen, mit Druckausgleichsmembran. Kunststoff ist für die Funkwellen durchlässig; die Wand
+  sollte dünn und ohne Ruß sein (Ruß macht Kunststoff leitfähig und dämpft).
+- **Antennen:** 6 senkrechte Antennenplatinen à 60° und eine waagrechte oben. Jede trägt ein Patch
+  für 2,4 GHz (ca. 28 × 28 mm auf FR4) und eines für 5,8 GHz (ca. 12 × 12 mm). Jedes Patch hat einen
+  Kurzschlussstift in der Mitte: Dort ist das Feld der Grundwelle null. Der Stift erdet das Patch
+  und leitet so elektrostatische Ladung ab.
+- **LoRa-Antenne:** Der λ/4-Stab für 868 MHz steht in der Mitte des oberen Patches; dort stört er aus
+  demselben Grund wenig (Erfahrungswert, messen). Sein Koaxkabel läuft durch den Kopf zur Hauptplatine.
+- **Verbindung Antennenplatinen–Basis:** Die Platinen stecken in Schlitzen der Basisplatine und sind an
+  der Stoßkante verlötet; die Speisung läuft als Mikrostreifenleitung über die Lötstelle. Das ist billig,
+  muss bei 5,8 GHz aber gemessen werden. Alternative: 14 kurze Koaxkabel, etwa 3–4 € mehr.
+
+### 5.2 Empfangsketten
+
+| | 2,4 GHz | 5,8 GHz |
 |---|---|---|
-| LoRa | Semtech SX1262 + 32-MHz-TCXO, Anpassnetz | 868 MHz, 14 dBm (25 mW ERP-Grenze), LoRaWAN 1.0.4 Klasse A. TCXO, weil SF10–12 bei −30 °C sonst wegdriften. Erste Serie: vorzertifiziertes Modul (3–4 € teurer, spart Funkzulassung) |
-| Antenne | λ/4-Stab (86 mm) auf dem mittleren Scharnier, Koax durch die Achse | Steht 49 cm über Boden, darüber nichts Leitendes |
-| Remote ID | ESP32-C3-MINI-1 (WLAN 2,4 GHz, BLE 5 mit Long Range) | Empfängt Remote-ID-Sendungen (WLAN-Beacon, BLE) nach EN 4709-002. Nur bei Alarm und zur Einrichtung per Smartphone eingeschaltet: Empfang braucht etwa 0,3 W |
-| Lage | ST LSM303AGR (Beschleunigung + Magnetometer) | Neigung auf etwa 0,3°, Nord als Startwert (2–3°), genauer über die Einmessung (Abschnitt 6.3) |
-| Temperatur | 2 NTC an kältester und wärmster Zelle, 1 auf der Platine | Ladesperre unter +2 °C und über 45 °C (`THERMIK.md`) |
-| Heizung | Heizfolie 1–2 W, N-MOSFET | wird mittags direkt aus dem Modul gespeist |
-| Prüflautsprecher | Piezo 12 mm, Resonanz etwa 4 kHz, Gegentakt aus zwei Pins | prüft alle 15–60 min Laufzeit und Pegel jeder Kapsel (Nässe, Reif, Verdeckung) |
-| Speicher | QSPI-NOR 128 Mbit, 1,8 V | Firmware zweimal (Update mit Rückfall), Kalibrierdaten, Audioausschnitte von Ereignissen |
-| Takt | Quarz für den Hauptoszillator (Frequenz nach Kit-Vorbild, z. B. 24 MHz) und 32,768 kHz | PDM-Taktjitter unter 200 ps, LoRaWAN-Zeitfenster |
-| Ladezustand | Fuel Gauge (z. B. MAX17260), optional | LiFePO4 hat eine flache Spannungskurve; nur über die Spannung ist der Ladestand kaum bestimmbar |
-| Programmierung | Tag-Connect-Pads (SWD), UART-Testpunkte | Endprüfung und Flashen |
+| Umschalter | Skyworks SKY13418-485LF, SP8T, 0,1–6 GHz (Angaben der Distributoren widersprechen sich teils, Datenblatt prüfen), ca. 0,6–1 dB Verlust, 1,8-V-Steuerung, ca. 1,5 € | gleich |
+| Eingang 8 | 50-Ω-Abschluss: misst laufend den Rauschboden | gleich |
+| Filter | SAW-Bandpass 2400–2483,5 MHz (unterdrückt LTE-Bänder 7 und 40) | Bandpass 5725–5875 MHz (LTCC/keramisch) |
+| Verstärker | – (im SX1280) | 2 × Infineon BGAU1A10 (5,15–5,925 GHz, NF 1,6 dB, 5 mA) |
+| Empfänger / Detektor | Semtech SX1280 als schmalbandiger Pegelempfänger (ca. 1,6 MHz), RSSI je Kanal, Sprung über das Band; erkennt auch ELRS-2,4-Pakete | Analog Devices AD8317 Log-Detektor (bei 5,8 GHz −54…−4 dBm mit ±1 dB, 22 mA) |
+| Empfindlichkeit (Überschlag) | Rauschen −103 dBm in 1,6 MHz, Schwelle −97 dBm; für ein 20-MHz-Drohnensignal entspricht das −86 dBm Gesamtleistung | Detektorbegrenzt: ca. −80 dBm |
+| Reichweite Drohne (Freiraum, EIRP nach CE) | ca. 4 km (20 dBm), realistisch 1–3 km | ca. 0,4 km (14 dBm); FPV-Sender mit 500 mW bis ca. 1,7 km |
+| Strom | ca. 8 mA (SX1280) | ca. 32 mA (2 LNA + Detektor) |
 
-## 4. Energieversorgung
+Die 5,8-GHz-Kette ist mit dem Pegeldetektor deutlich weniger empfindlich als die 2,4-GHz-Kette mit
+Schmalbandempfänger. DJI-Drohnen nutzen in der EU wegen der höheren erlaubten Leistung meist 2,4 GHz.
+Deshalb gibt es zwei Ausbaustufen: **Funkkopf 2,4** (nur die obere Kette) und **Funkkopf 2,4 + 5,8**.
+Die Peilstation (Abschnitt 14) deckt 5,8 GHz mit voller Empfindlichkeit ab.
 
-- **Solar:** Modul 10 Wp (Vmp etwa 6 V), Verpolschutz (P-MOSFET), TVS-Diode.
-- **Laden:** MPPT-Laderegler für eine LiFePO4-Zelle (1S, 3,6 V Ladeschluss), etwa TI BQ24650
-  (Eingangsspannungsregelung) oder ein günstiger Regler mit LiFePO4-Einstellung. Den genauen Typ
-  am Muster mit dem echten Modul bei Schwachlicht prüfen. Der Prozessor sperrt das Laden über
-  einen Pin, wenn die Zelle zu kalt oder zu warm ist.
-- **Akku:** 3 × LiFePO4 18650 parallel (etwa 14 Wh). Schutzschaltung für LiFePO4 gegen Unter- und
-  Überspannung sowie Überstrom, dazu eine Sicherung.
-- **Schienen:**
-  - **VBAT** (2,8–3,6 V): direkt an VBAT des PSoC Edge (zulässig 2,7–4,8 V).
-  - **1V8, immer an:** TPS62840 (Ruhestrom 60 nA). Versorgt die VDDx-Pins des PSoC, Mikrofone, Sensoren und Flash.
-  - **3V3, immer an:** TPS63900 (Buck-Boost, 75 nA). Versorgt SX1262, VDDIO6 und die Fuel Gauge.
-    Über einen Lastschalter hängt hier auch der ESP32-C3; er braucht beim Empfang unter 150 mA.
-- **Abschaltbar:** ESP32, jedes Mikrofonpaar, Heizung, Piezo.
+### 5.3 Kopf-MCU und Messablauf
 
-## 5. Energiebudget
+- **MCU:** kleiner Cortex-M0+ mit schnellem ADC, z. B. STM32G031 (ADC 2,5 MS/s, ca. 0,8 €). Sie
+  schaltet die Antennen, liest den SX1280 per SPI und tastet das Detektorsignal ab.
+- **Ablauf 2,4 GHz:**
+  1. Das Band in 1,6-MHz-Schritten abtasten. Je Kanal alle 8 Eingänge der Reihe nach messen: 7 Antennen
+     und den Referenzabschluss, je ca. 50 µs.
+  2. Je Antenne den Spitzenwert über das Messfenster (0,2 s) behalten. So spielt es keine Rolle, ob die
+     Drohne gerade sendet oder pausiert, solange sie im Fenster einmal sendet.
+- **Ablauf 5,8 GHz:** Die Antennen werden reihum umgeschaltet, je etwa 20 µs. Der ADC tastet den
+  Detektor mit 2 MS/s ab. Daraus entstehen je Antenne Spitzen- und Mittelwert sowie das Zeitmuster
+  (Burstlänge, Pausen, Tastgrad).
+- **Erkennen des Verbindungstyps:** Bandbelegung über die Kanäle (OFDM-Breite, Sprungmuster), Zeitmuster
+  der Bursts, ELRS-Pakete (SX1280). Die Merkmale gehen an die Hauptplatine; dort entscheidet ein
+  kleiner Klassifikator, damit WLAN-Router und Bluetooth nicht als Drohne gelten.
+- **Peilung:** auf der Hauptplatine durch Amplitudenvergleich der zwei stärksten Nachbarsektoren mit
+  gespeichertem Antennendiagramm (je Gerätetyp gemessen) und Pegelabgleich je Gerät (Endprüfung).
+  Elevation grob: Pegel oben gegenüber dem stärksten Sektor, Einteilung „von oben, Horizont, Boden“.
+  Erwartete Genauigkeit 5–15° (`FUNKPEILUNG.md`, 6 Sektoren, Mehrwege 1–4 dB).
 
-Annahmen: Strom des PSoC aus dem Datenblatt (LP-Modus, 3,3 V); PDM-Block nach Datenblatt (175 µA
-Stereo bei 1 MHz, 600 µA bei 3 MHz) hochgerechnet; Wandler 90 %.
+### 5.4 Schnittstelle zur Hauptplatine
 
-| Posten | Normal (1,536 MHz) | Hohe Leistung (3,072 MHz) | Sparbetrieb (768 kHz) |
-|---|---|---|---|
-| 6 Mikrofone | 3,8 mW | 4,6 mW | 1,7 mW |
-| PDM-Block, 3 Paare | ca. 1,3 mW | ca. 3,2 mW | ca. 0,7 mW |
-| CM33, 50–70 MHz, im Mittel 60 % aktiv | ca. 3,5 mW | 3,5 mW | 2,5 mW (weniger Schätzungen) |
-| Sensoren, Flash, Fuel Gauge, Ruheströme | 0,3 mW | 0,3 mW | 0,3 mW |
-| LoRa: Lebenszeichen alle 15 min, SF10 | 0,1 mW | 0,1 mW | 0,1 mW |
-| Wandlerverluste | 0,9 mW | 1,2 mW | 0,5 mW |
-| **Dauerbetrieb** | **ca. 10 mW** | **ca. 13 mW** | **ca. 6 mW** |
+Kabel 6-adrig: 3V3, GND, UART TX, UART RX (1 Mbit/s), EN, IRQ.
 
-Ein Ereignis (3 min Drohne in Reichweite):
-
-| Posten | Energie |
+| Befehl / Meldung | Inhalt |
 |---|---|
-| M55 mit 140 MHz und NPU, 3 min | ca. 3,5 J |
-| Remote-ID-Empfang 20 s | ca. 6 J |
-| LoRa: 30 Meldungen SF9, 14 dBm | ca. 1 J |
-| **Summe** | **ca. 10–11 J** |
+| `SCAN band, fenster, takt` | Wachbetrieb: alle `takt` Sekunden ein Fenster messen, dann Kopf aus |
+| `DAUER band` | Dauerbetrieb bei Ereignis |
+| `STOP` | aus |
+| Meldung je Fenster (ca. 40 Byte) | Band; je Antenne Spitzen- und Mittelpegel (7 × 2 Byte, 0,5 dB); Rauschboden; belegte Kanäle (Bitmaske 2,4 GHz, 10 Byte); Burstmerkmale (Länge, Periode, Tastgrad); ELRS-Pakete; Zeitstempel |
 
-10 Ereignisse pro Tag ergeben im Mittel etwa 1,3 mW. Zusammen sind es 10–14 mW. Damit bleiben
-gegenüber den 23 mW, auf die Modul und Akku ausgelegt sind, etwa 40 % Reserve für Heizung, schlechte
-Wandler und Fehlalarme. Die Heizung läuft aus dem Modul und ist in `THERMIK.md` gerechnet.
+### 5.5 Energie
 
-## 6. Signalverarbeitung und Positionsbestimmung
+| Betrieb | Leistung |
+|---|---|
+| 2,4-GHz-Kette aktiv (SX1280 + MCU) | ca. 36 mW |
+| 5,8-GHz-Kette aktiv (2 LNA + AD8317 + MCU) | ca. 115 mW |
+| Wachbetrieb: alle 15 s 0,3 s bei 2,4 GHz und 0,1 s bei 5,8 GHz | ca. 1,5–2 mW im Mittel |
+| Ereignis: 3 min dauernd beide Bänder | ca. 25 J |
 
-### 6.1 Ablauf im Knoten
+## 6. Weitere Baugruppen
 
-| Stufe | Kern | Was | Takt |
+| Baugruppe | Bauteil | Anschluss, Hinweise |
+|---|---|---|
+| LoRa | Semtech SX1262 + 32-MHz-TCXO, Anpassnetz, U.FL | SPI an 3V3-Port; 14 dBm (25 mW ERP-Grenze). TCXO wegen SF10–12 bei Kälte. Erste Serie optional als vorzertifiziertes Modul (+3–4 €) |
+| Antenne LoRa | λ/4-Stab 86 mm auf dem Funkkopf bzw. auf dem Scharnier (Grundknoten); gleichstromgeerdet über Anpassinduktivität | Koax RG178 durch die Achse |
+| Remote ID, Einrichtung | Espressif ESP32-C3-MINI-1 (Leiterplattenantenne) | UART + EN, Lastschalter; liest Remote ID (WLAN-Beacon, BLE 5 mit Long Range) und WLAN-Drohnen (Kennung, Pegel). Antennenbereich am Platinenrand freihalten |
+| Lage | ST LSM303AGR (Beschleunigung + Magnetometer) | I²C; Neigung ca. 0,3°, Nord als Startwert; Abstand zu Akku und Stromschleifen > 3 cm |
+| Temperatur | 3 NTC 10 k (2 an Zellen, 1 Platine) | ADC über geschalteten Teiler |
+| Prüflautsprecher | Piezo 12 mm, Resonanz ca. 4 kHz | Gegentakt aus 2 TCPWM über FETs an VBAT, ca. 7 V Spitze-Spitze; prüft alle 15–60 min die Kapseln |
+| Debug, Programmierung | Tag-Connect TC2050 (SWD + UART) | Endprüfung, Flashen |
+
+## 7. Steckverbinder und Kabel
+
+| Stecker | Gegenstelle | Pole | Typ (Vorschlag) |
 |---|---|---|---|
-| 0 | PDM-Block | 6 Kanäle PDM → PCM 16 kHz, Hochpass 40 Hz | dauernd |
-| 1 | M33 | Rahmen 512 (32 ms, 50 % Überlappung), FFT je Kanal, Rauschboden je Band, Kreuzspektren der 15 Paare | 62,5 Rahmen/s |
-| 1 | M33 | **Erkennung**: Kamm aus Blattfolgeton und Harmonischen (60–400 Hz), Breitbandanteil 1–5 kHz über dem Rauschboden, räumliche Kohärenz (Wind ist zwischen den Mikrofonen unkorreliert, eine Drohne nicht), Elevation (Straßenverkehr liegt bei 0–3°) | 2 Bewertungen/s |
-| 1 | M33 | **Peilung**: GCC-PHAT je Paar, SRP-Gitter 2°, Feingitter 0,1° | 2/s |
-| 2 | M55 + NPU | nach 3 von 4 Treffern: Ausrichten des Arrays auf die Peilrichtung (+7,8 dB), Klassifikator (int8-CNN auf Log-Mel-Spektrogramm, 1 s): Multikopter, Starrflügler, Hubschrauber/Flugzeug, Fahrzeug, Landmaschine, Vogel/Insekt, Wind/Regen | 1/s |
-| 2 | ESP32-C3 | Remote ID 20 s mitlesen; Seriennummer und Position der Drohne, falls gesendet | einmal je Ereignis |
-| 3 | M55 | Spur im Knoten (Kalman auf Azimut/Elevation), Blattfolgeton als Merkmal, Meldung zusammenstellen | 2/s |
-| 3 | M33 | Ringpuffer 2 s roh, Ereignis-Audio (ausgerichtet, 10 s) in den Flash | je Ereignis |
+| J1 | Solarmodul | 2 | Federklemme, verpolgeschützt |
+| J2 | Akkuhalter (+, −, 2 NTC) | 4 | JST XH oder vergleichbar |
+| J3 | Heizfolie | 2 | JST PH |
+| J4–J6 | Mikrofonpaare | je 2 × 4 | JST GH 1,25 mm, verriegelnd |
+| J7 | Funkkopf | 6 | JST GH, verriegelnd |
+| J8 | LoRa-Antenne | Koax | U.FL |
+| J9 | Piezo | 2 | Lötpads |
+| J10 | Debug | – | Tag-Connect-Pads |
 
-### 6.2 Genauigkeit der Peilung (Simulation)
+In der Serie können die Mikrofonkabel direkt verlötet und vergossen werden (spart ca. 1,5 €, siehe
+`KOSTEN.md`); im Muster werden Stecker verwendet, damit Kapseln getauscht werden können.
 
-`sim/doa_pipeline.py`: Fernfeldquelle mit Blattfolgeton-Kamm (4 Rotoren, ±8 % Drehzahlstreuung) und
-Breitbandrauschen 0,3–5 kHz. Dazu unabhängiges Rauschen je Mikrofon. Mikrofonorte des Klapp-Knotens,
-40 Durchläufe je Punkt. Ergebnisse (RMS ohne Ausreißer > 10°):
+## 8. Leiterplatten, EMV und Schutz
 
-| SNR je Mikrofon | 6 Mik., 0,5 s | 6 Mik., 1 s | 6 Mik., 0,5 s, 5 µs Kalibrierrest | 4 Mik. (M3, M5 verdeckt) |
+- **Lagenaufbau Hauptplatine (6 Lagen):** L1 Bauteile/Signale, L2 Masse, L3 Signale (BGA-Ausfächerung),
+  L4 Versorgung, L5 Masse, L6 Signale. BGA mit 0,65 mm Raster: Durchkontaktierungen 0,2 mm zwischen den
+  Pads, Leiterbahnen 0,1 mm; keine Microvias nötig (mit dem Leiterplattenhersteller klären).
+- **Funkbereiche:** SX1262 mit Anpassung an einer Ecke, 50-Ω-Leitung kurz zum U.FL; ESP32-Antenne am
+  Rand ohne Kupfer darunter; Abstand beider Funkteile zu den PDM-Leitungen.
+- **PDM-Leitungen:** Takt mit Serienwiderstand an der Quelle, Masse daneben; Schirm der Kabel am
+  Stecker auf Masse.
+- **Schutz:** TVS-Dioden an allen Leitungen, die die Wanne verlassen (Mikrofone, Solar, Funkkopf,
+  Heizung); Antennen gleichstromgeerdet. Der Knoten ist nicht geerdet; ein direkter Blitzeinschlag
+  ist nicht beherrschbar, eingekoppelte Spannungen schon.
+- **Feuchte:** Schutzlack auf Haupt- und Kopfbasisplatine, außer an Steckern, Antennenbereichen und
+  Mikrofonöffnungen.
+- **Funkkopf-Basis (4 Lagen):** HF-Leitungen als geerdete Koplanarleitung auf L1, durchgehende Masse
+  auf L2, MCU und Versorgung auf der Unterseite.
+
+## 9. Firmware
+
+### 9.1 Zustände
+
+| Zustand | Mikrofone | M33 | M55/NPU | Funkkopf | ESP32 | LoRa |
+|---|---|---|---|---|---|---|
+| Spar (Akku < 15 %) | 768 kHz | Erkennung, Peilung 0,5/s | aus | aus | aus | Lebenszeichen 1/h |
+| Wache (Standard) | 1,536 MHz, nachts 3,072 MHz | Erkennung + Peilung 2/s | aus | alle 15 s ein Fenster | aus | Lebenszeichen 1/15 min |
+| Verdacht (akustisch oder Funk) | wie Wache | weiter | an: Klassifikator, Rückblick 2 s | dauernd | Remote ID 20 s | erste Meldung sofort |
+| Ereignis | wie Wache | weiter | Spur, Zuordnung Funk ↔ Schall | dauernd | bei Bedarf | gestaffelter Meldetakt (12.3) |
+| Einrichtung, Wartung | – | Selbsttest | – | Selbsttest | BLE zur App | – |
+| Update | Wache | – | – | aus | aus | Klasse C im Zeitfenster |
+
+### 9.2 Aufgaben und Takte
+
+| Takt | Aufgabe | Kern |
+|---|---|---|
+| 62,5/s | FFT je Kanal, Kreuzspektren, Rauschboden | M33 |
+| 2/s | Erkennungsmerkmale, SRP-PHAT-Peilung | M33 |
+| 1/s (bei Verdacht) | Klassifikator, Ausrichten des Arrays (+7,8 dB) | M55 + NPU |
+| je Funkfenster | Funkpeilung, Verbindungstyp | M33 |
+| 15–60 min | Kapselprüfung mit Piezo, Funkkopf-Rauschboden | M33 |
+| 15 min | Lebenszeichen | M33 |
+
+Betriebssystem: FreeRTOS aus ModusToolbox, Trusted Firmware-M für Schlüssel und Start. Gemeinsamer
+Kern der Signalverarbeitung in C mit CMSIS-DSP, damit er auf den STM32U5 und auf einen PC (Tests mit
+aufgezeichneten Daten) portierbar bleibt.
+
+### 9.3 Zusammenführen von Funk und Schall im Knoten
+
+Eine Funkmeldung und eine akustische Spur gelten als dieselbe Drohne, wenn:
+- die Azimute innerhalb von 3 σ der Funkpeilung liegen,
+- die Funk-Elevation „von oben“ ist,
+- die Verbindung vor oder mit der akustischen Erkennung begonnen hat.
+
+Dann trägt die Funkmeldung die Nummer der akustischen Spur. Eine Funkmeldung „vom Boden“ in anderer
+Richtung ist ein Kandidat für die Fernsteuerung. Eine Funkerkennung ohne akustische Spur schaltet
+die Akustik in den Verdachtszustand, mit niedrigerer Schwelle in Funkrichtung.
+
+## 10. Energiebudget
+
+| Posten | Grundknoten Normal | Nacht (3,072 MHz) | Spar | mit Funkkopf (Wache) |
+|---|---|---|---|---|
+| 6 Mikrofone | 3,8 mW | 4,6 mW | 1,7 mW | wie links |
+| PDM-Block | ca. 1,3 mW | ca. 3,2 mW | ca. 0,7 mW | |
+| M33, 50–70 MHz | ca. 3,5 mW | 3,5 mW | 2,5 mW | |
+| Sensoren, Flash, Fuel Gauge, Ruheströme | 0,3 mW | 0,3 mW | 0,3 mW | |
+| LoRa-Lebenszeichen | 0,1 mW | 0,1 mW | < 0,1 mW | |
+| Wandlerverluste | 0,9 mW | 1,2 mW | 0,5 mW | |
+| Funkkopf Wachbetrieb | – | – | – | +1,5–2 mW |
+| **Dauer** | **ca. 10 mW** | **ca. 13 mW** | **ca. 6 mW** | **ca. 12–15 mW** |
+
+Je Ereignis (3 min): M55 3,5 J, Remote ID 6 J, LoRa 1 J, Funkkopf 25 J. Bei 10 Ereignissen am Tag
+sind das im Mittel 1,3 mW (ohne Funkkopf) bzw. 4,2 mW (mit). Gesamt 10–14 mW bzw. 15–19 mW; ausgelegt
+sind Modul und Akku auf 23 mW. Mit Funkkopf wird die Reserve knapp: Bei vielen Ereignissen
+(z. B. Modellflugplatz in der Nähe) fasst die Firmware Funkfenster zusammen und senkt deren Takt.
+
+## 11. Peilung und Ortung
+
+### 11.1 Akustisch im Knoten (`sim/doa_pipeline.py`)
+
+| SNR je Mikrofon | 6 Mik., 0,5 s | 6 Mik., 1 s | 5 µs Kalibrierrest | 4 Mik. (2 verdeckt) |
 |---|---|---|---|---|
 | +0 dB | 0,11° / 0,15° | 0,09° / 0,14° | 0,20° / 0,40° | 0,18° / 0,25° |
 | −6 dB | 0,35° / 0,54° | 0,24° / 0,38° | 0,36° / 0,58° | 0,49° / 0,92° |
@@ -236,137 +332,116 @@ Breitbandrauschen 0,3–5 kHz. Dazu unabhängiges Rauschen je Mikrofon. Mikrofon
 | −15 dB | 2,7° / 4,1°, 5 % | 2,3° / 2,8°, 2 % | gleich | 35 % Ausreißer |
 | −18 dB | 65 % Ausreißer | 32 % | 65 % | 85 % |
 
-(Azimut / Elevation, Azimut als Bogenwinkel.) Das deckt sich mit der Schranke aus `GEHAEUSE.md`: Bei etwa −18 dB bricht
-jede kompakte Anordnung zusammen. Ein Kalibrierrest von 5 µs je Kapsel (Nässe, Reif) begrenzt die
-Genauigkeit bei gutem SNR auf etwa 0,2–0,4°. Deshalb misst der Piezo die Kapsellaufzeiten regelmäßig nach.
-Rechenlast nach CMSIS-DSP-Erfahrungswerten etwa 20 Mio. Zyklen/s (40 % des M33 bei 50 MHz).
+(Azimut / Elevation.) Rechenlast etwa 20 Mio. Zyklen/s, 40 % des M33 bei 50 MHz.
 
-### 6.3 Ortung am Server (Simulation)
+### 11.2 Funk im Knoten
 
-`sim/fusion.py`: Quadratraster, Drohne in 50 m Höhe, Erfassungsradius 310 m (ländlich, tags).
-Peilfehler je Knoten wie in 6.2, er wächst mit dem Quadrat der Entfernung. Nordfehler je Knoten fest,
-Neigungsfehler 0,3°. Schätzung: gewichtete kleinste Quadrate der Abstände zu allen Peilstrahlen.
+Sektorpeilung 5–15° (Azimut), Elevation nur grob. Wert: frühe Warnung (bis 1–3 km), Zuordnung,
+Unterscheidung Drohne/Fernsteuerung.
 
-| Knotenabstand | sichtbare Knoten | ≥ 2 | ≥ 3 | Lage Median / 90 % bei Nordfehler 0,5° | 1,5° | 3° |
-|---|---|---|---|---|---|---|
-| 250 m | 4,7 | 100 % | 100 % | 1,5 / 3,4 m | 2,8 / 5,7 m | 5,1 / 10,5 m |
-| 350 m | 2,4 | 93 % | 38 % | 3,9 / 10 m | 6,1 / 13 m | 9,8 / 20 m |
-| 450 m | 1,5 | 46 % | 0 % | 7,7 / 21 m | 10,5 / 24 m | 17 / 33 m |
+### 11.3 Am Server (`sim/fusion.py`, `sim/funkpeilung.py`)
 
-Höhe: im Median 1–4 m Fehler. Spur (350 m, Nordfehler 1°, Meldungen alle 2 s, 15 m/s): Kalman-Spur im
-Median 6 m, 90 % 11 m. Um 1,5 s Latenz vorausgerechnet, 7 m.
+| Fall | Ergebnis |
+|---|---|
+| Drohne, 350-m-Raster, Nordfehler 0,5 / 1,5 / 3° | Lage im Median 3,9 / 6,1 / 9,8 m, ≥ 3 Knoten bei 38 % |
+| Drohne, 250-m-Raster | 1,5 / 2,8 / 5,1 m, ≥ 3 Knoten bei 100 % |
+| Kalman-Spur (350 m, 1°, alle 2 s) | Median 6 m, 90 % 11 m |
+| Pilot aus Knoten-Funkpeilung (Fernsteuerung reicht 200 m) | nur bei 11 % der Positionen 2 Knoten |
+| Pilot aus 2 Peilstationen (1–3°, 1–2 km) | Suchgebiet ca. 30–100 m |
 
-Folgerungen:
-- **Nordrichtung genau einmessen.** Das Magnetometer allein liefert etwa 2–3°: Die Alu-Rohre stören
-  wenig, aber Akkuströme und Edelstahlteile nahe dem Sensor tun es. Besser:
-  1. **Einmessflug** nach dem Aufbau: Eine Drohne mit GNSS-Protokoll fliegt das Gebiet ab, der Server
-     schätzt für jeden Knoten den Nordfehler (Erwartung unter 0,5°).
-  2. **Laufende Selbstkalibrierung** aus Spuren, die mehrere Knoten sehen (auch Autos, Flugzeuge).
-- **Knotenabstand:** 350 m reicht zum Erkennen und meist für zwei Peilungen. Für zuverlässige
-  Dreifachpeilungen braucht es etwa 250–300 m oder die Nachtreichweite. Das erhöht die Knotenzahl
-  um 35–95 %. Entscheidung je Gebiet: Wo nur gewarnt wird, 350 m; wo geortet werden muss, 250 m.
-- **Zeitabgleich:** Die Peilungen tragen Zeitstempel. Bei 15 m/s reichen 100 ms Genauigkeit;
-  LoRaWAN liefert die Uhrzeit per DeviceTimeReq mit Millisekunden-Auflösung, die Genauigkeit
-  liegt im Bereich von Zehntel- bis Hundertstelsekunden. Ein akustischer Laufzeitvergleich zwischen
-  Knoten (TDOA über Knoten) ist nicht vorgesehen: Er bräuchte Rohdaten über Funk.
+Nordrichtung jedes Knotens per Einmessflug und laufender Selbstkalibrierung bestimmen; das
+Magnetometer liefert nur 2–3°.
 
-## 7. Kommunikation über LoRa
+## 12. LoRa-Kommunikation
 
-### 7.1 Netzaufbau
+### 12.1 Netz
 
-- **LoRaWAN statt eigenem Mesh.** Standard, verschlüsselt (AES-128), mit fertigem Netzserver
-  (ChirpStack, Open Source), Firmware-Update über Funk (FUOTA) und Zeitabgleich.
-- **Gateways:** 8-Kanal-Außengateway auf 10–30 m Mast (Gebäude, Funkmast, Silo), Rückkanal LTE oder
-  Glasfaser, Akku für Netzausfall. Reichweite zu Knoten mit Antenne in 0,5 m Höhe geschätzt 2–5 km
-  bei SF9–10. Das muss gemessen werden (offener Punkt). Jeder Knoten sollte zwei Gateways
-  erreichen, damit ein Ausfall keine Lücke reißt.
-- **Lücken:** Knoten ohne Gateway-Empfang senden über einen Nachbarknoten als Relais
-  (LoRaWAN Relay, TS011). Der Relaisknoten hört dafür periodisch auf einem Weckkanal; das kostet
-  Energie und ist nur für wenige Knoten vorgesehen.
-- **Kapazität:** Etwa 80 Knoten je 10 km². Lebenszeichen belegen 0,5 % der Gateway-Funkzeit;
-  bei einem Ereignis melden 8 Knoten alle 2 s und belegen bei 8 Kanälen etwa 11 %.
+- LoRaWAN 1.0.4, Klasse A, eigene Gateways auf 10–30 m Masten; Netzserver ChirpStack.
+- Jeder Knoten soll zwei Gateways erreichen. Knoten ohne Empfang senden über einen Nachbarn
+  (LoRaWAN Relay, TS011).
+- Etwa 80 Knoten je 10 km². Lebenszeichen belegen 0,5 % der Gateway-Funkzeit.
 
-### 7.2 Nachrichten (Uplink)
+### 12.2 Nachrichten
 
-Kompakte Binärformate, Port je Nachrichtentyp:
+| Port | Nachricht | Byte | Inhalt |
+|---|---|---|---|
+| 1 | Lebenszeichen (15 min) | 18 | Ladezustand, Solarleistung, Temperaturen, aktive Mikrofone, Kapselprüfung, Rauschpegel akustisch und Funk, Zähler Erkennungen/Fehlalarme, Firmware, Fehlerbits |
+| 10 | Peilung akustisch | 14 | Zeit (1/64 s), Azimut 12 bit, Elevation 10 bit, σ, Pegel, Klasse, Konfidenz, Blattfolgeton, Spur-Nr., aktive Mikrofone, Flags |
+| 11 | Bündel | 34 | 3 Peilungen |
+| 12 | Remote ID | 30 | gekürzte Kennung, Position Drohne und Pilot |
+| **13** | **Funkmeldung (neu)** | **12** | siehe unten |
 
-**Peilung (Port 10, 14 Byte):**
+**Funkmeldung, Port 13:**
 
 | Byte | Inhalt |
 |---|---|
 | 0 | Typ (4 bit), Folgenummer (4 bit) |
-| 1–3 | Zeit: 1/64 s, modulo 2²⁴ (läuft nach 72 h über, der Server ergänzt) |
-| 4–7 | Azimut 12 bit (0,09°), Elevation 10 bit (−10…90°, 0,1°), σ Azimut 4 bit und σ Elevation 4 bit (logarithmisch), 2 bit frei |
-| 8 | Pegel dB SPL am Array |
-| 9 | Klasse (3 bit), Konfidenz (5 bit) |
-| 10 | Blattfolgeton-Grundfrequenz (2 Hz/Schritt) |
-| 11 | lokale Spurnummer |
-| 12 | aktive Mikrofone (6 bit), Remote ID empfangen (1 bit), Ereignisende (1 bit) |
-| 13 | Reserve |
+| 1–3 | Zeit (1/64 s) |
+| 4 | Band (2 bit), Verbindungstyp (4 bit: OcuSync-ähnlich, WLAN, FPV analog, FPV digital, ELRS, unbekannt …), Elevation (2 bit: oben, Horizont, Boden, unbestimmt) |
+| 5 | Azimut 8 bit (1,4°) |
+| 6 | σ Azimut (4 bit), Güte (4 bit) |
+| 7 | Pegel am besten Sektor (dBm + 128) |
+| 8 | Burstmuster-Kennung (Periode, Tastgrad, codiert) |
+| 9 | Dauer der Aktivität (logarithmisch) |
+| 10 | Funkspur-Nr. |
+| 11 | zugeordnete akustische Spur-Nr. (0 = keine) |
 
-**Bündel (Port 11, 34 Byte):** 3 Peilungen mit gemeinsamem Kopf, je 10 Byte.
-
-**Lebenszeichen (Port 1, 18 Byte, alle 15 min):** Ladezustand, Solarleistung, Akku- und
-Wannentemperatur, aktive Mikrofone und Ergebnis der Kapselprüfung, Rauschpegel (Median, 90 %),
-Zahl der Erkennungen und Fehlalarme, Firmwarestand, Fehlerbits, Neustartzähler.
-
-**Remote ID (Port 12, 30 Byte):** gekürzte Kennung und Position der Drohne, Zuordnung zur Spur.
-
-### 7.3 Funkzeit und Meldetakt
+### 12.3 Funkzeit und Meldetakt
 
 | Nachricht | SF7 | SF9 | SF10 | SF12 |
 |---|---|---|---|---|
 | Peilung 14 B | 67 ms | 226 ms | 412 ms | 1,65 s |
+| Funkmeldung 12 B | 62 ms | 206 ms | 412 ms | 1,48 s |
 | Bündel 34 B | 92 ms | 308 ms | 575 ms | 2,30 s |
 | Lebenszeichen 18 B | 72 ms | 247 ms | 453 ms | 1,81 s |
 
-Die Funkzeitgrenze im Band 868,0–868,6 MHz beträgt 1 %, also 36 s je Stunde. Das reicht für
-160 Peilungen mit SF9 oder 540 mit SF7. Meldetakt deshalb gestaffelt:
-1. **Erste Erkennung:** sofort eine Peilung.
-2. **Die nächsten 2 min:** alle 6 s ein Bündel mit 3 Peilungen (2-s-Raster).
-3. **Danach:** alle 20 s eine Peilung, bis das Ereignis endet.
-4. **Bei knappem Budget** (Spreizfaktor hoch, viele Ereignisse): nur noch Spuränderungen.
+Die Grenze von 1 % Funkzeit (36 s/h) reicht mit SF9 für etwa 160 Meldungen je Stunde. Meldetakt bei
+einem Ereignis:
+1. sofort eine Meldung;
+2. 2 min lang alle 6 s ein Bündel;
+3. danach alle 20 s;
+4. Funkmeldungen höchstens alle 10 s und nur bei Änderung.
 
-Das Band 869,4–869,65 MHz erlaubt 10 % Funkzeit. Ob ein zusätzlicher Uplink-Kanal dort mit
-ChirpStack und den Gateways sauber funktioniert (der Kanal dient sonst für Downlinks), ist zu prüfen.
+### 12.4 Steuerung, Update, Sicherheit
 
-### 7.4 Downlink, Steuerung, Update
+- **Konfiguration** per Klasse-A-Downlink nach dem Lebenszeichen (spätestens 15 min).
+- **Gruppenbefehle und Firmware-Update:** zeitweise Klasse C mittags, Multicast (TS005) und
+  Fragmentierung (TS004). Firmware signiert; bei Fehlern startet der Knoten die alte Version.
+- **Schlüssel** im Secure Enclave, sicherer Start.
+- **Störsender** erkennt der Knoten am Rauschboden; er speichert Meldungen und sendet sie nach.
 
-- **Klasse A:** Downlinks nur nach einem Uplink. Konfiguration (Schwellen, Meldetakt, Betriebsart der
-  Mikrofone, Ruhezeiten, Klassenfilter) erreicht jeden Knoten spätestens nach 15 min.
-- **Gruppenbefehle und Firmware-Update:** zeitweise Klasse C (Empfänger dauerhaft an, etwa 15 mW)
-  in einem geplanten Fenster mittags bei Sonne. Multicast (TS005) und Fragmentierung (TS004),
-  von ChirpStack unterstützt. Ein Update mit 300 KB braucht mit SF9 etwa 1–2 h und wird geprüft
-  (Signatur) in die zweite Flash-Hälfte geschrieben; bei Fehlern springt der Knoten zurück.
-- **Sicherheit:** Schlüssel (AppKey) je Knoten bei der Fertigung im Secure Enclave abgelegt; Firmware
-  signiert, sicherer Start. Störsender erkennt der Knoten am angehobenen Rauschpegel im Funkkanal;
-  er speichert dann Ereignisse und sendet sie nach.
-
-## 8. Server und Flottensteuerung
+## 13. Server und Flotte
 
 | Baustein | Aufgabe | Technik (Vorschlag) |
 |---|---|---|
-| Netzserver | LoRaWAN, Schlüssel, Gateways, FUOTA | ChirpStack v4 |
-| Nachrichtenbus | Uplinks und Befehle | MQTT |
-| Dekoder | Binärformate → Datensätze | kleiner Dienst (Python oder Rust) |
-| **Fusion** | Zuordnen der Peilungen über Zeitfenster ±1 s, Plausibilität der Strahlen und Blattfolgeton, Triangulation, Spur (Kalman, später IMM für Manöver), Einzelpeilungen als Sektor | Python/NumPy, später Rust |
-| Kalibrierung | Nordfehler je Knoten aus Einmessflug und Mehrfachspuren | Ausgleichsrechnung, nachts |
-| Datenbank | Knoten, Peilungen, Spuren, Lebenszeichen | PostgreSQL + PostGIS + TimescaleDB |
-| Lagebild | Karte mit Knoten, Peilstrahlen, Spuren, Remote-ID-Daten | Web (MapLibre), WebSocket |
-| Alarmierung | Regeln je Gebiet (Sperrzone, Uhrzeit, Klasse) | Push, SMS, E-Mail, Webhook |
-| Flottenverwaltung | Register (Ort, Ausrichtung, Kalibrierung, Firmware), Zustand, Wartungsliste, Konfigurationsprofile, Update-Kampagnen | Web-Oberfläche + API |
+| Netzserver | LoRaWAN, Gateways, FUOTA | ChirpStack v4 |
+| Dekoder | Binärformate → Datensätze | Python oder Rust |
+| Fusion | Peilungen zuordnen (±1 s, Strahlen, Blattfolgeton, Funkspur), Triangulation, Kalman-/IMM-Spur, Pilotenschätzung aus Funkpeilungen und Stationen | Python/NumPy, später Rust |
+| Kalibrierung | Nordfehler je Knoten aus Einmessflug, Mehrfachspuren und Stationspeilungen | Ausgleichsrechnung, nachts |
+| Datenbank | Knoten, Peilungen, Spuren, Lebenszeichen, Funkbelegung | PostgreSQL + PostGIS + TimescaleDB |
+| Lagebild | Karte: Knoten, Peilstrahlen, Spuren, Funksektoren, Pilotengebiet, Remote ID | Web (MapLibre), WebSocket |
+| Alarmierung | Regeln je Gebiet | Push, SMS, E-Mail, Webhook |
+| Flottenverwaltung | Register, Zustand, Wartungsliste, Profile, Update-Kampagnen | Web + API |
 
-Flottenregeln:
-- **Ausfall:** Fehlt das Lebenszeichen zweimal, wird der Knoten in der Karte markiert und seine
-  Fläche als Lücke angezeigt.
-- **Wartung:** Fallen Mikrofone dauerhaft aus oder sinkt der Ladestand über Tage, kommt der Knoten
-  auf die Wartungsliste.
-- **Selbsteinstellung:** Fehlalarmquote und Rauschpegel je Knoten steuern seine Schwellen und
-  Betriebsart automatisch, Grenzen setzt der Betreiber.
-- **Einrichtung:** Ort aus dem Smartphone (GNSS der App über BLE) und Foto, dann Einmessflug; ohne
-  GNSS im Knoten.
+## 14. Funk-Peilstation am Gateway-Mast
 
-## 9. Stückliste Elektronik (Schätzung bei 5000 Stück)
+![Peilstation](ergebnisse/peilstation_block.png)
+
+| Baugruppe | Ausführung |
+|---|---|
+| Antennen | je Band 8 Monopole im Kreis über einer Grundplatte plus eine Referenz in der Mitte. 2,4 GHz: Radius 7 cm (Abstand 0,44 λ); 5,8 GHz: Radius 3 cm. Abstand unter λ/2, damit die Peilung eindeutig ist. Unter einer Haube aus Kunststoff |
+| Umschaltmatrix | 2 × SP8T + Umschalter je Band, LNA, Kalibrier-Rauschquelle, die über einen Verteiler gleichzeitig auf alle Antennenwege eingespeist werden kann |
+| Empfänger | SDR mit 2 kohärenten Empfangskanälen, 47 MHz–6 GHz, bis 56 MHz Bandbreite (bladeRF-2.0-Klasse). Kanal 1 an der Referenz, Kanal 2 an der umgeschalteten Antenne |
+| Peilung | Phasen- und Pegelvergleich jeder Antenne mit der Referenz, über einen Burst; Schätzung von Azimut und Elevation durch Vergleich mit dem gemessenen Antennenmodell (korrelatives Interferometer). Erwartet 1–3° bei Sichtverbindung |
+| Rechner | Mini-PC oder ARM-Rechner: Spektrum, Erkennung, Verbindungstyp, Peilung, Meldung über LTE/Ethernet (nicht über LoRa) |
+| Zeit, Ort | GNSS mit PPS. Ausbaustufe: Mit GNSS-diszipliniertem Takt sind Laufzeitdifferenzen (TDOA) zwischen 3 Stationen auf 20–50 ns möglich, also etwa 6–15 m |
+| Energie | 15–25 W; Netzstrom bevorzugt, sonst Solar 400–600 Wp und LiFePO4 1–2 kWh |
+| Kosten | SDR 0,5–0,8 k€, Umschaltmatrix und Antennen 0,3–0,6 k€, Rechner 0,2–0,6 k€, GNSS, LTE, Gehäuse 0,4–0,8 k€: **1,5–3 k€** ohne Mast und Gateway |
+| Rechtliche Ausbaustufe | Auslesen von DJI DroneID nur für Behörden mit gesetzlicher Grundlage (`FUNKPEILUNG.md`, Abschnitt 6) |
+
+## 15. Stücklisten (Schätzung bei 5000 Stück, Station Einzelstücke)
+
+### 15.1 Grundknoten
 
 | Posten | € |
 |---|---|
@@ -376,40 +451,84 @@ Flottenregeln:
 | QSPI-Flash 128 Mbit | 0,8 |
 | SX1262 + TCXO + Anpassung (Modul: +3–4 €) | 3,5 |
 | ESP32-C3-MINI-1 | 1,8 |
-| LSM303AGR, NTC | 1,5 |
-| MPPT-Lader, Schutz, 2 Wandler, Lastschalter | 4 |
+| LSM303AGR, 3 NTC | 1,5 |
+| MPPT-Lader, Akkuschutz, 2 Wandler, 6 Lastschalter | 4,5 |
 | Fuel Gauge (optional) | 1,5 |
-| Piezo und Treiber, Heizungs-FET, ESD | 1,5 |
-| Quarze, Passivbauteile | 1,5 |
-| Hauptplatine 6 Lagen, ca. 80 × 60 mm | 2,5 |
+| Piezo und Treiber, Heizungs-FET, TVS | 1,5 |
+| Quarze, Passivbauteile, Stecker | 2 |
+| Hauptplatine 6 Lagen | 2,5 |
 | Bestückung inkl. Röntgenprüfung | 4 |
-| **Summe** | **ca. 40–45 €** |
+| **Summe** | **ca. 41–46 €** |
 
-Gegenüber `KOSTEN.md` (Elektronik etwa 30–33 €) sind das etwa 10 € mehr: PSoC Edge statt STM32U5
-mit 6-Lagen-Platine (+5 €), Flash, Fuel Gauge und eigene Kapselplatinen. Mit STM32U5, ohne
-Fuel Gauge und mit eingegossenen Kabeln statt Steckern sind es etwa 33–36 €. Die Herstellkosten des
-Knotens steigen damit von 65–80 € auf etwa 70–90 €; der Verkaufspreis von 200 € bleibt erreichbar.
+### 15.2 Funkkopf
 
-> Ergänzung: Ein optionaler Funkkopf (2,4/5,8 GHz, 6+1 Sektorantennen, Pegeldetektor am ADC) ist in
-> `FUNKPEILUNG.md` beschrieben. Auf der Hauptplatine dafür einen Stecker, 3 GPIO und einen ADC-Eingang vorsehen.
+| Posten | 2,4 GHz | 2,4 + 5,8 GHz |
+|---|---|---|
+| 7 Antennenplatinen | 2 | 2,5 |
+| SP8T-Umschalter | 1,5 | 3 |
+| Filter | 0,3 | 0,8 |
+| SX1280 + Quarz | 2,5 | 2,5 |
+| 2 × BGAU1A10, AD8317 (geschätzt) | – | 6 |
+| Kopf-MCU, Regler, Passivbauteile | 1,5 | 1,5 |
+| Basisplatine 4 Lagen | 1,5 | 1,5 |
+| Kopfgehäuse, Membran, Kabel | 2 | 2 |
+| Bestückung, HF-Prüfung | 2 | 3 |
+| **Summe** | **ca. 13–15 €** | **ca. 20–24 €** |
 
-## 10. Offene Punkte und nächste Schritte
+Herstellkosten Knoten: Grundknoten etwa 70–90 €, mit Funkkopf 2,4 GHz etwa 85–105 €. Wenn jeder
+5. bis 10. Knoten einen Funkkopf hat, steigen die mittleren Kosten je Knoten nur um 1,5–3 €.
 
-1. **Evaluierungskit PSoC Edge E84** (Kit mit Mikrofonen) beschaffen: 6 PDM-Kanäle, Strom im LP-Modus,
-   SRP-PHAT auf dem M33 messen (Zyklen je Schätzung).
-2. **Funktionsmuster:** 6 Kapseln an Kabeln mit den echten Längen, Signalqualität bei 3,072 MHz.
-3. **LoRa-Reichweite** Knoten (0,5 m) zu Gateway (10–30 m) in flachem und hügeligem Gelände.
-4. **Klassifikator:** Datensammlung mit dem Muster (Drohnen, Verkehr, Landmaschinen, Wind) und
-   Training; Größe des Modells entscheidet zwischen PSoC Edge und STM32U5 für die Serie.
-5. **Einmessflug** am Testfeld mit 5–9 Knoten: Nordfehler, Triangulation und Spur gegen GNSS.
-6. **Funkzulassung (RED)** und Remote-ID-Empfang nach EN 4709-002 prüfen.
+### 15.3 Peilstation
+
+1,5–3 k€ (Abschnitt 14), zusätzlich Mast, Gateway (ca. 0,5–1 k€) und Anschluss.
+
+## 16. Prüfung in der Fertigung
+
+| Schritt | Prüfung | Gespeichert |
+|---|---|---|
+| 1 | Ruhestrom und Wachstrom (Grenzwerte) | – |
+| 2 | Akustik: Chirp 80 Hz–6 kHz aus Lautsprecher der Vorrichtung | Laufzeit und Pegel je Mikrofon |
+| 3 | Piezo gegen alle Mikrofone | Referenz für die Kapselprüfung im Feld |
+| 4 | LoRa: Frequenzfehler, Sendeleistung, Empfang | – |
+| 5 | Funkkopf: Prüfsender in der Vorrichtung aus 2 bekannten Richtungen und von oben | Pegelabgleich je Antenne |
+| 6 | Magnetometer und Beschleunigung: Plausibilität | Startwerte |
+| 7 | Schlüssel einspielen, Firmware signiert, Seriennummer | Gerätedaten |
+
+Dauer etwa 60–90 s; die Kosten dafür sind in `KOSTEN.md` mit 2 € angesetzt und steigen mit Funkkopf um etwa 0,5–1 €.
+
+## 17. Zulassung
+
+- **Sender:** LoRa nach EN 300 220; ESP32 als zertifiziertes Modul (Funkteil übernommen, Gerät
+  trotzdem prüfen).
+- **Funkkopf:** Er sendet nicht, fällt als Empfänger aber ebenfalls unter die Funkanlagenrichtlinie
+  (RED). Die anzuwendenden Normen für die Empfänger (EMV nach EN 301 489, Empfängeranforderungen)
+  und den Prüfumfang mit dem Prüflabor klären.
+- **EMV, Sicherheit:** EN 301 489, EN 62368-1. Für den Akku: Transport UN 38.3 (Zellen), IEC 62133-2.
+- **Recht Funkpeilung:** § 5 TDDDG (siehe `FUNKPEILUNG.md`).
+
+## 18. Offene Punkte und nächste Schritte
+
+1. **Evaluierungskit PSoC Edge E84:** 6 PDM-Kanäle, Strom im LP-Modus, SRP-PHAT-Zyklen.
+2. **Funktionsmuster Grundknoten:** 6 Kapseln mit echten Kabellängen, Signalqualität bei 3,072 MHz,
+   Laderegler mit Schwachlicht.
+3. **Funkkopf-Muster:** Antennendiagramme im Kopf (mit Rahmen, Modul, LoRa-Stab) auf dem Drehteller;
+   Empfindlichkeit beider Ketten; Lötübergang bei 5,8 GHz.
+4. **Messung echter Drohnensignale** mit SDR (2–3 DJI-Modelle, FPV): Pegel, Zeitmuster, Kanalwahl in
+   der EU; danach Klassifikator für den Verbindungstyp.
+5. **LoRa-Reichweite** Knoten–Gateway; Probelauf einer Peilstation an einem Gateway-Mast.
+6. **Datensammlung** für den akustischen Klassifikator; Entscheidung PSoC Edge oder STM32U5 für die Serie.
+7. **Juristische Prüfung** (§ 5 TDDDG, Datenschutz) und Prüflabor für RED/EMV.
 
 ## Quellen
 
-- Infineon IM72D128VV01 Datenblatt: https://www.infineon.com/assets/row/public/documents/24/49/infineon-im72d128v-datasheet-cn.pdf
-- Infineon IM73D122V01 Datenblatt: https://www.infineon.com/assets/row/public/documents/30/49/infineon-im73d122-datasheet-cn.pdf
-- PSoC Edge E8x Industrial Datenblatt (002-33162): https://www.infineon.com/assets/row/public/documents/30/49/infineon-psoc-edge-e8x-industrial-datasheet-datasheet-en.pdf
+- Infineon IM72D128VV01: https://www.infineon.com/assets/row/public/documents/24/49/infineon-im72d128v-datasheet-cn.pdf
+- Infineon IM73D122V01: https://www.infineon.com/assets/row/public/documents/30/49/infineon-im73d122-datasheet-cn.pdf
+- PSoC Edge E8x Industrial (002-33162): https://www.infineon.com/assets/row/public/documents/30/49/infineon-psoc-edge-e8x-industrial-datasheet-datasheet-en.pdf
 - PSoC Edge E84 Produktbrief: https://www.infineon.com/assets/row/public/documents/30/45/infineon-psoc-edge-e84-productbrief-en.pdf
-- AN242253 Voice/Audio auf PSoC Edge: https://www.infineon.com/assets/row/public/documents/30/42/infineon-an242253-psoc-edge-e8x-mcu-voice-audio-fw-components-guide-applicationnotes-en.pdf
-- Preise: element14 PSE833GOS2DBZC4 https://sg.element14.com/infineon/pse833gos2dbzc4/mcu-32bit-400mhz-arm-cortex-m55f/dp/4755312, Avnet PSE813GMS2DBZC4XQLA1 https://www.avnet.com/americas/product/infineon/pse813gms2dbzc4xqla1/evolve-122168057, DigiKey PSE846 https://www.digikey.hk/en/products/detail/infineon-technologies/PSE846GPS2DBZC4XQSA1/27279745
-- LoRa-Funkzeit: Semtech AN1200.13 (Formel in `sim/fusion.py`); LoRaWAN-Spezifikationen TS004 (Fragmentierung), TS005 (Multicast), TS011 (Relay)
+- AN242253: https://www.infineon.com/assets/row/public/documents/30/42/infineon-an242253-psoc-edge-e8x-mcu-voice-audio-fw-components-guide-applicationnotes-en.pdf
+- Infineon BGAU1A10: https://www.infineon.com/assets/row/public/documents/24/49/infineon-bgau1a10-ds-en.pdf
+- Analog Devices AD8317: https://www.analog.com/en/products/ad8317.html
+- Skyworks SKY13418-485LF: https://www.digikey.co.uk/en/products/detail/skyworks-solutions-inc/SKY13418-485LF/5214175, https://shop.richardsonrfpd.com/Products/Product/SKY13418-485LF
+- Semtech SX1280: https://www.semtech.com/products/wireless-rf/lora-connect/sx1280, Datenblatt https://www.mouser.com/datasheet/2/761/DS_SX1280-1_V2.2-1511144.pdf
+- Preise PSoC Edge: https://sg.element14.com/infineon/pse833gos2dbzc4/mcu-32bit-400mhz-arm-cortex-m55f/dp/4755312, https://www.avnet.com/americas/product/infineon/pse813gms2dbzc4xqla1/evolve-122168057, https://www.digikey.hk/en/products/detail/infineon-technologies/PSE846GPS2DBZC4XQSA1/27279745
+- LoRa-Funkzeit: Semtech AN1200.13; LoRaWAN TS004, TS005, TS011

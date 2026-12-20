@@ -66,6 +66,10 @@ Erkennung ab 6 dB SNR (Pegeldetektor, über viele Bursts gemittelt).
 
 ## 3. Funkkopf im Knoten (Option)
 
+> Die Schaltung mit Bauteilen steht in `ELEKTRONIK.md`, Abschnitt 5. Dort ist die 5,8-GHz-Kette mit
+> Pegeldetektor weniger empfindlich als hier angenommen (Reichweite ca. 0,4 km statt 1,3 km); 2,4 GHz
+> erreicht mit dem Schmalbandempfänger SX1280 rechnerisch etwa 4 km.
+
 **Aufbau**
 - **Ort:** Ein sechseckiger Kunststoffkopf (Ø etwa 70 mm, 60 mm hoch) auf dem mittleren Scharnier unter
   dem LoRa-Stab. Außerhalb der Solarzellen und des Metallrahmens.

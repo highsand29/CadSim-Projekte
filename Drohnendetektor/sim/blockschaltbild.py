@@ -33,7 +33,12 @@ def main():
         box(ax, 0.2, y, 2.1, 0.9, f"{nm}  {ort}\n2 × IM72D128VV01\nKapselplatine, 1 µF, 33 Ω", "mik", 7)
         pfeil(ax, 2.3, y + 0.45, 4.0, 5.0 - i * 0.35, "", "#1f5f9f")
         ax.text(2.45, y + 0.12, f"PDM{2*i}: CLK + DATA (L/R)", fontsize=6.5, color="#1f5f9f")
-    ax.text(1.25, 2.85, "Kabel 4-adrig geschirmt\n0,3–0,8 m, TVS am Wannenstecker", fontsize=7, ha="center")
+    ax.text(1.25, 2.75, "Kabel 4-adrig geschirmt\n0,3–0,8 m, TVS am Wannenstecker", fontsize=7, ha="center")
+    box(ax, 0.2, 0.4, 3.4, 1.9, "Funkkopf (Option) auf dem First\n6 + 1 Patch-Antennen 2,4 / 5,8 GHz\n"
+        "2 × SP8T, SX1280 (2,4 GHz), LNA + Pegeldetektor (5,8 GHz)\nKopf-MCU Cortex-M0+\n"
+        "Kabel 5-adrig: 3V3, GND, UART, EN", "funk", 7)
+    pfeil(ax, 3.6, 1.6, 4.0, 2.9, "", "#2e7d32")
+    ax.text(3.0, 2.45, "UART 1 Mbit/s", fontsize=6.5, color="#2e7d32")
     # Prozessor
     box(ax, 4.0, 2.6, 3.6, 3.4,
         "PSoC Edge E83\nPSE833GMS2DBZQ3 (BGA-220)\n\nLP-Bereich (immer an):\nCM33 50–70 MHz, NNLite\n6 × PDM/PCM, 1 MB SRAM\n"
@@ -66,6 +71,68 @@ def main():
     ax.set_title("Knotenelektronik Klapp-Knoten (schematisch)", fontsize=11)
     plt.tight_layout()
     plt.savefig(os.path.join(OUT, "elektronik_block.png"), dpi=130)
+    plt.close(fig)
+    funkkopf()
+    station()
+
+
+def funkkopf():
+    fig, ax = plt.subplots(figsize=(13, 6))
+    ax.set_xlim(0, 13)
+    ax.set_ylim(0, 6)
+    ax.axis("off")
+    box(ax, 0.2, 3.3, 2.0, 2.2, "7 × Patch 2,4 GHz\n(6 Sektoren à 60°\n+ 1 nach oben)\nKurzschlussstift Mitte\n= ESD-Ableitung", "ext", 7)
+    box(ax, 0.2, 0.5, 2.0, 2.2, "7 × Patch 5,8 GHz\n(gleiche Richtungen)\nKurzschlussstift Mitte", "ext", 7)
+    box(ax, 2.8, 3.8, 1.6, 1.2, "SP8T\nSKY13418\n7 Antennen\n+ 50-Ω-Referenz", "funk", 7)
+    box(ax, 2.8, 1.0, 1.6, 1.2, "SP8T\nSKY13418\n7 Antennen\n+ 50-Ω-Referenz", "funk", 7)
+    box(ax, 4.9, 3.8, 1.5, 1.2, "SAW-Bandpass\n2400–2483,5 MHz", "funk", 7)
+    box(ax, 6.9, 3.8, 2.0, 1.2, "SX1280\nEmpfang 1,6 MHz breit\nRSSI, Kanalsprung\n(erkennt auch ELRS 2,4)", "funk", 7)
+    box(ax, 4.9, 1.0, 1.5, 1.2, "Bandpass\n5725–5875 MHz", "funk", 7)
+    box(ax, 6.9, 1.0, 2.0, 1.2, "2 × LNA BGAU1A10\n(je 5 mA, NF 1,6 dB)\n→ Pegeldetektor AD8317", "funk", 7)
+    box(ax, 9.6, 2.0, 1.8, 2.2, "Kopf-MCU\nCortex-M0+\nADC ≥ 2 MS/s\nSPI, 6 GPIO\nUART", "cpu", 7.5)
+    box(ax, 11.8, 2.4, 1.1, 1.4, "Hauptplatine\nPSoC Edge", "cpu", 7)
+    for y in (4.4, 1.6):
+        pfeil(ax, 2.2, y, 2.8, y)
+        pfeil(ax, 4.4, y, 4.9, y)
+        pfeil(ax, 6.4, y, 6.9, y)
+    pfeil(ax, 8.9, 4.4, 9.6, 3.7, "SPI")
+    pfeil(ax, 8.9, 1.6, 9.6, 2.5, "analog")
+    pfeil(ax, 9.6, 3.0, 4.4, 3.0, "Schaltsignale 2 × 3 bit", "#555")
+    pfeil(ax, 11.4, 3.1, 11.8, 3.1)
+    ax.text(11.25, 3.85, "UART, EN, 3V3", fontsize=6.5)
+    ax.text(6.5, 0.2, "LoRa-Stab (868 MHz) steht in der Mitte der oberen Patches; dort ist das Feld der Patch-Grundwelle null.",
+            fontsize=7, ha="center")
+    ax.set_title("Funkkopf (schematisch)", fontsize=11)
+    plt.tight_layout()
+    plt.savefig(os.path.join(OUT, "funkkopf_block.png"), dpi=130)
+    plt.close(fig)
+
+
+def station():
+    fig, ax = plt.subplots(figsize=(13, 5.5))
+    ax.set_xlim(0, 13)
+    ax.set_ylim(0, 5.5)
+    ax.axis("off")
+    box(ax, 0.2, 3.0, 2.3, 1.9, "Antennenkreis 2,4 GHz\n8 Monopole, r = 7 cm\n+ Referenz in der Mitte", "ext", 7)
+    box(ax, 0.2, 0.5, 2.3, 1.9, "Antennenkreis 5,8 GHz\n8 Monopole, r = 3 cm\n+ Referenz", "ext", 7)
+    box(ax, 3.1, 1.6, 2.0, 2.3, "Umschaltmatrix\n2 × SP8T\n+ Kalibrier-\nrauschquelle\n+ LNA", "funk", 7)
+    box(ax, 5.7, 1.6, 2.2, 2.3, "SDR, 2 kohärente\nEmpfangskanäle\n47 MHz–6 GHz\n(bladeRF-Klasse)\nKanal 1: Referenz\nKanal 2: umgeschaltet", "funk", 7)
+    box(ax, 8.5, 1.6, 2.0, 2.3, "Rechner\n(Mini-PC / ARM)\nErkennung, Typ,\nPhasenpeilung,\nSpektrum", "cpu", 7)
+    box(ax, 11.1, 3.3, 1.8, 1.4, "LoRa-Gateway\n8 Kanäle\n(gleicher Mast)", "funk", 7)
+    box(ax, 11.1, 1.6, 1.8, 1.4, "GNSS + PPS\nZeit, Ort", "sens", 7)
+    box(ax, 11.1, 0.1, 1.8, 1.2, "LTE / Ethernet\nzum Server", "ext", 7)
+    box(ax, 3.1, 0.1, 4.8, 1.1, "Netzteil 230 V oder Solar 400–600 Wp + LiFePO4 1–2 kWh;\n15–25 W Dauerleistung", "energie", 7)
+    pfeil(ax, 2.5, 3.9, 3.1, 3.3)
+    pfeil(ax, 2.5, 1.5, 3.1, 2.2)
+    pfeil(ax, 5.1, 2.75, 5.7, 2.75)
+    pfeil(ax, 7.9, 2.75, 8.5, 2.75, "USB 3")
+    pfeil(ax, 10.5, 3.3, 11.1, 4.0)
+    pfeil(ax, 11.1, 2.3, 10.5, 2.5)
+    pfeil(ax, 10.5, 2.0, 11.1, 0.7)
+    ax.set_title("Funk-Peilstation am Gateway-Mast (schematisch)", fontsize=11)
+    plt.tight_layout()
+    plt.savefig(os.path.join(OUT, "peilstation_block.png"), dpi=130)
+    plt.close(fig)
 
 
 if __name__ == "__main__":
