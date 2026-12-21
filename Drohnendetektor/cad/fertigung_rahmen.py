@@ -40,7 +40,10 @@ sys.argv = [os.path.join(D, "rahmenknoten.py"), "--akku3"]
 _export = cq.exporters.export
 cq.exporters.export = lambda *a, **k: None
 sys.path.insert(0, D)
+_tl = os.path.join(D, "rahmenknoten_teile.txt")
+_alt = open(_tl).read()            # Teileliste des Modells (6 Zellen) nicht überschreiben
 K = runpy.run_path(os.path.join(D, "rahmenknoten.py"))
+open(_tl, "w").write(_alt)
 cq.exporters.export = _export
 teile = K["teile"]
 S, P_S, X_L, R_B, R_RO, W_RO, L_F = K["S"], K["P_S"], K["X_L"], K["R_B"], K["R_RO"], K["W_RO"], K["L_F"]

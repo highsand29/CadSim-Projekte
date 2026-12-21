@@ -65,16 +65,17 @@ def szene(netze, datei, pos, ziel, zoom=1.0, boden=True, size=(2000, 1400), zu=F
     print(datei)
 
 
-kn = lade("rahmenknoten")
-szene(kn, "r_hero.png", (1150, -1500, 650), (0, 0, 200), zoom=1.05)
-szene(kn, "r_nord.png", (-1100, 1500, 750), (0, 0, 180), zoom=1.05)
-szene(kn, "r_giebel.png", (1900, -150, 260), (0, 0, 200), zoom=1.15)
-zu = lade("rahmenknoten_zu")
-szene(zu, "r_zu.png", (900, -1100, 1300), (0, -200, 150), zoom=1.1, zu=True)
-# Stapel: 3 zugeklappte Knoten flach (Solarseite oben)
-st = [(n, m.rotate_x(-45, point=(0, 0, 0), inplace=False)) for n, m in zu]
-z0 = min(m.bounds[4] for _, m in st)
-st = [(n, m.translate((0, 0, -z0), inplace=False)) for n, m in st]
-d = max(m.bounds[5] for _, m in st) + 0.5
-stapel = [(n, m.translate((0, 0, k * d), inplace=False)) for k in range(3) for n, m in st]
-szene(stapel, "r_stapel.png", (1300, -1500, 900), (0, -150, 170), zoom=1.15, zu=True)
+if __name__ == "__main__":
+    kn = lade("rahmenknoten")
+    szene(kn, "r_hero.png", (1150, -1500, 650), (0, 0, 200), zoom=1.05)
+    szene(kn, "r_nord.png", (-1100, 1500, 750), (0, 0, 180), zoom=1.05)
+    szene(kn, "r_giebel.png", (1900, -150, 260), (0, 0, 200), zoom=1.15)
+    zu = lade("rahmenknoten_zu")
+    szene(zu, "r_zu.png", (900, -1100, 1300), (0, -200, 150), zoom=1.1, zu=True)
+    # Stapel: 3 zugeklappte Knoten flach (Solarseite oben)
+    st = [(n, m.rotate_x(-45, point=(0, 0, 0), inplace=False)) for n, m in zu]
+    z0 = min(m.bounds[4] for _, m in st)
+    st = [(n, m.translate((0, 0, -z0), inplace=False)) for n, m in st]
+    d = max(m.bounds[5] for _, m in st) + 0.5
+    stapel = [(n, m.translate((0, 0, k * d), inplace=False)) for k in range(3) for n, m in st]
+    szene(stapel, "r_stapel.png", (1300, -1500, 900), (0, -150, 170), zoom=1.15, zu=True)
