@@ -60,14 +60,14 @@ def drohne(c, s):
 
 def main():
     p = pv.Plotter(off_screen=True, window_size=SIZE, lighting="none")
-    p.set_background("#24456f", top="#0a1830")
-    p.add_light(pv.Light(position=(6000, -9000, 9000), focal_point=(0, 0, 0), intensity=0.9, color="#fff1dc"))
-    p.add_light(pv.Light(position=(-8000, 4000, 3000), focal_point=(0, 0, 0), intensity=0.35, color="#9fc3ff"))
-    p.add_light(pv.Light(light_type="headlight", intensity=0.2))
+    p.set_background("#dbe9f5", top="#7fa9d6")
+    p.add_light(pv.Light(position=(6000, -9000, 9000), focal_point=(0, 0, 0), intensity=1.0, color="#fff6e8"))
+    p.add_light(pv.Light(position=(-8000, 4000, 3000), focal_point=(0, 0, 0), intensity=0.45, color="#dbe8ff"))
+    p.add_light(pv.Light(light_type="headlight", intensity=0.3))
 
     # Boden: dunkle Wiese, leicht heller zum Horizont hin wirkt durch das Licht
     p.add_mesh(pv.Plane(center=(0, 30000, -0.5), direction=(0, 0, 1), i_size=200000, j_size=200000),
-               color="#26352f", ambient=0.35, diffuse=0.65)
+               color="#7d9a64", ambient=0.45, diffuse=0.6)
 
     # Netz: Knoten auf einem Dreiecksraster (Abstand im Bild verkürzt), Vordergrundknoten bei (0, 0)
     A = 9000.0
@@ -90,11 +90,11 @@ def main():
                        specular_power=30, ambient=0.18, diffuse=0.85)
         # Erfassungsbereich je Knoten als schwacher Kreis am Boden
         p.add_mesh(pv.Polygon(center=(x, y, 3), radius=0.55 * A, n_sides=120, fill=False),
-                   color="#58b4ff", opacity=0.22, line_width=2, ambient=1.0, diffuse=0.0)
+                   color="#2f78c4", opacity=0.22, line_width=2, ambient=1.0, diffuse=0.0)
     for k, (x, y) in enumerate(orte):        # Funkverbindungen zwischen Nachbarn (Netz andeuten)
         for (x2, y2) in orte[k + 1:]:
             if abs(np.hypot(x - x2, y - y2) - A) < 10:
-                p.add_mesh(pv.Line((x, y, 40), (x2, y2, 40)), color="#7fd0ff", opacity=0.5, line_width=2)
+                p.add_mesh(pv.Line((x, y, 40), (x2, y2, 40)), color="#2f78c4", opacity=0.45, line_width=2)
 
     # Drohne
     DR = np.array([4500.0, 8500.0, 5200.0])
@@ -102,28 +102,28 @@ def main():
     for t in koerper:
         p.add_mesh(t, color="#2b3038", smooth_shading=True, specular=0.5, ambient=0.3)
     for r in rotoren:
-        p.add_mesh(r, color="#cfd8e3", opacity=0.28, ambient=0.8, diffuse=0.2)
+        p.add_mesh(r, color="#4a5866", opacity=0.28, ambient=0.8, diffuse=0.2)
 
     # Schallwellen: Kugelschalen um die Drohne, nach unten offen gezeigt, Deckkraft nimmt mit dem Radius ab
     for k, rad in enumerate((1600, 2800, 4000, 5200, 6400)):
         sh = pv.Sphere(radius=rad, center=DR, theta_resolution=120, phi_resolution=60, start_phi=95, end_phi=175)
-        p.add_mesh(sh, color="#ffb347", opacity=0.06 - 0.008 * k, ambient=1.0, diffuse=0.0, specular=0.0)
+        p.add_mesh(sh, color="#f59a3c", opacity=0.07 - 0.009 * k, ambient=1.0, diffuse=0.0, specular=0.0)
         rim = pv.Polygon(center=DR - np.array([0, 0, rad * np.cos(np.radians(40))]),
                          radius=rad * np.sin(np.radians(40)), n_sides=160, fill=False)
-        p.add_mesh(rim, color="#ffc46b", opacity=0.7 - 0.11 * k, line_width=3, ambient=1.0, diffuse=0.0)
+        p.add_mesh(rim, color="#e8781e", opacity=0.7 - 0.11 * k, line_width=3, ambient=1.0, diffuse=0.0)
 
     # Peilrichtungen: nur feine, gestrichelte Linien (Richtung, kein Strahl)
     d = sorted(orte, key=lambda o: np.hypot(o[0] - DR[0], o[1] - DR[1]))[:3]
     for o in [(0.0, 0.0)] + [q for q in d if q != (0.0, 0.0)][:2]:
         a = np.array([o[0], o[1], 300.0])
         for seg in gestrichelt(a, DR, n=60 if o == (0.0, 0.0) else 45):
-            p.add_mesh(seg, color="#ffd9a8", opacity=0.45, line_width=2, ambient=1.0, diffuse=0.0)
+            p.add_mesh(seg, color="#c2601c", opacity=0.45, line_width=2, ambient=1.0, diffuse=0.0)
 
     # Wellenfronten am Boden: wo die Schallkugeln den Boden schneiden, laufen Ringe über die Knoten hinweg
     for k, rad in enumerate(np.arange(6000.0, 15000.0, 1200.0)):
         rb = np.sqrt(rad ** 2 - DR[2] ** 2)
         op = 0.8 * np.exp(-k / 5.0)
-        p.add_mesh(pv.Polygon(center=(DR[0], DR[1], 8), radius=rb, n_sides=400, fill=False), color="#ffb347",
+        p.add_mesh(pv.Polygon(center=(DR[0], DR[1], 8), radius=rb, n_sides=400, fill=False), color="#e8781e",
                    opacity=op, line_width=4, ambient=1.0, diffuse=0.0)
 
     # Mikrofone des Vordergrundknotens: gleiche Farbe, Kern + Lichthof + Empfangsringe zur Kamera hin
