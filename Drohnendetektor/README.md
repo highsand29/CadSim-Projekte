@@ -20,6 +20,7 @@ ein flächendeckendes, redundantes Sensornetz. Stand 16.12.2026.
 | `viewer/rahmenknoten_3d.html` | Interaktiver 3D-Viewer des Rahmen-Knotens (offline, Browser/Handy), aufgestellt und zugeklappt |
 | `GNSS.md` | GNSS-Option: Kosten, Leistung, Nutzen (`sim/gnss.py`) |
 | `WALD.md` | Knoten im Wald: Akustik, Energie, Funk, Mechanik (`sim/wald.py`) |
+| `PUFFER.md` | Größeres Modul und größerer Akku für Winter/Wald, Varianten Standard und Wald (`sim/puffer.py`) |
 | `bericht/Designbericht_Rahmenknoten.pdf` | Designbericht Rahmen-Knoten (Stand 20.12.2026), Quelle `bericht/bericht.html` |
 | `KAPSELN.md` | Mikrofonkapseln: Konzepte A–C (Lochkappe, Schaum, Sinterkuppel) und **D, die Rohrkapsel im Rahmen (aktuell)**, mit CAD, Schnitten, Akustikmodell und Bewertung |
 | `MIKROFON.md` | Mikrofonwahl: MEMS statt Elektret, Infineon IM72D128VV01 (Zweitquelle TDK T5838), Reichweite gegen Eigenrauschen |
