@@ -1,0 +1,37 @@
+Teil;Anzahl;Verfahren;Werkstoff / Ausführung;Abmessungen (Druckorientierung) mm;Datei
+Scharnierlager_rechts;1;3D-Druck;ASA oder PA12 (MJF), 100 % Füllung um die Bohrung;20.0 × 46.0 × 40.0;stl/Scharnierlager_rechts.stl
+Scharnierlager_mitte;1;3D-Druck;ASA oder PA12 (MJF), 100 % Füllung um die Bohrung;20.0 × 46.0 × 40.0;stl/Scharnierlager_mitte.stl
+Scharnierlager_links;1;3D-Druck;ASA oder PA12 (MJF), 100 % Füllung um die Bohrung;20.0 × 46.0 × 40.0;stl/Scharnierlager_links.stl
+Buegelkopf_rechts;1;3D-Druck;PA12 (MJF) oder ASA, Wand >= 3 mm;62.5 × 26.0 × 43.0;stl/Buegelkopf_rechts.stl
+Fussecke_rechts;1;3D-Druck;PA12 (MJF) oder ASA;68.0 × 62.6 × 56.5;stl/Fussecke_rechts.stl
+Buegelkopf_links;1;3D-Druck;PA12 (MJF) oder ASA, Wand >= 3 mm;62.5 × 26.0 × 43.0;stl/Buegelkopf_links.stl
+Fussecke_links;1;3D-Druck;PA12 (MJF) oder ASA;68.0 × 62.6 × 56.5;stl/Fussecke_links.stl
+M1_Firstkappe;1;3D-Druck;ASA;24.0 × 24.0 × 46.0;stl/M1_Firstkappe.stl
+M2_Firstkappe;1;3D-Druck;ASA;24.0 × 24.0 × 46.0;stl/M2_Firstkappe.stl
+M1_Endstopfen;1;3D-Druck;ASA oder TPU;4.0 × 20.0 × 20.0;stl/M1_Endstopfen.stl
+M2_Endstopfen;1;3D-Druck;ASA oder TPU;4.0 × 20.0 × 20.0;stl/M2_Endstopfen.stl
+M3_Kapselstutzen;1;3D-Druck;ASA (an die Platte geklebt, 2K-Epoxid);41.0 × 20.0 × 25.5;stl/M3_Kapselstutzen.stl
+M4_Kapselstutzen;1;3D-Druck;ASA (an die Platte geklebt, 2K-Epoxid);41.0 × 20.0 × 25.5;stl/M4_Kapselstutzen.stl
+M3_Endstopfen;1;3D-Druck;ASA oder TPU;3.0 × 17.0 × 17.0;stl/M3_Endstopfen.stl
+M4_Endstopfen;1;3D-Druck;ASA oder TPU;3.0 × 17.0 × 17.0;stl/M4_Endstopfen.stl
+M5_Tropfring;1;3D-Druck;TPU 95A;22.0 × 20.4 × 26.0;stl/M5_Tropfring.stl
+M6_Tropfring;1;3D-Druck;TPU 95A;22.0 × 20.4 × 26.0;stl/M6_Tropfring.stl
+Elektronikwanne;1;3D-Druck;ASA, Muster PA12 (MJF), danach dicht lackieren;240.0 × 200.0 × 43.0;stl/Elektronikwanne.stl
+Wannendeckel;1;3D-Druck;ASA;240.0 × 200.0 × 3.0;stl/Wannendeckel.stl
+Haltedom_1;1;3D-Druck;ASA;12.0 × 12.0 × 19.5;stl/Haltedom_1.stl
+Haltedom_2;1;3D-Druck;ASA;12.0 × 12.0 × 19.5;stl/Haltedom_2.stl
+Haltedom_3;1;3D-Druck;ASA;12.0 × 12.0 × 19.5;stl/Haltedom_3.stl
+Haltedom_4;1;3D-Druck;ASA;12.0 × 12.0 × 19.5;stl/Haltedom_4.stl
+Schildhalter_r1;1;3D-Druck;ASA;83.0 × 18.9 × 17.8;stl/Schildhalter_r1.stl
+Schildhalter_r2;1;3D-Druck;ASA;83.0 × 18.9 × 17.8;stl/Schildhalter_r2.stl
+Schildhalter_l1;1;3D-Druck;ASA;83.0 × 18.9 × 17.8;stl/Schildhalter_l1.stl
+Schildhalter_l2;1;3D-Druck;ASA;83.0 × 18.9 × 17.8;stl/Schildhalter_l2.stl
+Rohreinsatz_Firstkappe;2;3D-Druck;ASA (Serie), Muster: PA12 / ASA;34.0 × 19.8 × 19.8;stl/Rohreinsatz_Firstkappe.stl
+Rohreinsatz_Stutzen;2;3D-Druck;ASA (Serie), Muster: PA12 / ASA;30.0 × 16.8 × 16.8;stl/Rohreinsatz_Stutzen.stl
+Rohreinsatz_Buegel;2;3D-Druck;ASA (Serie), Muster: PA12 / ASA;44.0 × 16.8 × 16.8;stl/Rohreinsatz_Buegel.stl
+Bügelrohr;2;Zuschnitt/Bohren;"Alu-Rundrohr 20 × 1,5 EN AW-6060 T66, Länge 490 mm, Querbohrung D4,5 bei 9 mm vom oberen Ende (quer zur Achse, Stift zum Bügelkopf), 1 Bohrung D10,2 bei 331 mm vom oberen Ende (M5 rechts, M6 links gespiegelt), 40° aus der untersten Rohrlinie nach außen gedreht; Kanten entgraten";;massblaetter.pdf
+Traverse;1;Zuschnitt/Bohren;Alu-Rundrohr 20 × 1,5, Länge 570 mm, 2 Bohrungen D6,5 senkrecht bei ±200 mm von der Mitte (Erdanker);;massblaetter.pdf
+Scharnierachse;1;Zuschnitt/Bohren;Edelstahl-Rundstab D8 h9, 1.4305, Länge 620 mm, beide Enden M4 × 12 Gewinde, Kabelbohrung entfällt im Muster (Kabel M1/M2 außen entlang der Achse im Schrumpfschlauch);;massblaetter.pdf
+Plattenträger;1;Zuschnitt/Bohren;Platte 500 × 500 × 6 mm (Alu-Verbund 6 mm oder PP), 6 Bohrungen D4,5 für die Scharnierlager, 2 Bohrungen D6,5 für die Erdanker, 4 Bohrungen D4,5 für die Haltedome, Durchbruch D12 für die Kabel (DXF);;platte.dxf
+Nordschild;1;Zuschnitt/Bohren;Hohlkammerplatte PP 3 mm, 480 × 165 mm, 4 Bohrungen D4,5 (DXF), optional;;nordschild.dxf
+Spreizband;2;Zuschnitt/Bohren;"Gurtband 15 mm mit Klemmschnalle oder Stahlseil D2 mit Ösen, Abstand der Anlenkpunkte 361 mm (Muster; Serie: Klappband mit Raste, noch zu konstruieren)";;massblaetter.pdf

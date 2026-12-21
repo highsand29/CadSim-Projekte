@@ -6,15 +6,16 @@ umschließen; alle Mikrofone innerhalb des Rahmens, auch die am First; die Solar
 
 Modell: `cad/rahmenknoten.py` → `cad/rahmenknoten.step`, `cad/rahmenknoten_zu.step` (zugeklappt), Teilelisten
 `*_teile.txt`; Ansichten: `cad/rahmen_ansichten.py` → `cad/rahmenknoten_ansichten.png`, Einzelbilder in
-`cad/ansichten_rahmen/`. Das bisherige Modell `cad/klappknoten.py` bleibt unverändert, ebenso die Fertigungsdaten
-in `fertigung/`, die sich noch auf das bisherige Modell beziehen.
+`cad/ansichten_rahmen/`. Das bisherige Modell `cad/klappknoten.py` bleibt unverändert. Fertigungsdaten für das
+Funktionsmuster: `fertigung/` (`cad/fertigung_rahmen.py`, Stand 21.12.2026); die des Klapp-Knotens liegen in
+`fertigung/klappknoten/`.
 
 ## 1. Aufbau
 
 | Baugruppe | Umsetzung |
 |---|---|
 | Rahmen (2 ×, baugleich) | Aluminiumrohr Ø 20 × 1,5 (EN AW-6060), U-förmig gebogen (Biegeradius 40 mm), Schenkel 610 mm ab Firstrohr bis Boden, Breite 544 mm über alles. Querstrebe Ø 20 an der Plattenunterkante, angeschweißt. Der Nordrahmen ist dasselbe Teil, um 180° um die Hochachse gedreht: gleiche Bohrungen, gleiche Kapselplätze, gleiche Laschen. |
-| Scharnier | **Abstandsscharnier (geändert 20.12.2026 für Stapelbarkeit):** Je Rahmen 2 Laschen (Flachstahl 8 mm) am Firstrohr, gegeneinander versetzt (Süd x = +200/−180 mm, Nord gespiegelt), Achse Ø 10 Edelstahl, 430 mm. Die Achse liegt 46 mm senkrecht innen unter den Firstrohren. Zugeklappt liegen die Rahmen dadurch parallel mit 92 mm Rohrachsabstand und schließen die Wanne zwischen sich ein; beide Außenseiten des Pakets sind Rohrrahmen. Aufgeklappt bleibt zwischen den Firstrohren ein Spalt von 45 mm, den die Firstkappe abdeckt. |
+| Scharnier | **Abstandsscharnier (geändert 20.12.2026 für Stapelbarkeit):** Je Rahmen 2 Laschen (Aluminium 8 mm, EN AW-6082, angeschweißt; Stahl lässt sich nicht an das Alu-Rohr schweißen) am Firstrohr, gegeneinander versetzt (Süd x = +200/−180 mm, Nord gespiegelt), Achse Ø 10 Edelstahl, 430 mm. Die Achse liegt 46 mm senkrecht innen unter den Firstrohren. Zugeklappt liegen die Rahmen dadurch parallel mit 92 mm Rohrachsabstand und schließen die Wanne zwischen sich ein; beide Außenseiten des Pakets sind Rohrrahmen. Aufgeklappt bleibt zwischen den Firstrohren ein Spalt von 45 mm, den die Firstkappe abdeckt. |
 | Distanzböcke | Je Rahmen 2 Kunststoff-Klemmböcke 20 × 20 × 41 mm innen an der Querstrebe (x = ±80 mm, baugleich). Zugeklappt steht Bock auf Bock: Das Paket ist unten abgestützt und klappert nicht; die Last eines Stapels geht über Rohre und Böcke, nicht über die Wanne. Aufgestellt ragen sie 25 mm nach innen und unten, mit 30 mm Bodenfreiheit. |
 | Füße | Die Rohrenden sind waagerecht abgeschnitten und tragen eine 3 mm EPDM-Fußkappe. Der Erdanker (Ø 6) steckt senkrecht durch eine Bohrung im Rohrende, 25 mm über dem Boden; sein Kopf liegt auf dem Rohr. Nichts steht seitlich über. Wie bisher 4 Anker, jetzt alle an den Füßen statt 2 an der Traverse und 2 durch die Platte. |
 | Spreizung | 2 Edelstahlseile Ø 4 zwischen den Querstreben (in Seilschellen) halten den Öffnungswinkel von 90°. Unter Last drücken die Rahmen nach außen, das Seil trägt auf Zug. Zum Zuklappen wird das Seil an einer Schelle ausgehängt. |

@@ -31,7 +31,7 @@ from matplotlib.backends.backend_pdf import PdfPages
 from cadquery.occ_impl.exporters.svg import getSVG
 
 D = os.path.dirname(os.path.abspath(__file__))
-OUT = os.path.join(os.path.dirname(D), "fertigung")
+OUT = os.path.join(os.path.dirname(D), "fertigung", "klappknoten")
 for sub in ("stl", "step"):
     os.makedirs(os.path.join(OUT, sub), exist_ok=True)
 V = cq.Vector
