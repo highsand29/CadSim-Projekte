@@ -1,5 +1,5 @@
 """Titelbild des Investoren-Dossiers: Knoten im Vordergrund, Drohne am Himmel mit Schallwellen, weitere Knoten des
-Netzes im Hintergrund mit Peilstrahlen und Funkverbindungen. Illustration (Drohne und Abstände nicht maßstäblich).
+Netzes mit Peillinien, Bäume, Büsche und Industriegebäude im Hintergrund. Illustration (Drohne und Abstände nicht maßstäblich).
 Mikrofone des Vordergrundknotens hervorgehoben; Ringe am Boden zeigen, wie die Schallwellen über die Knoten laufen.
 Aufruf (CadQuery-Umgebung): python titelbild.py [--klein]  ->  bilder/r_titel.png"""
 import os
@@ -28,6 +28,69 @@ def gestrichelt(a, b, n=40, anteil=0.55):
     t = np.linspace(0, 1, n + 1)
     return [pv.Line(a + (b - a) * t[i], a + (b - a) * (t[i] + (t[i + 1] - t[i]) * anteil)) for i in range(n)]
 
+
+def landschaft(p):
+    """Bäume, Büsche und Industriegebäude (Illustration, feste Zufallsfolge)."""
+    rng = np.random.default_rng(7)
+    om = dict(smooth_shading=True, ambient=0.35, diffuse=0.7, specular=0.05)
+
+    def baum(x, y, h, laub=True):
+        p.add_mesh(pv.Cylinder(center=(x, y, 0.3 * h), direction=(0, 0, 1), radius=0.035 * h, height=0.6 * h),
+                   color="#6b5440", **om)
+        if laub:
+            for _ in range(3):
+                c = np.array([x, y, 0.72 * h]) + rng.normal(0, 0.09 * h, 3)
+                p.add_mesh(pv.Sphere(radius=rng.uniform(0.22, 0.3) * h, center=c), color=rng.choice(
+                    ["#4f7a3a", "#5c8a43", "#47703a"]), **om)
+        else:
+            p.add_mesh(pv.Cone(center=(x, y, 0.62 * h), direction=(0, 0, 1), height=0.85 * h, radius=0.22 * h,
+                               resolution=40), color="#3e6235", **om)
+
+    def busch(x, y, r):
+        for _ in range(4):
+            c = np.array([x, y, 0.45 * r]) + rng.normal(0, [0.5 * r, 0.5 * r, 0.12 * r])
+            p.add_mesh(pv.Sphere(radius=rng.uniform(0.5, 0.75) * r, center=c), color=rng.choice(
+                ["#5f8f45", "#6b9a4c", "#557f3f"]), **om)
+
+    def halle(x, y, b, t, h, wand="#d4d7dc", dach="#8d949c", shed=False):
+        p.add_mesh(pv.Box(bounds=(x - b / 2, x + b / 2, y - t / 2, y + t / 2, 0, h)), color=wand, **om)
+        for z in (0.35 * h, 0.7 * h):           # Fensterbänder
+            p.add_mesh(pv.Box(bounds=(x - 0.45 * b, x + 0.45 * b, y - t / 2 - 15, y - t / 2, z, z + 0.1 * h)),
+                       color="#6f8297", **om)
+        if shed:                                # Sheddach
+            n = 5
+            for i in range(n):
+                x0 = x - b / 2 + i * b / n
+                pts = np.array([[x0, y - t / 2, h], [x0 + b / n, y - t / 2, h], [x0 + b / n, y - t / 2, h + 0.25 * h]])
+                prof = pv.PolyData(pts, faces=[3, 0, 1, 2]).extrude((0, t, 0), capping=True)
+                p.add_mesh(prof, color=dach, **om)
+        else:
+            p.add_mesh(pv.Box(bounds=(x - b / 2 - 80, x + b / 2 + 80, y - t / 2 - 80, y + t / 2 + 80, h, h + 0.05 * h)),
+                       color=dach, **om)
+
+    # Industriegebiet am Horizont
+    halle(-42000, 80000, 22000, 12000, 4200, shed=True)
+    halle(-16000, 86000, 16000, 10000, 5200)
+    halle(12000, 82000, 26000, 12000, 3800, wand="#c9cfd6", shed=True)
+    halle(42000, 90000, 20000, 12000, 5800, wand="#d9d3c8")
+    for x in (27000, 30200):                    # Silos
+        p.add_mesh(pv.Cylinder(center=(x, 78000, 3600), direction=(0, 0, 1), radius=1400, height=7200,
+                               resolution=60), color="#c3c8ce", **om)
+        p.add_mesh(pv.Cone(center=(x, 78000, 7600), direction=(0, 0, 1), height=800, radius=1400, resolution=60),
+                   color="#9aa1a9", **om)
+    p.add_mesh(pv.Cylinder(center=(-3000, 92000, 6000), direction=(0, 0, 1), radius=450, height=12000,
+                           resolution=40), color="#a5594a", **om)        # Schornstein
+    # lockere Baumreihe vor dem Industriegebiet und einzelne Bäume
+    for x in np.arange(-60000, 70000, 3200):
+        if rng.random() < 0.55:
+            baum(x + rng.uniform(-800, 800), 60000 + rng.uniform(-3000, 3000), rng.uniform(2600, 3800),
+                 laub=rng.random() < 0.7)
+    for x, y, h in ((-16000, 22000, 2600), (-19000, 27000, 3000), (26000, 26000, 2800), (30000, 32000, 3200),
+                    (-8000, 38000, 2400)):
+        baum(x, y, h)
+    for x, y, r in ((-4200, 6000, 380), (-11000, 12000, 520), (16000, 6000, 420),
+                    (21000, 17000, 500), (3500, 26000, 500)):
+        busch(x, y, r)
 
 def knoten(p, dreh, s=1.0):
     out = []
@@ -69,32 +132,15 @@ def main():
     p.add_mesh(pv.Plane(center=(0, 30000, -0.5), direction=(0, 0, 1), i_size=200000, j_size=200000),
                color="#7d9a64", ambient=0.45, diffuse=0.6)
 
-    # Netz: Knoten auf einem Dreiecksraster (Abstand im Bild verkürzt), Vordergrundknoten bei (0, 0)
-    A = 9000.0
-    orte = []
-    for j in range(0, 6):
-        for i in range(-4, 5):
-            x = i * A + (j % 2) * A / 2
-            y = j * A * np.sqrt(3) / 2
-            if (x, y) != (0.0, 0.0) and -14000 < x - 0.35 * y < 30000:
-                orte.append((x, y))
-    orte = [(0.0, 0.0)] + orte
-    rng = np.random.default_rng(3)
+    # Drei Detektoren: Vordergrundknoten bei (0, 0) und zwei weitere (Abstände im Bild verkürzt)
+    orte = [(0.0, 0.0), (1000.0, 13500.0), (11500.0, 8500.0)]
     for k, (x, y) in enumerate(orte):
-        if k == 0:
-            netze = kn
-        else:
-            netze = knoten((x, y, 0), float(rng.uniform(-25, 25)))
+        netze = kn if k == 0 else knoten((x, y, 0), (-15.0, 20.0)[k - 1])
         for n, m in netze:
             p.add_mesh(m, color=R.farbe(n), smooth_shading=True, specular=0.35 if "Solarmodul" in n else 0.2,
                        specular_power=30, ambient=0.18, diffuse=0.85)
-        # Erfassungsbereich je Knoten als schwacher Kreis am Boden
-        p.add_mesh(pv.Polygon(center=(x, y, 3), radius=0.55 * A, n_sides=120, fill=False),
-                   color="#2f78c4", opacity=0.22, line_width=2, ambient=1.0, diffuse=0.0)
-    for k, (x, y) in enumerate(orte):        # Funkverbindungen zwischen Nachbarn (Netz andeuten)
-        for (x2, y2) in orte[k + 1:]:
-            if abs(np.hypot(x - x2, y - y2) - A) < 10:
-                p.add_mesh(pv.Line((x, y, 40), (x2, y2, 40)), color="#2f78c4", opacity=0.45, line_width=2)
+
+    landschaft(p)
 
     # Drohne
     DR = np.array([4500.0, 8500.0, 5200.0])
