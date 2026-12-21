@@ -74,10 +74,10 @@ fig.savefig(os.path.join(OUT, "a_netz.png"), dpi=220)
 plt.close(fig)
 
 # 3) Herstellkosten je Knoten bei 5000 Stück (KOSTEN.md Abschnitt 3, Mittelwerte der Spannen)
-k = [("Mikrofone (6 ×)", 8), ("Platte und Wanne (Spritzguss)", 7), ("Solarmodul 5–10 Wp", 6.5), ("Akku mit Heizfolie", 6),
-     ("Prozessor", 4), ("Funk LoRa", 4), ("Bestückung", 4), ("Stützen und Scharniere", 3.5), ("Leiterplatte", 3),
-     ("Energie (MPPT, Regler)", 2.5), ("Remote-ID-Empfänger", 2), ("Akustik (Membranen, Piezo)", 2),
-     ("Endprüfung", 2), ("Lage-Sensor", 1.5), ("Verpackung", 1.5)]
+k = [("Mikrofone (6 ×)", 8), ("Platte und Wanne (Spritzguss)", 8.5), ("Solarmodul 32 Wp (Platte voll)", 20),
+     ("Akku 3 × LiFePO4 26650 + Heizfolie", 9), ("Prozessor (PSoC Edge)", 9), ("Funk LoRa", 4), ("Bestückung", 4),
+     ("Rahmen, Gitter, Achse", 12), ("Leiterplatte", 3), ("Energie (MPPT, Regler)", 5.5), ("Remote-ID-Empfänger", 2),
+     ("Akustik (Membranen, Piezo)", 2), ("Endprüfung", 2), ("Lage-Sensor", 1.5), ("Verpackung", 1.5)]
 k = sorted(k, key=lambda x: x[1])
 fig, ax = plt.subplots(figsize=(7.5, 4.6))
 y = np.arange(len(k))
@@ -86,9 +86,9 @@ for yi, (_, v) in zip(y, k):
     ax.text(v + 0.12, yi, f"{v:g} €".replace(".", ","), va="center", fontsize=8.5)
 ax.set_yticks(y, [n for n, _ in k]); ax.tick_params(axis="y", length=0)
 ax.set_xlabel("€ je Knoten")
-ax.set_xlim(0, 10)
+ax.set_xlim(0, 23)
 stil(ax)
-fig.text(0.01, 0.01, "Schätzung bei 5000 Stück: Summe ca. 58 €, mit Reserve 65–80 €; mit dem Prozessor PSoC Edge (ELEKTRONIK.md) 70–90 €.",
+fig.text(0.01, 0.01, "Standardknoten, Schätzung bei 5000 Stück: Summe ca. 92 €, mit Reserve 100–115 €. Wald-Variante (6 Zellen, GNSS) +15–20 €.",
          fontsize=7.5, color=TXT2)
 fig.tight_layout(rect=(0, 0.04, 1, 1))
 fig.savefig(os.path.join(OUT, "a_kosten.png"), dpi=220)

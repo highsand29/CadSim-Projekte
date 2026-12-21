@@ -20,9 +20,10 @@ in `fertigung/`, die sich noch auf das bisherige Modell beziehen.
 | Spreizung | 2 Edelstahlseile Ø 4 zwischen den Querstreben (in Seilschellen) halten den Öffnungswinkel von 90°. Unter Last drücken die Rahmen nach außen, das Seil trägt auf Zug. Zum Zuklappen wird das Seil an einer Schelle ausgehängt. |
 | Platte | 500 × 500 × 6 (ASA, real verrippt) im Südrahmen, 2 mm Luft zu den Schenkeln, Ecken am First an den Biegeradius angepasst. Befestigung: 4 Klemmstücke zwischen Plattenkante und Schenkel mit Blindnieten. Die Oberseite liegt 3 mm unter der Rohrmitte. |
 | Schutzgitter | Edelstahldraht Ø 2 mm, Masche 50 mm, Kreuzungen und Enden verschweißt, in der Rahmenebene 3 mm über dem Modulglas. Oberkante 3 mm unter der Rohroberkante: Das Gitter liegt ganz innerhalb der Rohrhülle. |
-| Elektronikwanne | Unverändert (hinterlüftet, 20 mm Spalt, Auslegung nach `THERMIK.md`), an derselben Stelle unter der Platte. Zugeklappt liegt sie zwischen den beiden Rahmen (3 mm Luft zum Nordrahmen). |
+| Solarmodul | **Seit 21.12.2026 über die ganze Platte:** Glas-Glas 470 × 440 mm, ca. 32 Wp (`PUFFER.md`). |
+| Elektronikwanne | Hinterlüftet, 20 mm Spalt (`THERMIK.md`); **seit 21.12.2026 340 × 220 × 45 mm** mit Platine 220 × 90 mm und 3 oder 6 LiFePO4-26650-Zellen neben der Platine (`PUFFER.md`). Zugeklappt liegt sie zwischen den beiden Rahmen (3 mm Luft zum Nordrahmen). |
 | Regenschutz | Die bisherige Regenblende oben am Bügel würde beim Zuklappen gegen die Wanne stoßen. Ersatz: eine **Regenhaube** (Blechwinkel 1,5 mm, 30 mm tiefer als im ersten Entwurf, siehe Abschnitt 5) vor dem oberen Ende des Lüftungsspalts an der Platte. Die warme Luft tritt seitlich aus. |
-| Firstkappe und Antenne | Blechstreifen 430 × 89 × 1,5 mm über dem Spalt zwischen den Firstrohren, mit einem Steg auf die Achsmitte gesteckt; trägt die LoRa-Antenne. Kappe und Antenne sind die einzigen Teile über dem Rahmen und werden zum Transport zusammen abgenommen. |
+| Firstkappe und Antenne | Blechstreifen 430 × 89 × 1,5 mm über dem Spalt zwischen den Firstrohren, mit einem Steg auf die Achsmitte gesteckt; trägt die LoRa-Antenne und optional die GNSS-Patchantenne (`GNSS.md`). Kappe und Antenne sind die einzigen Teile über dem Rahmen und werden zum Transport zusammen abgenommen. |
 
 **Maße und Masse**
 
@@ -32,7 +33,7 @@ in `fertigung/`, die sich noch auf das bisherige Modell beziehen.
 | Zugeklappt (ohne Antenne und Firstkappe) | **65 × 54 × 11,2 cm, stapelbar** | 71 × 54 × 10,5 cm |
 | Rahmen/Bügel | 2 × 0,53 kg Alu + Achse Ø10 0,27 kg | 0,48 kg Alu + Achse 0,25 kg |
 | Gitter | 0,25 kg | – |
-| Gesamt (Schätzung) | ca. 3,7–4,4 kg (Abstandsscharnier, Achse Ø10, Distanzböcke, Firstkappe) | ca. 2,8–3,3 kg |
+| Gesamt (Schätzung) | ca. 3,7–4,4 kg mit 10-Wp-Modul; mit vollem Modul und 3–6 Zellen ca. 5–6 kg | ca. 2,8–3,3 kg |
 
 Aufgestellt braucht der Rahmen-Knoten mehr Grundfläche und steht höher: Die Schenkel reichen bis zum Boden, und
 die Plattenunterkante liegt etwa 6 cm über dem Boden statt darauf (gut gegen Schnee, Gras und Spritzwasser). Zugeklappt ist er
@@ -128,7 +129,11 @@ Der Lüftungsspalt bleibt mit Haube trocken außer bei Regen aus NW unter 60° (
 Benetzung trifft die dichte Wannenaußenseite: Regen steiler als 45° erreicht den 45° geneigten Wannenboden.
 Der Klapp-Knoten mit Regenblende war bei N45/N60 fast trocken; dafür war er nicht so kompakt.
 
-**Thermik** (`fem/thermik/rechnen_rahmen.sh` → `ergebnisse/thermik_rahmen.md`, 8 gültige Läufe, Halbmodell):
+**Thermik mit vollem Modul und großer Wanne** (`fem/thermik/rechnen_gross.sh` → `ergebnisse/thermik_gross.md`,
+Bild `ergebnisse/thermik_rahmen.png`, 9 gültige Läufe): Akku Sommer 39,0 °C, mit Luftstau 40,5 °C; Winter mit 1–2 W
+Heizung +3,8/+5,8 °C. Damit gleich wie vorher.
+
+**Thermik, erster Stand mit 10-Wp-Modul** (`fem/thermik/rechnen_rahmen.sh` → `ergebnisse/thermik_rahmen.md`, 8 gültige Läufe, Halbmodell):
 - Sommer (35 °C, 1000 W/m²): Akku 38,4 °C ohne, 39,0 °C mit Regenhaube, 40,4 °C bei angenommenem Luftstau.
   Klapp-Knoten mit Nordschild: 42,9 °C. Das Gitter kühlt das Modul um 2,5 K, den Akku nicht messbar.
 - Winter (−5 °C): wie Klapp-Knoten ohne Schild; 1 W Heizung hebt den Akku auf etwa +5,7 °C.
@@ -139,7 +144,7 @@ Der Klapp-Knoten mit Regenblende war bei N45/N60 fast trocken; dafür war er nic
 - Annahmen: Böengeschwindigkeitsdruck q_p = 0,65 kN/m² (Binnenland, ca. 32 m/s Böe), Kraftbeiwert Platte 1,2,
   Rohrwiderstand zusätzlich; Gelenk am First starr; Spreizseil nicht als Bauteil modelliert (die Spreizkraft folgt
   aus den Fußreaktionen); Füße gelenkig in x/y/z gehalten (Anker).
-- Abheben nur bei Wind von Norden: 36 N Zug je Nordanker (Küste, q_p 0,95 kN/m²: ca. 53 N). Ein 30-cm-Erdanker
+- Abheben nur bei Wind von Norden: 34 N Zug je Nordanker (mit vollem Modul; vorher 36 N) (Küste, q_p 0,95 kN/m²: ca. 53 N). Ein 30-cm-Erdanker
   hält in normalem Boden ein Mehrfaches (Schätzung, am Muster prüfen); Anker trotzdem Pflicht.
 - Spreizkraft im Seil nur 4–16 N.
 - Spannungen (Abstandsscharnier, Achse Ø10): Rahmen ≤ 27 MPa (Al 6060-T66 Rp0,2 150 MPa), Laschen ≤ 30 MPa,

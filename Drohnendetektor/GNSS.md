@@ -24,11 +24,9 @@ Stand 2026-12-20. Rechnung: `sim/gnss.py` → `ergebnisse/gnss.md`. Bisher war G
 | Kleinteile | Lastschalter, Backup-Versorgung aus dem Akku, ESD-Schutz, Stecker | ca. 0,5–1 € |
 | **Summe** | | **ca. 5–12 €** |
 
-Mechanik: Die Patchantenne sitzt unter einem Kunststoffdeckel auf dem freien unteren Streifen der Platte
-(unter dem Modul, unter dem Gitter), Kabel durch die Platte in die Wanne. Durch die 45°-Neigung nach Süden sieht sie
-nur etwa den halben Himmel; das verlängert die Zeit bis zur ersten Position und verschlechtert die Genauigkeit
-etwas (wenige Meter), für die Zwecke unten reicht es. Am Muster prüfen. Alternative: in der Firstkappe neben der
-LoRa-Antenne (freie Sicht, aber Steckverbindung, weil die Kappe zum Transport abgenommen wird).
+Mechanik: Seit das Solarmodul die ganze Platte belegt (`PUFFER.md`), sitzt die Patchantenne in der Firstkappe neben
+der LoRa-Antenne (im CAD als `GNSS_Patch`). Dort sieht sie fast den ganzen Himmel. Nachteil: eine Steckverbindung, weil
+die Kappe zum Transport abgenommen wird. Am Muster prüfen.
 
 ## Leistung
 

@@ -4,5 +4,5 @@ Projizierte beregnete Fläche der Wanneneinheit (Wanne, Dichtung, Deckel, Folie,
 
 | Variante | N 30° | N 45° | N 60° | NW 45° | NW 60° | W 45° | W 60° | O 60° |
 |---|---|---|---|---|---|---|---|---|
-| ohne Regenhaube | 0 cm², Spalt 0 | 52 cm² (100 %), Spalt 0 | 227 cm² (100 %), Spalt 5 | 21 cm² (100 %), Spalt 0 | 143 cm² (100 %), Spalt 7 | 0 cm², Spalt 0 | 15 cm² (100 %), Spalt 0 | 15 cm² (100 %), Spalt 0 |
-| Regenhaube (Modell, vertieft) | 0 cm², Spalt 0 | 0 cm² (0 %), Spalt 0 | 113 cm² (50 %), Spalt 0 | 21 cm² (100 %), Spalt 0 | 74 cm² (52 %), Spalt 7 | 0 cm², Spalt 0 | 15 cm² (98 %), Spalt 0 | 15 cm² (98 %), Spalt 0 |
+| ohne Regenhaube | 0 cm², Spalt 0 | 71 cm² (100 %), Spalt 0 | 340 cm² (100 %), Spalt 7 | 50 cm² (100 %), Spalt 2 | 204 cm² (100 %), Spalt 12 | 1 cm² (100 %), Spalt 0 | 59 cm² (100 %), Spalt 0 | 59 cm² (100 %), Spalt 0 |
+| Regenhaube (Modell, vertieft) | 0 cm², Spalt 0 | 0 cm² (0 %), Spalt 0 | 179 cm² (53 %), Spalt 0 | 44 cm² (87 %), Spalt 2 | 108 cm² (53 %), Spalt 9 | 1 cm² (65 %), Spalt 0 | 57 cm² (95 %), Spalt 0 | 57 cm² (95 %), Spalt 0 |

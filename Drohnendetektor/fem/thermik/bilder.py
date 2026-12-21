@@ -92,5 +92,56 @@ def main():
     fig.savefig(OUT / "thermik_wanne.png", dpi=130)
 
 
-if __name__ == "__main__":
+if __name__ == "__main__" and "--rahmen" not in sys.argv:
     main()
+
+
+def rahmen():
+    """Rahmen-Knoten mit voller Platte und grosser Wanne (rechnen_gross.sh): Schnitt und Akkutemperaturen."""
+    fig = plt.figure(figsize=(12, 8.2))
+    gs = fig.add_gridspec(2, 2, height_ratios=[1, 1.15])
+    ax = fig.add_subplot(gs[0, :])
+    y, z, T = feld("G6_sommer_stau")
+    tri = mtri.Triangulation(y, z)
+    e = np.max(np.stack([np.hypot(y[tri.triangles[:, i]] - y[tri.triangles[:, j]],
+                                  z[tri.triangles[:, i]] - z[tri.triangles[:, j]])
+                         for i, j in ((0, 1), (1, 2), (2, 0))]), axis=0)
+    tri.set_mask(e > 12)
+    c = ax.tricontourf(tri, T, levels=np.arange(34, 68, 2), cmap="inferno")
+    ax.set_aspect("equal")
+    ax.set_xlim(-505, 5)
+    ax.set_title("Sommer, Lüftung gestaut: Schnitt durch Modul, Luftspalt und Wanne (6 Zellen)", fontsize=10)
+    ax.set_xlabel("y plattenlokal [mm] (0 = First, -500 = Unterkante)")
+    ax.set_ylabel("z [mm]")
+    fig.colorbar(c, ax=ax, label="T [°C]", shrink=0.8)
+
+    def balken(ax, tags, grenze, gtext, titel, ylim, farbe):
+        for i, (tag, lab) in enumerate(tags):
+            zz = zeile(tag)
+            lo = ylim[0]
+            ax.bar(i, zz["Akku_mean"] - lo, bottom=lo, width=0.6, color=farbe)
+            ax.plot([i, i], [zz["Akku_min"], zz["Akku_max"]], color="k", lw=1)
+            ax.text(i, zz["Akku_max"] + 0.4, f"{zz['Akku_mean']:.1f} °C".replace(".", ","), ha="center", fontsize=8)
+        ax.axhline(grenze, color="#555", ls="--", lw=1)
+        ax.text(0.5, grenze + 0.3, gtext, ha="center", fontsize=8, color="#555")
+        ax.set_xticks(range(len(tags)), [t[1] for t in tags], fontsize=8)
+        ax.set_ylim(*ylim)
+        ax.set_title(titel, fontsize=10)
+        ax.set_ylabel("Akku [°C] (Mittel, Strich = min..max)")
+        for s in ("top", "right"):
+            ax.spines[s].set_visible(False)
+
+    balken(fig.add_subplot(gs[1, 0]),
+           [("G3_sommer", "3 Zellen"), ("G3_sommer_stau", "3 Zellen,\nLüftung gestaut"),
+            ("G6_sommer", "6 Zellen"), ("G6_sommer_stau", "6 Zellen,\nLüftung gestaut")],
+           45, "Ladegrenze 45 °C", "Sommer: 35 °C Luft, 1000 W/m² auf Modulebene", (30, 48), "#c0392b")
+    balken(fig.add_subplot(gs[1, 1]),
+           [("G3_winter_trueb", "3 Zellen,\nohne Heizung"), ("G3_winter_heiz", "3 Zellen,\n1 W Heizung"),
+            ("G6_winter_trueb", "6 Zellen,\nohne Heizung"), ("G6_winter_heiz", "6 Zellen,\n2 W Heizung")],
+           0, "Ladegrenze 0 °C", "Winter: −5 °C Luft, trüb", (-8, 10), "#2e86c1")
+    fig.tight_layout()
+    fig.savefig(OUT / "thermik_rahmen.png", dpi=130)
+
+
+if __name__ == "__main__" and "--rahmen" in sys.argv:
+    rahmen()
