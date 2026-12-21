@@ -66,7 +66,7 @@ Ergebnis `ergebnisse/rahmen_vergleich.md`):
 | Bauform | größter Mikrofonabstand | σ Azimut | σ Elevation | schlechtester Doppelausfall (Az / El) |
 |---|---|---|---|---|
 | Klapp-Knoten (bisher) | 73 cm | 0,060° | 0,080° | 0,134° / 0,141° |
-| Rahmen-Knoten | 85 cm | 0,050° | 0,070° | 0,119° / 0,130° |
+| Rahmen-Knoten | 86 cm | 0,050° | 0,069° | 0,118° / 0,130° |
 
 Die neue Anordnung ist etwas genauer, weil die unteren Mikrofone von Süd- und Nordrahmen weiter auseinanderliegen.
 Die Firmware braucht die neuen Mikrofonkoordinaten (Ausgabe von `rahmenknoten.py`).
