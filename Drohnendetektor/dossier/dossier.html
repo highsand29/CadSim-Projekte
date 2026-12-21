@@ -207,6 +207,39 @@ weder teuer noch extrem genau sein – er muss <b>empfindlich, robust und billig
 <!-- ============================================================ Technologie -->
 <div class="seite">
 <h2>4. Technologie im Detail</h2>
+<h3>Wo die Mikrofone sitzen</h3>
+<div class="zwei">
+<div><figure><img src="bilder/r_mikrofone.png"><figcaption>Die sechs Mikrofone im Rahmen (Modul und Platte durchscheinend). Außen ist je nur ein Sinterstopfen Ø 10 mm zu sehen.</figcaption></figure></div>
+<div>
+<table>
+<tr><th>Mikrofon</th><th>Lage</th><th>Höhe</th></tr>
+<tr><td>M1</td><td>Südrahmen, Ostschenkel oben</td><td class="z">37 cm</td></tr>
+<tr><td>M2</td><td>Nordrahmen, Westschenkel oben</td><td class="z">37 cm</td></tr>
+<tr><td>M3 / M4</td><td>Südrahmen, Ost- / Westschenkel unten</td><td class="z">12 cm</td></tr>
+<tr><td>M5 / M6</td><td>Nordrahmen, Ost- / Westschenkel unten</td><td class="z">12 cm</td></tr>
+</table>
+<p>Die vier unteren Mikrofone spannen ein Rechteck von 53 × 68 cm auf, das gibt die Auflösung in der Richtung.
+Die zwei oberen liegen 25 cm höher und diagonal gegenüber: Sie liefern den Höhenwinkel und machen die Peilung
+eindeutig. Fällt ein Mikrofon durch Schnee oder Laub aus, bleiben immer Paare in alle Richtungen übrig.</p>
+</div>
+</div>
+<figure><img src="bilder/a_mikrofone.png"></figure>
+</div>
+
+<div class="seite">
+<h3>So peilt ein Knoten</h3>
+<figure><img src="bilder/a_peilung.png" style="width:92%"><figcaption>Simulation mit dem Peilverfahren des Knotens: Drohnengeräusch aus Richtung 60° (Ostnordost), 25° über dem Horizont, Signal 6 dB über dem Rauschen, 1 s Messzeit.</figcaption></figure>
+<ol style="padding-left:4.5mm">
+<li><b>Laufzeitunterschied:</b> Der Schall erreicht die Mikrofone nacheinander. Der Umweg zwischen zwei Mikrofonen hängt nur von der Richtung ab; über 86 cm sind es höchstens 2,5 ms.</li>
+<li><b>Gleiches Geräusch, versetzt:</b> Das Rotorgeräusch ist ein Rauschen ohne klaren Anfang. Jedes Mikrofon hört dasselbe Rauschen, nur um Bruchteile einer Millisekunde verschoben.</li>
+<li><b>Versatz messen:</b> Der Knoten vergleicht je zwei Mikrofone und sucht den Versatz, bei dem die Signale am besten übereinstimmen (Kreuzkorrelation, GCC-PHAT). Das ergibt einen scharfen Gipfel, auch wenn das Signal kaum über dem Rauschen liegt.</li>
+<li><b>Richtung finden:</b> Aus 6 Mikrofonen entstehen 15 Paare. Der Knoten probiert alle Richtungen durch und addiert, wie gut die gemessenen Versätze dazu passen (SRP-PHAT). Die hellste Stelle der Karte ist die Richtung: hier 59,9° und 25,0° statt 60° und 25°. Ein Spiegelbild bleibt deutlich schwächer, weil die oberen Mikrofone höher sitzen.</li>
+<li><b>Orten im Netz:</b> Jeder Knoten funkt nur seine Richtung. Der Server schneidet die Peilstrahlen mehrerer Knoten und erhält die Position und Flughöhe der Drohne.</li>
+</ol>
+<p>Die gesamte Rechnung läuft im Knoten auf dem Infineon PSoC Edge, alle 0,5–1 s entsteht ein neues Peilergebnis.</p>
+</div>
+
+<div class="seite">
 <h3>Mikrofonkapsel: Akustik und Schutz in einem</h3>
 <figure><img src="../cad/rohrkapsel.png" style="width:72%"><figcaption>Rohrkapsel im Rahmenrohr: Nur ein Stopfen aus rußstabilisiertem Sinter-Polyethylen (Ø 10 mm) schaut heraus. Dahinter
 sitzen eine wasserdichte ePTFE-Membran und das vergossene MEMS-Mikrofon. Der Stopfen ist von außen tauschbar.</figcaption></figure>
