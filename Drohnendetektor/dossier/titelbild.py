@@ -1,5 +1,6 @@
 """Titelbild des Investoren-Dossiers: Knoten im Vordergrund, Drohne am Himmel mit Schallwellen, weitere Knoten des
 Netzes im Hintergrund mit Peilstrahlen und Funkverbindungen. Illustration (Drohne und Abstände nicht maßstäblich).
+Mikrofone des Vordergrundknotens hervorgehoben; Ringe am Boden zeigen, wie die Schallwellen über die Knoten laufen.
 Aufruf (CadQuery-Umgebung): python titelbild.py [--klein]  ->  bilder/r_titel.png"""
 import os
 import sys
@@ -15,6 +16,17 @@ KLEIN = "--klein" in sys.argv_
 SIZE = (1200, 1000) if KLEIN else (2480, 2066)
 
 kn = [(n, m) for n, m in R.lade("rahmenknoten") if any(k in n for k in R.SICHTBAR)]
+
+
+MIC = np.array([(264.6, -91.6, 370.2), (-264.6, 91.6, 370.2), (264.6, -338.7, 123.0),
+                (-264.6, -338.7, 123.0), (264.6, 338.7, 123.0), (-264.6, 338.7, 123.0)])   # wie peilung_skizze.py
+MIC_FARBE = "#ff8a2a"
+
+
+def gestrichelt(a, b, n=40, anteil=0.55):
+    """Gestrichelte Linie von a nach b als Liste kurzer Linien."""
+    t = np.linspace(0, 1, n + 1)
+    return [pv.Line(a + (b - a) * t[i], a + (b - a) * (t[i] + (t[i + 1] - t[i]) * anteil)) for i in range(n)]
 
 
 def knoten(p, dreh, s=1.0):
@@ -100,16 +112,32 @@ def main():
                          radius=rad * np.sin(np.radians(40)), n_sides=160, fill=False)
         p.add_mesh(rim, color="#ffc46b", opacity=0.7 - 0.11 * k, line_width=3, ambient=1.0, diffuse=0.0)
 
-    # Peilstrahlen der nächsten Knoten zur Drohne (Kreuzpeilung)
+    # Peilrichtungen: nur feine, gestrichelte Linien (Richtung, kein Strahl)
     d = sorted(orte, key=lambda o: np.hypot(o[0] - DR[0], o[1] - DR[1]))[:3]
     for o in [(0.0, 0.0)] + [q for q in d if q != (0.0, 0.0)][:2]:
-        a = np.array([o[0], o[1], 565.0])
-        p.add_mesh(pv.Line(a, DR).tube(radius=14), color="#ff8a2a", opacity=0.9, ambient=1.0, diffuse=0.0)
-        p.add_mesh(pv.Line(a, DR).tube(radius=28), color="#ff9a3c", opacity=0.15, ambient=1.0, diffuse=0.0)
-    p.add_mesh(pv.Sphere(radius=520, center=DR), color="#ffd28a", opacity=0.07, ambient=1.0, diffuse=0.0)
+        a = np.array([o[0], o[1], 300.0])
+        for seg in gestrichelt(a, DR, n=60 if o == (0.0, 0.0) else 45):
+            p.add_mesh(seg, color="#ffd9a8", opacity=0.45, line_width=2, ambient=1.0, diffuse=0.0)
+
+    # Wellenfronten am Boden: wo die Schallkugeln den Boden schneiden, laufen Ringe über die Knoten hinweg
+    for k, rad in enumerate(np.arange(6000.0, 15000.0, 1200.0)):
+        rb = np.sqrt(rad ** 2 - DR[2] ** 2)
+        op = 0.8 * np.exp(-k / 5.0)
+        p.add_mesh(pv.Polygon(center=(DR[0], DR[1], 8), radius=rb, n_sides=400, fill=False), color="#ffb347",
+                   opacity=op, line_width=4, ambient=1.0, diffuse=0.0)
+
+    # Mikrofone des Vordergrundknotens: gleiche Farbe, Kern + Lichthof + Empfangsringe zur Kamera hin
+    pos_kam = np.array([-1700.0, -2500.0, 520.0])
+    for m in MIC:
+        p.add_mesh(pv.Sphere(radius=26, center=m), color=MIC_FARBE, ambient=0.9, diffuse=0.3, specular=0.3)
+        p.add_mesh(pv.Sphere(radius=55, center=m), color=MIC_FARBE, opacity=0.35, ambient=1.0, diffuse=0.0)
+        nrm = pos_kam - m
+        for rr, op in ((80, 0.7), (110, 0.35)):
+            p.add_mesh(pv.Polygon(center=m, radius=rr, normal=nrm, n_sides=80, fill=False), color=MIC_FARBE,
+                       opacity=op, line_width=3, ambient=1.0, diffuse=0.0)
 
     ziel = np.array([2600.0, 5200.0, 2300.0])
-    pos = np.array([-1700.0, -2500.0, 520.0])
+    pos = pos_kam
     p.camera_position = [tuple(pos), tuple(ziel), (0, 0, 1)]
     p.camera.view_angle = 50
     p.enable_depth_peeling(number_of_peels=8)
