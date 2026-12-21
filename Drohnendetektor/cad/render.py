@@ -11,7 +11,7 @@ D = os.path.dirname(os.path.abspath(__file__))
 FARBE = [("Solarmodul", "#1f3b73"), ("Plattentraeger", "#c9c9c9"), ("Stuetzbuegel", "#9aa4ad"), ("Scharnierachse", "#555555"),
          ("Spreizband", "#777777"), ("Erdanker", "#555555"), ("Antenne", "#e0a000"), ("Mikrofon", "#d62728"),
          ("Sinterstopfen", "#1a1a1a"), ("Membran", "#00bcd4"), ("Tropfring", "#333333"), ("O_Ring", "#000000"),
-         ("Rohreinsatz", "#ff9896"), ("Verguss", "#ff9896"), ("Firstkappe", "#e6a0a0"), ("Distanzbock", "#2b2b2b"), ("Kapselstutzen", "#e6a0a0"),
+         ("Rohreinsatz", "#ff9896"), ("Verguss", "#ff9896"), ("Firstkappe", "#e6a0a0"), ("Distanzbock", "#2b2b2b"), ("GNSS", "#d4af37"), ("Kapselstutzen", "#e6a0a0"),
          ("Endstopfen", "#e6a0a0"),
          ("Nordschild", "#9467bd"), ("Schildhalter", "#7f6aa0"), ("Wannendichtung", "#000000"),
          ("Druckausgleich", "#00bcd4"), ("Elektronikwanne", "#2ca02c"), ("Wannendeckel", "#5fbf5f"),

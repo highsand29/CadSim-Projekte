@@ -1,4 +1,5 @@
 """Groesseres Solarmodul und groesserer Akku fuer Winter- und Waldstandorte (Rahmen-Knoten).
+Zellen LiFePO4 26650 (ca. 3,3 Ah, 10,5 Wh): passen liegend in die 45 mm hohe Wanne (32700 nicht).
 Stuendliche Bilanz mit PVGIS-Daten 2015-2020 (wie energiebilanz.py): Ertrag = Wp * G(i)/1000 * PR (0,75) * Lichtanteil.
 Plattenneigung 45 Grad -> PVGIS 50 Grad (naechste vorhandene Reihe), Sued (Aspekt 0) bzw. Nord (Aspekt 180).
 Wald: Lichtanteil unter dem Kronendach je Halbjahr (Mai-Okt / Nov-Apr), grobe Literaturwerte (WALD.md).
@@ -41,10 +42,11 @@ STANDORTE = [("Freiland", (1.0, 1.0)), ("Laubwald geschlossen", (0.05, 0.40)),
              ("Nadelwald geschlossen", (0.08, 0.06)), ("Fichte/Douglasie dicht", (0.03, 0.03))]
 KONF = [("Basis: 10 Wp, 3 × 18650 (14 Wh)", 10, 0, 14),
         ("Platte voll: 32 Wp, 14 Wh", 32, 0, 14),
-        ("10 Wp, 4 × 32700 (77 Wh)", 10, 0, 77),
-        ("Platte voll: 32 Wp, 2 × 32700 (38 Wh)", 32, 0, 38),
-        ("Platte voll: 32 Wp, 4 × 32700 (77 Wh)", 32, 0, 77),
-        ("Süd + Nord: 2 × 32 Wp, 4 × 32700 (77 Wh)", 32, 32, 77)]
+        ("10 Wp, 6 × 26650 (63 Wh)", 10, 0, 63),
+        ("Standard: 32 Wp, 3 × 26650 (32 Wh)", 32, 0, 32),
+        ("Wald: 32 Wp, 6 × 26650 (63 Wh)", 32, 0, 63),
+        ("Süd + Nord: 2 × 32 Wp, 6 × 26650 (63 Wh)", 32, 32, 63)]
+STANDORTE.append(("Reserve: 1,5 % Licht", (0.015, 0.015)))
 L = ["# Größeres Solarmodul und größerer Akku (sim/puffer.py)", "",
      "Ausfallstunden in 6 Jahren (2015–2020) / tiefster Ladestand. Annahmen im Kopf von `sim/puffer.py`; "
      "Schnee auf dem Modul ist nicht enthalten.", ""]

@@ -6,7 +6,7 @@ Vereinfachung: Scharnier biegesteif (CalculiX-Balken ohne Gelenk); Platte nicht 
 ueber die 4 Plattenhalter auf die Schenkel.
 Lasten (Annahmen, s. RAHMENKNOTEN.md): Boeengeschwindigkeitsdruck q_p = 0,65 kN/m2 (Windzone 2 Binnenland,
 h <= 10 m, DIN EN 1991-1-4/NA vereinfacht), Platte c = 1,2 normal zur Platte (0,25 m2), Rohre c = 1,2.
-Eigengewicht Rahmen ueber Dichte, Platte + Modul + Wanne + Gitter 2,0 kg an den Plattenhaltern."""
+Eigengewicht Rahmen ueber Dichte, Platte + Modul + Wanne + Gitter 3,6 kg (volle Platte, 6 x 26650) an den Plattenhaltern."""
 import json, os
 import numpy as np
 
@@ -49,7 +49,7 @@ n_s = np.array([0, -S, S])
 
 # Lasten
 F_PL = C_F * Q_P * 500 * 500                 # Platte, normal
-G_PL = 2.0 * 9.81                            # Platte, Modul, Wanne, Gitter
+G_PL = 3.6 * 9.81                            # Platte, Modul 32 Wp, Wanne mit 6 x 26650, Gitter (PUFFER.md)
 A_R_Y = (2 * (2 * (X_L - R_B) + 2 * X_L) * 20 + 4 * 610 * S * 20)   # Rohre quer zum Wind aus N/S [mm2]
 A_R_X = 4 * 610 * 20                                                 # Schenkel bei Seitenwind
 F_RY, F_RX = C_F * Q_P * A_R_Y, C_F * Q_P * A_R_X

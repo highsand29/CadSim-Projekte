@@ -51,8 +51,9 @@ S_OBEN = 85.0                # obere Kapsel: Abstand vom Firstrohr entlang Schen
 PHI_KAP = 60.0               # Oeffnung aus der untersten Rohrlinie nach aussen
 X_LASCHE = (200.0, -180.0)   # Laschen des Suedrahmens (Nordrahmen gespiegelt)
 MASCHE, D_DR = 50.0, 2.0     # Schutzgitter
-MODUL = (340.0, 250.0, 3.2, 40.0)
-WANNE = (240.0, 200.0, 45.0, 60.0, 3.0)
+MODUL = (470.0, 440.0, 3.2, 30.0)   # Platte voll belegt, ca. 32 Wp (PUFFER.md, 21.12.2026)
+WANNE = (340.0, 220.0, 45.0, 60.0, 3.0)  # flach und gross: Akku neben der Platine
+N_ZELL = 3 if "--akku3" in sys.argv else 6   # LiFePO4 26650: Standard 3, Wald 6
 SPALT = 20.0
 ZU = "--zu" in sys.argv
 
@@ -238,28 +239,30 @@ teile["Daemmung_PE_Schaum"] = platte_lok(cq.Solid.makeBox(wb - 2 * ww, wl - 2 * 
 wanne = cq.Solid.makeBox(wb, wl, wt - T_DI, V(-wb / 2, y0w, z0))
 wanne = wanne.cut(cq.Solid.makeBox(wb - 2 * ww, wl - 2 * ww, wt, V(-wb / 2 + ww, y0w + ww, z0 + ww)))
 teile["Druckausgleich_ePTFE"] = platte_lok(cq.Solid.makeCylinder(7, 6, V(-60, y0w + 25, z0 - 6), EZ))
-wanne = wanne.cut(cq.Solid.makeCylinder(3, ww + 1, V(60, y0w + 60, z0 - 0.5), EZ))
+wanne = wanne.cut(cq.Solid.makeCylinder(3, ww + 1, V(130, -230, z0 - 0.5), EZ))
 teile["Elektronikwanne"] = platte_lok(wanne)
 zb, yb = z0 + ww, y0w + ww
 zo = z_di - 14.0
-teile["Hauptplatine"] = platte_lok(cq.Solid.makeBox(wb - 20, wl - 20, 1.6, V(-wb / 2 + 10, yb + 7, zo - 1.6)))
-for k, (x, y) in enumerate([(-wb / 2 + 15, yb + 12), (wb / 2 - 15, yb + 12), (-wb / 2 + 15, yb + wl - 2 * ww - 12),
-                            (wb / 2 - 15, yb + wl - 2 * ww - 12)]):
+teile["Hauptplatine"] = platte_lok(cq.Solid.makeBox(220, 90, 1.6, V(-110, -160, zo - 1.6)))
+for k, (x, y) in enumerate([(-100, -80), (100, -80), (-100, -150), (100, -150)]):
     teile[f"Abstandsbolzen_{k+1}"] = platte_lok(cq.Solid.makeCylinder(3, (zo - 1.6) - zb, V(x, y, zb), EZ))
-for name, (x, y, dx, dy, dz) in {"PSoC_Edge": (-30, yb + 90, 12, 12, 1.6), "SX1262_LoRa": (25, yb + 90, 10, 10, 1.2),
-                                  "ESP32C3_Modul": (-60, yb + 150, 18, 13, 3.0), "MPPT_Lader": (40, yb + 150, 8, 8, 1.2)}.items():
+for name, (x, y, dx, dy, dz) in {"PSoC_Edge": (-30, -125, 12, 12, 1.6), "SX1262_LoRa": (25, -125, 10, 10, 1.2),
+                                  "ESP32C3_Modul": (-90, -150, 18, 13, 3.0), "MPPT_Lader": (60, -150, 10, 10, 1.4)}.items():
     teile[name] = platte_lok(cq.Solid.makeBox(dx, dy, dz, V(x, y, zo)))
-teile["Akkuunterlage_Schaum"] = platte_lok(cq.Solid.makeBox(61, 72, 5.0, V(-93, yb + 11, zb)))
-teile["Heizfolie"] = platte_lok(cq.Solid.makeBox(55, 66, 0.3, V(-90, yb + 14, zb + 5.0)))
+# Akku: N_ZELL x LiFePO4 26650 liegend quer, auf 5 mm Schaum und Heizfolie, neben (unter) der Platine
+R_Z, L_Z, B_Z = 13.1, 65.5, 27.0
+xa = B_Z * N_ZELL / 2
+teile["Akkuunterlage_Schaum"] = platte_lok(cq.Solid.makeBox(2 * xa + 6, 72, 5.0, V(-xa - 3, -249, zb)))
+teile["Heizfolie"] = platte_lok(cq.Solid.makeBox(2 * xa, 66, 0.3, V(-xa, -246, zb + 5.0)))
 za = zb + 5.3
-akkus = [cq.Solid.makeCylinder(9.2, 65, V(-95, yb + 25 + 22 * k, za + 9.2), EX) for k in range(3)]
-halter = cq.Solid.makeBox(55, 66, 9.2, V(-90, yb + 14, za))
+akkus = [cq.Solid.makeCylinder(R_Z, L_Z, V(-xa + B_Z * (k + 0.5), -246 + 0.25, za + R_Z), EY) for k in range(N_ZELL)]
+halter = cq.Solid.makeBox(2 * xa, 66, R_Z, V(-xa, -246, za))
 for a_ in akkus:
     halter = halter.cut(a_)
 teile["Akkuhalter"] = platte_lok(halter)
 for k, a_ in enumerate(akkus):
-    teile[f"Akku_LiFePO4_18650_{k+1}"] = platte_lok(a_)
-teile["Pruef_Lautsprecher"] = platte_lok(cq.Solid.makeCylinder(13.5, 2.5, V(60, y0w + 60, zb), EZ))
+    teile[f"Akku_LiFePO4_26650_{k+1}"] = platte_lok(a_)
+teile["Pruef_Lautsprecher"] = platte_lok(cq.Solid.makeCylinder(13.5, 2.5, V(130, -230, zb), EZ))
 # Regenhaube: Blech 1,5 mm, Winkel vor dem oberen Spaltende (Platte -> 20 mm unter den Deckel), Breite Wanne + 30
 hb = (wb + 30) / 2
 haube = cq.Solid.makeBox(2 * hb, 1.5, SPALT + T_DE + T_DI + 48, V(-hb, y0w + wl + 12, -T_PL - (SPALT + T_DE + T_DI + 48)))
@@ -273,6 +276,7 @@ if not ZU:
     steg = cq.Solid.makeBox(30, 16, z_rt - (H_A - R_ACH - 4), V(-15, -8, H_A - R_ACH - 4)).cut(zyl_x(R_ACH, -16, 16, 0, H_A))
     teile["Firstkappe"] = kappe.fuse(steg)
     teile["LoRa_Antenne"] = cq.Solid.makeCylinder(6, 120, V(0, 0, z_rt + 1.5), EZ)
+    teile["GNSS_Patch"] = cq.Solid.makeBox(25, 25, 4, V(-112.5, -12.5, z_rt + 1.5))   # Option (GNSS.md)
     for xs in (-150, 150):   # Seil D4 unter den Querstreben, Enden in Seilschellen
         tag = 'r' if xs > 0 else 'l'
         pq = lok(cq.Vertex.makeVertex(xs, -S_Q, 0)).Center()           # Querstrebe Sued (Mitte)
