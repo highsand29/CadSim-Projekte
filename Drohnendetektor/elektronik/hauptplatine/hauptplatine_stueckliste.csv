@@ -1,15 +1,15 @@
 Referenz;Wert;Bauform;Hinweis;Blatt
-J1;Solarmodul 10 Wp;Federklemme 2-pol.;;Energie
-F1;2 A träge;1206;;Energie
-Q1;P-MOSFET 30 V (Verpolschutz);SOT-23;;Energie
+J1;Solarmodul 32 Wp (12-V-Modul, Voc ≤ 24 V bei Frost);Federklemme 2-pol.;;Energie
+F1;3 A träge;1206;;Energie
+Q1;P-MOSFET 40 V (Verpolschutz);SOT-23;;Energie
 R1;100k;0402;;Energie
 D1;Zener 10 V;SOD-323;;Energie
-D2;SMBJ24A;SMB;;Energie
-C1;10µ/35V;1206;;Energie
-C2;10µ/35V;1206;;Energie
+D2;SMBJ26A;SMB;;Energie
+C1;10µ/50V;1210;;Energie
+C2;10µ/50V;1210;;Energie
 U1;BQ24650 (MPPT-Lader);VQFN-16 3,5×3,5;Pinnummern vorläufig – vor Layout gegen Datenblatt prüfen;Energie
-R2;390k;0402;MPP-Spannung = 1,2 V·(1+R_oben/R_unten) ≈ 5,9 V; am Modul einstellen;Energie
-R3;100k;0402;;Energie
+R2;140k;0402;MPP-Spannung = 1,2 V·(1+140/10) = 18,0 V (12-V-Modul); am Modul einstellen;Energie
+R3;10k;0402;;Energie
 R4;10k;0402;TS-Teiler: 50 % = Ladefenster frei;Energie
 R5;10k;0402;;Energie
 Q2;N-MOSFET 20 V (Ladesperre);SOT-23;zieht TS nach GND = Laden gesperrt (< +2 °C, > 45 °C);Energie
@@ -20,24 +20,24 @@ R7;100k;0402;;Energie
 R8;100k;0402;;Energie
 D3;BAT54 (Bootstrap);SOD-323;;Energie
 C5;100n;0402;;Energie
-Q3;N-MOSFET 30 V (High-Side);PowerPAK SO-8;;Energie
-Q4;N-MOSFET 30 V (Low-Side);PowerPAK SO-8;;Energie
-L1;6,8 µH / 3 A;5×5 mm;;Energie
-R9;20m;0805;Ladestrom-Messwiderstand, I_max = 40 mV/20 mΩ = 2 A;Energie
+Q3;N-MOSFET 40 V (High-Side);PowerPAK SO-8;;Energie
+Q4;N-MOSFET 40 V (Low-Side);PowerPAK SO-8;;Energie
+L1;10 µH / 5 A (Sättigung);5×5 mm;;Energie
+R9;13m;1206;Ladestrom-Messwiderstand, I_max = 40 mV/13 mΩ = 3,1 A (ca. 11 W);Energie
 C6;100n;0402;;Energie
 C7;10µ;0805;;Energie
 C8;10µ;0805;;Energie
 R10;71k5;0402;Ladeschluss 2,1 V·(1+71,5/100) = 3,60 V (1S LiFePO4);Energie
 R11;100k;0402;;Energie
-J2;Akkuhalter 3×18650 LiFePO4 parallel;JST XH 5-pol.;5. Pol: eigene NTC-Masse (bisher 4-pol. geplant);Energie
+J2;Akku 3 oder 6 × LiFePO4 26650 parallel (32/63 Wh);JST XH 5-pol.;5. Pol: eigene NTC-Masse (bisher 4-pol. geplant);Energie
 U2;Schutz-IC 1S LiFePO4;SOT-23-6;Typ mit LiFePO4-Schwellen wählen (z. B. ABLIC S-82xx-Serie, Variante prüfen); Pinnummern vorläufig – vor Layout gegen Datenblatt prüfen;Energie
 R12;330;0402;;Energie
 C9;100n;0402;;Energie
 R13;2k2;0402;;Energie
-Q5;N-MOSFET 20 V (Entladen);Dual-FET;Q mit dem Ladeschalter als Dual-N-MOSFET (Rücken an Rücken);Energie
-Q6;N-MOSFET 20 V (Laden);Dual-FET;;Energie
+Q5;N-MOSFET 20 V ≥ 6 A (Entladen);Dual-FET;Q mit dem Ladeschalter als Dual-N-MOSFET (Rücken an Rücken);Energie
+Q6;N-MOSFET 20 V ≥ 6 A (Laden);Dual-FET;;Energie
 R14;10m;0805;Strommessung Fuel Gauge;Energie
-U3;MAX17260 (Fuel Gauge);TDFN-14;LiFePO4-Modell (EZ-Konfig) prüfen; Polarität CSP/CSN nach Datenblatt; Pinnummern vorläufig – vor Layout gegen Datenblatt prüfen;Energie
+U3;MAX17260 (Fuel Gauge);TDFN-14;LiFePO4-Modell (EZ-Konfig) prüfen, Kapazität 9,9 oder 19,8 Ah per Firmware; Polarität CSP/CSN nach Datenblatt; Pinnummern vorläufig – vor Layout gegen Datenblatt prüfen;Energie
 C10;1µ;0402;;Energie
 C11;100n;0402;;Energie
 R15;10k;0402;TH ungenutzt: fester Teiler, Temperatur kommt vom PSoC;Energie
@@ -55,12 +55,12 @@ R21;CFG3;0402;;Energie
 L3;2,2 µH;2520;;Energie
 C14;10µ;0603;;Energie
 C15;22µ;0805;;Energie
-J3;Heizfolie 1–2 W;JST PH 2-pol.;;Energie
+J3;Heizfolie 1–2 W (unter den Zellen);JST PH 2-pol.;;Energie
 Q7;N-MOSFET 20 V (Heizung);SOT-23;;Energie
 R22;100;0402;;Energie
 R23;100k;0402;;Energie
-R24;1M;0402;Solarspannung, 9 V → 1,62 V;Energie
-R25;220k;0402;;Energie
+R24;1M;0402;Solarspannung, 24 V → 1,67 V;Energie
+R25;75k;0402;;Energie
 C16;100n;0402;;Energie
 R26;1M;0402;Akkuspannung, 3,6 V → 1,62 V;Energie
 R27;820k;0402;;Energie
@@ -162,3 +162,13 @@ R48;47;0402;;Funk und Sensoren
 U21;TPD4E05U06 (ESD Funkkopf);USON-10;Pinnummern vorläufig – vor Layout gegen Datenblatt prüfen;Funk und Sensoren
 R49;100k;0402;;Funk und Sensoren
 C60;10µ;0603;;Funk und Sensoren
+U22;TPS22917 (GNSS);SOT-23-6;Pinnummern vorläufig – vor Layout gegen Datenblatt prüfen;GNSS (Option)
+R52;100k;0402;GNSS standardmäßig aus;GNSS (Option)
+U23;u-blox MAX-M10S (GNSS);LGA-18 9,7×10,1;V_BCKP an 1V8 (immer an): Uhr und Bahndaten bleiben erhalten, schneller Neustart; Pinnummern vorläufig – vor Layout gegen Datenblatt prüfen;GNSS (Option)
+C61;10µ;0603;;GNSS (Option)
+C62;100n;0402;;GNSS (Option)
+C63;100n;0402;;GNSS (Option)
+R53;10k;0402;;GNSS (Option)
+R54;1k;0402;hält PPS bei abgeschaltetem Modul auf Low;GNSS (Option)
+N2;Speisung aktive Antenne;diskret;Bias-T (10 Ω, 27 nH, 47 pF) und ESD-Diode nach Integrationshandbuch MAX-M10S;GNSS (Option)
+J11;U.FL GNSS-Antenne (Firstkappe);U.FL;aktive Patchantenne 25 mm in der Firstkappe, Kabel ca. 0,6 m;GNSS (Option)

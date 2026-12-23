@@ -1,4 +1,7 @@
-"""Schaltplan Hauptplatine Klapp-Knoten (Drohnendetektor), Entwurf V2 nach ELEKTRONIK.md.
+"""Schaltplan Hauptplatine Rahmen-Knoten (Drohnendetektor), Entwurf V3 nach ELEKTRONIK.md.
+
+Rev. C (Rahmen-Knoten): Solar 32 Wp / 12-V-Modul (Vmp ca. 18 V), Ladestrom ca. 3 A, Akku 3 oder 6 x LiFePO4 26650,
+GNSS-Option (u-blox MAX-M10S, aktive Antenne in der Firstkappe) auf eigenem Blatt.
 
 Erzeugt mit kisch.py ein KiCad-Projekt in hauptplatine/ (Schaltplan, PDF, ERC-Bericht, Netzliste, Stueckliste).
 Aufruf: python hauptplatine.py
@@ -47,6 +50,8 @@ PSOC = Sym("PSE833_PSoC_Edge_E83", left=[
     ("GPIO EN_MIC56", OUT), ("GPIO EN_PIEZO", OUT), ("GPIO HEIZ_EN", OUT), ("GPIO LADESPERRE", OUT),
     ("GPIO NTC_EN", OUT), ("GPIO CHG_STAT1", IN), ("GPIO CHG_STAT2", IN), ("GPIO GAUGE_ALRT", IN),
     ("GPIO IMU_INT", IN), ("TCPWM PIEZO_A", OUT), ("TCPWM PIEZO_B", OUT),
+    ("P16/17 GNSS_TX", OUT), ("P16/17 GNSS_RX", IN), ("P16/17 GNSS_RST", OUT), ("GPIO EN_GNSS", OUT),
+    ("TCPWM GNSS_PPS", IN),
     ("SAR ADC_VBAT", IN), ("SAR ADC_VSOL", IN), ("SAR ADC_NTC1", IN), ("SAR ADC_NTC2", IN), ("SAR ADC_NTC3", IN)])
 W25Q = Sym("W25Q128JW", left=[("/CS", IN, "1"), ("CLK", IN, "6"), ("DI_IO0", BI, "5"), ("DO_IO1", BI, "2"),
                               ("/WP_IO2", BI, "3"), ("/HOLD_IO3", BI, "7")],
@@ -68,6 +73,11 @@ LSM = Sym("LSM303AGR", left=[("VDD", PW), ("VDD_IO", PW), ("GND", PW), ("C1", PA
           right=[("SCL", IN), ("SDA", BI), ("INT_XL1", OUT), ("INT_XL2", OUT), ("INT_MAG", OUT), ("CS_XL", IN),
                  ("CS_MAG", IN)])
 NTC = Sym("NTC_10k", left=[("1", PA)], right=[("2", PA)], prefix="RT", kind="R")
+MAXM10 = Sym("MAX-M10S", left=[("VCC", PW), ("V_IO", PW), ("V_BCKP", PW), ("GND", PW), ("RESET_N", IN),
+                                ("EXTINT", IN)],
+             right=[("TXD", OUT), ("RXD", IN), ("TIMEPULSE", OUT), ("VCC_RF", PO), ("RF_IN", IN), ("LNA_EN", OUT)])
+GNSS_HF = Sym("Antennenspeisung_GNSS", left=[("VCC_RF", PA), ("RF_IN", PA)], right=[("ANT", PA), ("GND", PA)],
+              prefix="N")
 PIEZO = Sym("Piezo_12mm", left=[("1", PA)], right=[("2", PA)], prefix="LS", kind="C")
 
 J_SOL = conn(2, "Conn_Solar", ["PLUS", "MINUS"])
@@ -99,21 +109,21 @@ def flag(net):
 
 # ---------------------------------------------------------------- Blatt 1: Energie
 E = [
-    Part("J1", J_SOL, "Solarmodul 10 Wp", {"PLUS": "SOL_RAW", "MINUS": "GND"}, "Federklemme 2-pol."),
-    Part(nxt("F"), F, "2 A träge", {"1": "SOL_RAW", "2": "SOL_F"}, "1206"),
-    Part(nxt("Q"), PMOS, "P-MOSFET 30 V (Verpolschutz)", {"G": "Q_VERPOL_G", "D": "SOL_F", "S": "VSOL"}, "SOT-23"),
+    Part("J1", J_SOL, "Solarmodul 32 Wp (12-V-Modul, Voc ≤ 24 V bei Frost)", {"PLUS": "SOL_RAW", "MINUS": "GND"}, "Federklemme 2-pol."),
+    Part(nxt("F"), F, "3 A träge", {"1": "SOL_RAW", "2": "SOL_F"}, "1206"),
+    Part(nxt("Q"), PMOS, "P-MOSFET 40 V (Verpolschutz)", {"G": "Q_VERPOL_G", "D": "SOL_F", "S": "VSOL"}, "SOT-23"),
     r("100k", "Q_VERPOL_G", "GND"),
     Part(nxt("D"), ZD, "Zener 10 V", {"A": "Q_VERPOL_G", "K": "VSOL"}, "SOD-323"),
-    Part(nxt("D"), TVS, "SMBJ24A", {"A": "GND", "K": "VSOL"}, "SMB"),
-    c("10µ/35V", "VSOL", fp="1206"), c("10µ/35V", "VSOL", fp="1206"),
+    Part(nxt("D"), TVS, "SMBJ26A", {"A": "GND", "K": "VSOL"}, "SMB"),
+    c("10µ/50V", "VSOL", fp="1210"), c("10µ/50V", "VSOL", fp="1210"),
     flag("VSOL"), flag("GND"),
     Part(nxt("U"), BQ24650, "BQ24650 (MPPT-Lader)", {
         "VCC": "VSOL", "MPPSET": "MPPSET", "TS": "CHG_TS", "TERM_EN": "CHG_VREF", "VREF": "CHG_VREF",
         "STAT1": "CHG_STAT1", "STAT2": "CHG_STAT2", "GND": "GND", "REGN": "CHG_REGN", "BTST": "CHG_BTST",
         "HIDRV": "CHG_HIDRV", "PH": "CHG_PH", "LODRV": "CHG_LODRV", "SRP": "CHG_SRP", "SRN": "VBAT",
         "VFB": "CHG_VFB"}, "VQFN-16 3,5×3,5", HIN),
-    r("390k", "VSOL", "MPPSET", note="MPP-Spannung = 1,2 V·(1+R_oben/R_unten) ≈ 5,9 V; am Modul einstellen"),
-    r("100k", "MPPSET", "GND"),
+    r("140k", "VSOL", "MPPSET", note="MPP-Spannung = 1,2 V·(1+140/10) = 18,0 V (12-V-Modul); am Modul einstellen"),
+    r("10k", "MPPSET", "GND"),
     r("10k", "CHG_VREF", "CHG_TS", note="TS-Teiler: 50 % = Ladefenster frei"),
     r("10k", "CHG_TS", "GND"),
     Part(nxt("Q"), NMOS, "N-MOSFET 20 V (Ladesperre)", {"G": "LADESPERRE", "D": "CHG_TS", "S": "GND"}, "SOT-23",
@@ -123,16 +133,16 @@ E = [
     r("100k", "V1V8", "CHG_STAT1"), r("100k", "V1V8", "CHG_STAT2"),
     Part(nxt("D"), D, "BAT54 (Bootstrap)", {"A": "CHG_REGN", "K": "CHG_BTST"}, "SOD-323"),
     c("100n", "CHG_BTST", "CHG_PH"),
-    Part(nxt("Q"), NMOS, "N-MOSFET 30 V (High-Side)", {"G": "CHG_HIDRV", "D": "VSOL", "S": "CHG_PH"}, "PowerPAK SO-8"),
-    Part(nxt("Q"), NMOS, "N-MOSFET 30 V (Low-Side)", {"G": "CHG_LODRV", "D": "CHG_PH", "S": "GND"}, "PowerPAK SO-8"),
-    Part(nxt("L"), L, "6,8 µH / 3 A", {"1": "CHG_PH", "2": "CHG_SRP"}, "5×5 mm"),
-    r("20m", "CHG_SRP", "VBAT", fp="0805", note="Ladestrom-Messwiderstand, I_max = 40 mV/20 mΩ = 2 A"),
+    Part(nxt("Q"), NMOS, "N-MOSFET 40 V (High-Side)", {"G": "CHG_HIDRV", "D": "VSOL", "S": "CHG_PH"}, "PowerPAK SO-8"),
+    Part(nxt("Q"), NMOS, "N-MOSFET 40 V (Low-Side)", {"G": "CHG_LODRV", "D": "CHG_PH", "S": "GND"}, "PowerPAK SO-8"),
+    Part(nxt("L"), L, "10 µH / 5 A (Sättigung)", {"1": "CHG_PH", "2": "CHG_SRP"}, "5×5 mm"),
+    r("13m", "CHG_SRP", "VBAT", fp="1206", note="Ladestrom-Messwiderstand, I_max = 40 mV/13 mΩ = 3,1 A (ca. 11 W)"),
     c("100n", "CHG_SRP", "VBAT"),
     c("10µ", "VBAT", fp="0805"), c("10µ", "VBAT", fp="0805"),
     r("71k5", "VBAT", "CHG_VFB", note="Ladeschluss 2,1 V·(1+71,5/100) = 3,60 V (1S LiFePO4)"),
     r("100k", "CHG_VFB", "GND"),
     # Akku, Schutz, Fuel Gauge
-    Part("J2", J_AKKU, "Akkuhalter 3×18650 LiFePO4 parallel", {
+    Part("J2", J_AKKU, "Akku 3 oder 6 × LiFePO4 26650 parallel (32/63 Wh)", {
         "BAT_PLUS": "VBAT", "BAT_MINUS": "BAT_NEG", "NTC1": "ADC_NTC1", "NTC2": "ADC_NTC2", "NTC_GND": "GND"},
          "JST XH 5-pol.", "5. Pol: eigene NTC-Masse (bisher 4-pol. geplant)"),
     flag("VBAT"), flag("BAT_NEG"), flag("PROT_VDD"), flag("V1V8"),
@@ -141,14 +151,14 @@ E = [
          "Typ mit LiFePO4-Schwellen wählen (z. B. ABLIC S-82xx-Serie, Variante prüfen); " + HIN),
     r("330", "VBAT", "PROT_VDD"), c("100n", "PROT_VDD", "BAT_NEG"),
     r("2k2", "PROT_VM", "GND"),
-    Part(nxt("Q"), NMOS, "N-MOSFET 20 V (Entladen)", {"G": "PROT_DO", "D": "PROT_MID", "S": "BAT_NEG"}, "Dual-FET",
+    Part(nxt("Q"), NMOS, "N-MOSFET 20 V ≥ 6 A (Entladen)", {"G": "PROT_DO", "D": "PROT_MID", "S": "BAT_NEG"}, "Dual-FET",
          "Q mit dem Ladeschalter als Dual-N-MOSFET (Rücken an Rücken)"),
-    Part(nxt("Q"), NMOS, "N-MOSFET 20 V (Laden)", {"G": "PROT_CO", "D": "PROT_MID", "S": "BAT_SENSE"}, "Dual-FET"),
+    Part(nxt("Q"), NMOS, "N-MOSFET 20 V ≥ 6 A (Laden)", {"G": "PROT_CO", "D": "PROT_MID", "S": "BAT_SENSE"}, "Dual-FET"),
     r("10m", "BAT_SENSE", "GND", fp="0805", note="Strommessung Fuel Gauge"),
     Part(nxt("U"), MAX17260, "MAX17260 (Fuel Gauge)", {"BATT": "VBAT", "CSP": "GND", "CSN": "BAT_SENSE",
                                                          "TH": "GAUGE_TH", "GND": "GND", "REG": "GAUGE_REG",
                                                          "SCL": "I2C_SCL", "SDA": "I2C_SDA", "ALRT": "GAUGE_ALRT"},
-         "TDFN-14", "LiFePO4-Modell (EZ-Konfig) prüfen; Polarität CSP/CSN nach Datenblatt; " + HIN),
+         "TDFN-14", "LiFePO4-Modell (EZ-Konfig) prüfen, Kapazität 9,9 oder 19,8 Ah per Firmware; Polarität CSP/CSN nach Datenblatt; " + HIN),
     c("1µ", "GAUGE_REG"), c("100n", "VBAT"),
     r("10k", "GAUGE_REG", "GAUGE_TH", note="TH ungenutzt: fester Teiler, Temperatur kommt vom PSoC"),
     r("10k", "GAUGE_TH", "GND"),
@@ -168,12 +178,12 @@ E = [
     Part(nxt("L"), L, "2,2 µH", {"1": "BB_LX1", "2": "BB_LX2"}, "2520"),
     c("10µ", "VBAT", fp="0603"), c("22µ", "V3V3", fp="0805"),
     # Heizung
-    Part("J3", J_HEIZ, "Heizfolie 1–2 W", {"PLUS": "VBAT", "MINUS": "HEIZ_LOW"}, "JST PH 2-pol."),
+    Part("J3", J_HEIZ, "Heizfolie 1–2 W (unter den Zellen)", {"PLUS": "VBAT", "MINUS": "HEIZ_LOW"}, "JST PH 2-pol."),
     Part(nxt("Q"), NMOS, "N-MOSFET 20 V (Heizung)", {"G": "HEIZ_G", "D": "HEIZ_LOW", "S": "GND"}, "SOT-23"),
     r("100", "HEIZ_EN", "HEIZ_G"), r("100k", "HEIZ_G", "GND"),
     # Messteiler
-    r("1M", "VSOL", "ADC_VSOL", note="Solarspannung, 9 V → 1,62 V"),
-    r("220k", "ADC_VSOL", "GND"), c("100n", "ADC_VSOL"),
+    r("1M", "VSOL", "ADC_VSOL", note="Solarspannung, 24 V → 1,67 V"),
+    r("75k", "ADC_VSOL", "GND"), c("100n", "ADC_VSOL"),
     r("1M", "VBAT", "ADC_VBAT", note="Akkuspannung, 3,6 V → 1,62 V"),
     r("820k", "ADC_VBAT", "GND"), c("100n", "ADC_VBAT"),
 ]
@@ -210,7 +220,8 @@ P = [
         "GPIO CHG_STAT2": "CHG_STAT2", "GPIO GAUGE_ALRT": "GAUGE_ALRT", "GPIO IMU_INT": "IMU_INT",
         "TCPWM PIEZO_A": "PIEZO_A", "TCPWM PIEZO_B": "PIEZO_B", "SAR ADC_VBAT": "ADC_VBAT",
         "SAR ADC_VSOL": "ADC_VSOL", "SAR ADC_NTC1": "ADC_NTC1", "SAR ADC_NTC2": "ADC_NTC2",
-        "SAR ADC_NTC3": "ADC_NTC3"}, "BGA-220 0,5 mm",
+        "SAR ADC_NTC3": "ADC_NTC3", "P16/17 GNSS_TX": "GNSS_RXD", "P16/17 GNSS_RX": "GNSS_TXD",
+        "P16/17 GNSS_RST": "GNSS_RST", "GPIO EN_GNSS": "EN_GNSS", "TCPWM GNSS_PPS": "GNSS_PPS"}, "BGA-220 0,5 mm",
          "Pins nach Funktion; Ballnummern und interne Regler (VCCD, Buck) nach Kit-Schaltplan KIT_PSE84_EVAL"),
     Part(nxt("L"), L, "2,2 µH (int. Buck)", {"1": "MCU_VSW", "2": "MCU_VCCD"}, "2016", "Wert nach Kit-Schaltplan"),
     c("4µ7", "MCU_VCCD", fp="0603"),
@@ -304,19 +315,41 @@ FS = [
     c("10µ", "V3V3_FK", fp="0603"),
 ]
 
+# ---------------------------------------------------------------- Blatt 5: GNSS (Option, Bestückungsvariante)
+n["R"] = 51            # R50/R51 sind fest vergeben (Piezo)
+G = [
+    Part(nxt("U"), TPS22917, "TPS22917 (GNSS)", {"VIN": "V3V3", "ON": "EN_GNSS", "GND": "GND", "VOUT": "V3V3_GNSS",
+                                                  "QOD": "V3V3_GNSS", "CT": "NC"}, "SOT-23-6", HIN),
+    r("100k", "EN_GNSS", "GND", note="GNSS standardmäßig aus"),
+    Part(nxt("U"), MAXM10, "u-blox MAX-M10S (GNSS)", {
+        "VCC": "V3V3_GNSS", "V_IO": "V3V3_GNSS", "V_BCKP": "V1V8", "GND": "GND", "RESET_N": "GNSS_RST",
+        "EXTINT": "NC", "TXD": "GNSS_TXD", "RXD": "GNSS_RXD", "TIMEPULSE": "GNSS_PPS", "VCC_RF": "GNSS_VCCRF",
+        "RF_IN": "GNSS_RFIN", "LNA_EN": "NC"}, "LGA-18 9,7×10,1",
+         "V_BCKP an 1V8 (immer an): Uhr und Bahndaten bleiben erhalten, schneller Neustart; " + HIN),
+    c("10µ", "V3V3_GNSS", fp="0603"), c("100n", "V3V3_GNSS"), c("100n", "V1V8"),
+    r("10k", "V3V3_GNSS", "GNSS_RST"),
+    r("1k", "GNSS_PPS", "GND", note="hält PPS bei abgeschaltetem Modul auf Low"),
+    Part(nxt("N"), GNSS_HF, "Speisung aktive Antenne", {"VCC_RF": "GNSS_VCCRF", "RF_IN": "GNSS_RFIN",
+                                                        "ANT": "GNSS_ANT", "GND": "GND"}, "diskret",
+         "Bias-T (10 Ω, 27 nH, 47 pF) und ESD-Diode nach Integrationshandbuch MAX-M10S"),
+    Part("J11", J_UFL, "U.FL GNSS-Antenne (Firstkappe)", {"SIG": "GNSS_ANT", "GND": "GND"}, "U.FL",
+         "aktive Patchantenne 25 mm in der Firstkappe, Kabel ca. 0,6 m"),
+]
+
 NOTE = ["ENTWURF – Pinnummern der ICs sind Platzhalter (Pins nach Funktion benannt); vor dem Layout gegen Datenblätter prüfen.",
         "Netze mit gleichem Namen sind verbunden (Labels an den Pinenden). Werte sind Startwerte (ELEKTRONIK.md, Abschnitte 2–7)."]
 blaetter = [
-    Sheet("Energie", "energie.kicad_sch", E, NOTE + ["Solar → MPPT-Lader BQ24650 → VBAT (1S LiFePO4, 3×18650 parallel) → 1V8/3V3 immer an, Lastschalter für Verbraucher."]),
+    Sheet("Energie", "energie.kicad_sch", E, NOTE + ["Solar 32 Wp → MPPT-Lader BQ24650 (3 A) → VBAT (1S LiFePO4, 3 oder 6 × 26650 parallel) → 1V8/3V3 immer an, Lastschalter für Verbraucher."]),
     Sheet("Prozessor", "prozessor.kicad_sch", P, NOTE + ["PSoC Edge E83 mit QSPI-Flash, Quarzen und SWD. Port P16/P17 (VDDIO6) mit 3,3 V für LoRa, ESP32 und Funkkopf; übrige IO 1,8 V."]),
     Sheet("Audio", "audio.kicad_sch", A, NOTE + ["6 PDM-Mikrofone IM72D128VV01 in 3 Paaren (je Takt + Daten, LR auf der Kapselplatine), Prüflautsprecher."]),
     Sheet("Funk und Sensoren", "funk_sensoren.kicad_sch", FS, NOTE + ["LoRa SX1262 + TCXO, ESP32-C3 (Remote ID), Lage-/Nordsensor, NTC-Messung, Anschluss Funkkopf."]),
+    Sheet("GNSS (Option)", "gnss.kicad_sch", G, NOTE + ["Bestückungsoption Wald/Nord: u-blox MAX-M10S, zeitweise eingeschaltet (GNSS.md); PPS für Zeitabgleich."]),
 ]
 
 if __name__ == "__main__":
     D = os.path.join(os.path.dirname(os.path.abspath(__file__)), "hauptplatine")
-    sch = write_project(D, "hauptplatine", "Drohnendetektor Hauptplatine", blaetter, rev="A (Entwurf)",
-                        company="Drohnendetektor Klapp-Knoten",
+    sch = write_project(D, "hauptplatine", "Drohnendetektor Hauptplatine", blaetter, rev="C (Entwurf)", date="2026-12-23",
+                        company="Drohnendetektor Rahmen-Knoten",
                         comments=["Entwurf, nicht geprüft", "Pinnummern ICs vorläufig"])
     r1, r2, rpt = export(sch)
     print("PDF:", r1.returncode, r1.stderr.strip()[-200:])

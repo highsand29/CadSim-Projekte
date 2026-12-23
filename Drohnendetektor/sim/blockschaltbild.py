@@ -28,12 +28,12 @@ def main():
     ax.set_ylim(0, 7.5)
     ax.axis("off")
     # Mikrofone
-    for i, (nm, ort) in enumerate([("M1/M2", "Firstkappen"), ("M3/M4", "Plattenstutzen"), ("M5/M6", "Bügelrohre")]):
+    for i, (nm, ort) in enumerate([("M1/M2", "oben im Bogen"), ("M3/M4", "Südrahmen unten"), ("M5/M6", "Nordrahmen unten")]):
         y = 5.9 - i * 1.25
         box(ax, 0.2, y, 2.1, 0.9, f"{nm}  {ort}\n2 × IM72D128VV01\nKapselplatine, 1 µF, 33 Ω", "mik", 7)
         pfeil(ax, 2.3, y + 0.45, 4.0, 5.0 - i * 0.35, "", "#1f5f9f")
         ax.text(2.45, y + 0.12, f"PDM{2*i}: CLK + DATA (L/R)", fontsize=6.5, color="#1f5f9f")
-    ax.text(1.25, 2.75, "Kabel 4-adrig geschirmt\n0,3–0,8 m, TVS am Wannenstecker", fontsize=7, ha="center")
+    ax.text(1.25, 2.75, "Kabel 4-adrig geschirmt im Rohr\n0,5–1,5 m, TVS am Wannenstecker", fontsize=7, ha="center")
     box(ax, 0.2, 0.4, 3.4, 1.9, "Funkkopf (Option) auf dem First\n6 + 1 Patch-Antennen 2,4 / 5,8 GHz\n"
         "2 × SP8T, SX1280 (2,4 GHz), LNA + Pegeldetektor (5,8 GHz)\nKopf-MCU Cortex-M0+\n"
         "Kabel 5-adrig: 3V3, GND, UART, EN", "funk", 7)
@@ -54,21 +54,21 @@ def main():
     box(ax, 8.6, 4.2, 2.2, 1.1, "ESP32-C3-MINI-1\nRemote-ID-Empfang\nWLAN + BLE 5 (LR)\nEinrichtung per App", "funk", 7)
     pfeil(ax, 7.6, 4.7, 8.6, 4.75, "UART, EN")
     # Sensoren
-    box(ax, 8.6, 2.95, 2.2, 1.05, "LSM303AGR\nBeschl. + Magnetometer\n2 × NTC Akku, NTC Platine", "sens", 7)
+    box(ax, 8.6, 2.95, 2.2, 1.05, "LSM303AGR, 3 × NTC\nGNSS MAX-M10S (Option,\nAntenne in der Firstkappe)", "sens", 7)
     pfeil(ax, 7.6, 3.5, 8.6, 3.45, "I²C, ADC")
     box(ax, 11.1, 2.95, 1.7, 1.05, "Piezo-Prüf-\nlautsprecher\n2–6 kHz\n(PWM-Brücke)", "sens", 7)
     pfeil(ax, 7.6, 2.8, 11.9, 2.95)
     ax.text(10.4, 2.72, "TCPWM", fontsize=6.5)
     # Energie
-    box(ax, 8.6, 0.35, 1.6, 1.4, "Solarmodul\n10 Wp\n(Vmp ≈ 6 V)", "energie", 7.5)
-    box(ax, 10.4, 0.35, 1.2, 1.4, "MPPT-\nLader\nLiFePO4\n+ Schutz", "energie", 7)
-    box(ax, 11.8, 0.35, 1.1, 1.4, "3 × LiFePO4\n18650\n≈ 14 Wh\n+ Heizfolie", "energie", 7)
+    box(ax, 8.6, 0.35, 1.6, 1.4, "Solarmodul\n32 Wp\n(Vmp ≈ 18 V)", "energie", 7.5)
+    box(ax, 10.4, 0.35, 1.2, 1.4, "MPPT-\nLader 3 A\nLiFePO4\n+ Schutz", "energie", 7)
+    box(ax, 11.8, 0.35, 1.1, 1.4, "3 / 6 × LiFePO4\n26650\n32 / 63 Wh\n+ Heizfolie", "energie", 7)
     pfeil(ax, 10.2, 1.05, 10.4, 1.05)
     pfeil(ax, 11.6, 1.05, 11.8, 1.05)
     box(ax, 8.6, 1.9, 4.3, 0.65, "VBAT 2,8–3,6 V → TPS62840: 1V8 immer an (CPU, Mikrofone, Sensoren)\n"
-        "TPS63900: 3V3 immer an (SX1262, Fuel Gauge)\nLastschalter: ESP32, je Mikrofonpaar, Heizung", "energie", 6.5)
+        "TPS63900: 3V3 immer an (SX1262, Fuel Gauge)\nLastschalter: ESP32, je Mikrofonpaar, GNSS, Heizung", "energie", 6.5)
     pfeil(ax, 8.6, 2.2, 7.6, 2.65, "", "#8a6d00")
-    ax.set_title("Knotenelektronik Klapp-Knoten (schematisch)", fontsize=11)
+    ax.set_title("Knotenelektronik Rahmen-Knoten (schematisch)", fontsize=11)
     plt.tight_layout()
     plt.savefig(os.path.join(OUT, "elektronik_block.png"), dpi=130)
     plt.close(fig)

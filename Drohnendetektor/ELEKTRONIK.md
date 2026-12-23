@@ -1,6 +1,11 @@
-# Elektronikkonzept des Klapp-Knotens mit Funkpeilung (Version 2)
+# Elektronikkonzept des Rahmen-Knotens mit Funkpeilung (Version 3)
 
-Stand 20.12.2026. Entwurf auf Basis von Datenblättern, Distributorpreisen und eigenen Überschlägen;
+**Version 3 (23.12.2026):** auf den Rahmen-Knoten umgestellt: Solarmodul 32 Wp (12-V-Modul, Vmp ca. 18 V),
+MPPT-Lader für ca. 3 A, Akku 3 oder 6 × LiFePO4 26650 (32/63 Wh, `PUFFER.md`), GNSS-Option u-blox MAX-M10S
+mit Antenne in der Firstkappe (`GNSS.md`), Schaltplan Rev. C (Abschnitt 7.1). Firmware: `FIRMWARE.md`.
+Die übrigen Abschnitte gelten unverändert; „Klapp-Knoten“ in älteren Textstellen ist als Rahmen-Knoten zu lesen.
+
+Stand Version 2: 20.12.2026. Entwurf auf Basis von Datenblättern, Distributorpreisen und eigenen Überschlägen;
 gemessen ist noch nichts. Gegenüber Version 1 neu: Funkkopf (Abschnitt 5), Funk-Peilstation
 (Abschnitt 14), Aufteilung der Platinen, Steckverbinder, Lagenaufbau, Firmware-Zustände,
 Fertigungsprüfung und Zulassung. Peilung im Knoten und Ortung am Server stammen unverändert aus
@@ -19,7 +24,8 @@ Hintergrund zur Funkpeilung: `FUNKPEILUNG.md`.
 | Funkkopf (Option) | 7 Sektorantennen je Band; 2,4 GHz: SX1280 als Pegelempfänger (Reichweite rechnerisch 4 km); 5,8 GHz: LNA + Pegeldetektor (0,4 km, FPV-Sender stärker bis 1,7 km); eigene kleine MCU | 5 |
 | LoRa | SX1262, LoRaWAN 1.0.4 Klasse A, λ/4-Stab auf dem Funkkopf | 6, 12 |
 | Remote ID, Einrichtung | ESP32-C3-MINI-1, nur bei Alarm und Einrichtung an | 6 |
-| Energie | 10 Wp, MPPT, 3 × LiFePO4 (14 Wh); 1V8 und 3V3 dauernd, alles andere schaltbar | 2 |
+| Energie | 32 Wp, MPPT 3 A, 3 oder 6 × LiFePO4 26650 (32/63 Wh); 1V8 und 3V3 dauernd, alles andere schaltbar | 2 |
+| GNSS (Option) | u-blox MAX-M10S, aktive Antenne in der Firstkappe, zeitweise an | 6, `GNSS.md` |
 | Verbrauch | Grundknoten 10–14 mW, mit Funkkopf 12–16 mW (ausgelegt 23 mW) | 10 |
 | Kosten Elektronik (5000 St.) | Grundknoten 40–45 €; Funkkopf 2,4 GHz +13–15 €, 2,4 + 5,8 GHz +20–24 € | 15 |
 | Peilstation am Gateway-Mast | SDR mit 2 kohärenten Kanälen, je Band 8 Antennen im Kreis, Peilung 1–3°, 1,5–3 k€ | 14 |
@@ -34,7 +40,7 @@ Hintergrund zur Funkpeilung: `FUNKPEILUNG.md`.
 | 6 Kapselplatinen | in den Rohrkapseln | Ø 12 mm, 2 Lagen, vergossen | Mikrofon, 1 µF, 33 Ω, Lötpads für das Kabel |
 | Funkkopf-Basis (Option) | im Kopf auf dem mittleren Scharnier | Sechseck ca. Ø 60 mm, 4 Lagen | Umschalter, Empfangsketten, Kopf-MCU |
 | 7 Antennenplatinen (Option) | 6 senkrecht im Sechseck, 1 waagrecht oben | ca. 35 × 55 mm bzw. Ø 55 mm, 2 Lagen | je ein Patch 2,4 GHz und ein Patch 5,8 GHz |
-| Akkuhalter | Wanne | – | 3 × 18650, NTC an kältester und wärmster Zelle, Sicherung |
+| Akkupaket | Wanne, liegend neben der Hauptplatine auf Schaum mit Heizfolie | – | 3 oder 6 × 26650 parallel, NTC an kältester und wärmster Zelle, Sicherung |
 
 Die Hauptplatine ist für Grundknoten und Funkvariante gleich; der Funkkopf wird nur angesteckt.
 
@@ -44,14 +50,14 @@ Die Hauptplatine ist für Grundknoten und Funkvariante gleich; der Funkkopf wird
 
 | Stufe | Bauteil (Vorschlag) | Daten, Hinweise |
 |---|---|---|
-| Eingang Solar | P-MOSFET als Verpolschutz, TVS 24 V (SMBJ-Klasse), Sicherung | Modul 10 Wp, Vmp etwa 6 V, Leerlauf < 9 V |
-| Laden | MPPT-Laderegler 1S LiFePO4, z. B. TI BQ24650 (Eingangsspannungsregelung) | Ladeschluss 3,6 V über Teiler; Ladesperre per Pin bei < +2 °C und > 45 °C an der jeweiligen Zelle. Typ am Muster mit Schwachlicht prüfen |
-| Akku | 3 × LiFePO4 18650 parallel, ca. 14 Wh | Schutz gegen Unter- und Überspannung sowie Überstrom (1S-Schutz-IC für LiFePO4), Sicherung im Halter |
+| Eingang Solar | P-MOSFET 40 V als Verpolschutz, TVS SMBJ26A, Sicherung 3 A, Eingangskondensatoren 50 V | Modul 32 Wp (12-V-Modul), Vmp ca. 18 V, Leerlauf ca. 22 V, bei −20 °C bis ca. 24 V |
+| Laden | MPPT-Laderegler 1S LiFePO4, z. B. TI BQ24650 (Eingangsspannungsregelung), MPP-Sollwert 18 V, Ladestrom 3,1 A (13 mΩ), Spule 10 µH / 5 A, FETs 40 V | Bei 3,1 A nimmt der Akku höchstens ca. 11 W auf; das Modul liefert mehr nur in Sommermittagen, wenn der Akku ohnehin voll ist. Ladeschluss 3,6 V über Teiler; Ladesperre per Pin bei < +2 °C und > 45 °C an der jeweiligen Zelle. Typ am Muster mit Schwachlicht prüfen |
+| Akku | 3 × LiFePO4 26650 parallel (32 Wh, Standard) oder 6 × (63 Wh, Wald/Nord) | gleiche Platine; Kapazität für die Fuel Gauge per Firmware. Schutz gegen Unter- und Überspannung sowie Überstrom (1S-Schutz-IC für LiFePO4), Sicherung im Halter |
 | Ladezustand | Fuel Gauge mit Coulomb-Zähler (z. B. MAX17260, LiFePO4-Eignung prüfen) | flache Spannungskurve, Spannung allein reicht nicht |
 | VBAT | 2,8–3,6 V | direkt an VBAT des PSoC Edge (zulässig 2,7–4,8 V), SX1262, Heizungs-FET |
 | 1V8 (immer an) | TI TPS62840, Ruhestrom 60 nA | VDDx des PSoC, Mikrofone, Sensoren, Flash |
 | 3V3 (immer an) | TI TPS63900 (Buck-Boost, 75 nA) | SX1262, VDDIO6 des PSoC, Fuel Gauge; über Lastschalter ESP32 und Funkkopf |
-| Lastschalter | z. B. TI TPS22917 (je ca. 0,2 €) | ESP32-C3, Funkkopf, je Mikrofonpaar (3×), Piezo-Treiber |
+| Lastschalter | z. B. TI TPS22917 (je ca. 0,2 €) | ESP32-C3, Funkkopf, je Mikrofonpaar (3×), Piezo-Treiber, GNSS (Option) |
 | Heizung | N-MOSFET an VBAT bzw. direkt am Solareingang | Heizfolie 1–2 W, mittags aus dem Modul (`THERMIK.md`) |
 
 ### 2.2 Schienen und Lasten
@@ -224,6 +230,7 @@ Kabel 6-adrig: 3V3, GND, UART TX, UART RX (1 Mbit/s), EN, IRQ.
 | LoRa | Semtech SX1262 + 32-MHz-TCXO, Anpassnetz, U.FL | SPI an 3V3-Port; 14 dBm (25 mW ERP-Grenze). TCXO wegen SF10–12 bei Kälte. Erste Serie optional als vorzertifiziertes Modul (+3–4 €) |
 | Antenne LoRa | λ/4-Stab 86 mm auf dem Funkkopf bzw. auf dem Scharnier (Grundknoten); gleichstromgeerdet über Anpassinduktivität | Koax RG178 durch die Achse |
 | Remote ID, Einrichtung | Espressif ESP32-C3-MINI-1 (Leiterplattenantenne) | UART + EN, Lastschalter; liest Remote ID (WLAN-Beacon, BLE 5 mit Long Range) und WLAN-Drohnen (Kennung, Pegel). Antennenbereich am Platinenrand freihalten |
+| GNSS (Option) | u-blox MAX-M10S, aktive Patchantenne 25 mm in der Firstkappe, U.FL, ca. 0,6 m Kabel | UART + PPS (TCPWM-Eingang) an 3V3-Port, Reset, Lastschalter; V_BCKP an 1V8 (Uhr und Bahndaten bleiben erhalten). Zeitweise an: täglicher Positionscheck, Zeitabgleich (`GNSS.md`) |
 | Lage | ST LSM303AGR (Beschleunigung + Magnetometer) | I²C; Neigung ca. 0,3°, Nord als Startwert; Abstand zu Akku und Stromschleifen > 3 cm |
 | Temperatur | 3 NTC 10 k (2 an Zellen, 1 Platine) | ADC über geschalteten Teiler |
 | Prüflautsprecher | Piezo 12 mm, Resonanz ca. 4 kHz | Gegentakt aus 2 TCPWM über FETs an VBAT, ca. 7 V Spitze-Spitze; prüft alle 15–60 min die Kapseln |
@@ -234,38 +241,45 @@ Kabel 6-adrig: 3V3, GND, UART TX, UART RX (1 Mbit/s), EN, IRQ.
 | Stecker | Gegenstelle | Pole | Typ (Vorschlag) |
 |---|---|---|---|
 | J1 | Solarmodul | 2 | Federklemme, verpolgeschützt |
-| J2 | Akkuhalter (+, −, 2 NTC, NTC-Masse) | 5 | JST XH oder vergleichbar (5. Pol: eigene NTC-Masse, da Akku-Minus hinter den Schutz-FETs liegt) |
+| J2 | Akkupaket (+, −, 2 NTC, NTC-Masse) | 5 | JST XH oder vergleichbar (5. Pol: eigene NTC-Masse, da Akku-Minus hinter den Schutz-FETs liegt) |
 | J3 | Heizfolie | 2 | JST PH |
 | J4–J6 | Mikrofonpaare | je 2 × 4 | JST GH 1,25 mm, verriegelnd |
 | J7 | Funkkopf | 6 | JST GH, verriegelnd |
 | J8 | LoRa-Antenne | Koax | U.FL |
 | J9 | Piezo | 2 | Lötpads |
 | J10 | Debug | – | Tag-Connect-Pads |
+| J11 | GNSS-Antenne (Option) | Koax | U.FL |
 
 In der Serie können die Mikrofonkabel direkt verlötet und vergossen werden (spart ca. 1,5 €, siehe
 `KOSTEN.md`); im Muster werden Stecker verwendet, damit Kapseln getauscht werden können.
 
-### 7.1 Schaltpläne und CAD (Entwurf A, 20.12.2026)
+### 7.1 Schaltpläne und CAD (Hauptplatine Rev. C, 23.12.2026)
 
 | Baugruppe | Schaltplan (KiCad 9, PDF) | Bauteile | ERC |
 |---|---|---|---|
-| Hauptplatine | `elektronik/hauptplatine/hauptplatine.pdf` (Energie, Prozessor, Audio, Funk und Sensoren) | 163 | 0 Fehler, 0 Warnungen |
+| Hauptplatine | `elektronik/hauptplatine/hauptplatine.pdf` (Energie, Prozessor, Audio, Funk und Sensoren, GNSS-Option) | 173 | 0 Fehler, 0 Warnungen |
 | Funkkopf | `elektronik/funkkopf/funkkopf.pdf` (Antennen und Umschalter, Empfänger, MCU und Versorgung) | 82 | 0 Fehler, 0 Warnungen |
 | Kapselplatine | `elektronik/kapsel/kapsel.pdf` | 5 | 0 Fehler, 0 Warnungen |
 
+- **Rev. C (23.12.2026), Rahmen-Knoten:** Solareingang für 32 Wp / 12-V-Modul (SMBJ26A, Verpolschutz-FET 40 V,
+  Sicherung 3 A, Eingangskondensatoren 50 V, Messteiler bis 24 V), BQ24650 mit MPP-Sollwert 18 V, 13 mΩ (3,1 A),
+  10 µH / 5 A und 40-V-FETs; Akkupaket 3 oder 6 × 26650 an J2 (Schutz-FETs ≥ 6 A). Neues Blatt „GNSS (Option)“:
+  MAX-M10S hinter eigenem Lastschalter, UART, Reset, PPS an einen TCPWM-Eingang des PSoC, Antennenspeisung und
+  U.FL J11. Bauteilnummern der Blätter 1–4 bleiben gleich. Mikrofonkabel im Rahmen bis ca. 1,5 m (zu den
+  Nordkapseln über das Scharnier); die SPICE-Rechnung (7.2) deckt bis 2 m ab.
 - Erzeugt aus Python-Netzlisten (`elektronik/hauptplatine.py`, `elektronik/funkkopf_schaltplan.py`,
   Generator `elektronik/kisch.py`); Änderungen dort vornehmen und neu erzeugen, nicht im KiCad-Editor.
   Je Projekt liegen KiCad-Dateien, PDF, ERC-Bericht, Netzliste und Stückliste (CSV) im Ordner.
 - Darstellung Entwurf A: Netzlabels an den Pinenden statt gezeichneter Leitungen; gleiche Namen sind verbunden.
 - **Entwurf B mit gezeichneten Leitungen** (gleiche Netzliste, nur andere Darstellung):
-  `elektronik/hauptplatine_linien/hauptplatine.pdf` (Energie auf 2 Blätter geteilt, 5 Blätter A3),
+  `elektronik/hauptplatine_linien/hauptplatine.pdf` (Energie auf 2 Blätter geteilt, GNSS eigenes Blatt, 6 Blätter A3),
   `elektronik/funkkopf_linien/funkkopf.pdf`, `elektronik/kapsel_linien/kapsel.pdf`.
   - Erzeugt mit `elektronik/hauptplatine_linien.py` und `elektronik/funkkopf_linien.py` (Platzierung von
     Hand im Skript, Leitungen automatisch gesucht mit `elektronik/linien.py`).
   - Versorgungen als Versorgungssymbole, Netze zwischen den Blättern als globale Labels. Wo keine Leitung
-    gefunden wird, setzt das Skript lokale Labels (Hauptplatine: ESP_IO2, Funkkopf: SWDIO).
+    gefunden wird, setzt das Skript lokale Labels (Hauptplatine: ESP_IO2, GNSS_RFIN, Funkkopf: SWDIO).
   - Prüfung: ERC 0 Fehler, 0 Warnungen. Die von KiCad exportierte Netzliste wird automatisch mit der
-    Soll-Netzliste verglichen: Hauptplatine 141/141, Funkkopf 87/87, Kapsel 5/5 Netze gleich.
+    Soll-Netzliste verglichen: Hauptplatine 153/153, Funkkopf 87/87, Kapsel 5/5 Netze gleich.
   - Schönheitsfehler: Lange Leitungswege und einzelne überlappende Texte (Versorgungssymbole an
     Pinnamen). Für das Layout ist das ohne Bedeutung; für eine Freigabefassung im Editor nachziehen.
 - **Entwurf A1 (20.12.2026):** R50/R51 (je 22 Ω) zwischen DRV8837 und Piezo, aus der SPICE-Rechnung (7.2).
@@ -527,13 +541,13 @@ einem Ereignis:
 | SX1262 + TCXO + Anpassung (Modul: +3–4 €) | 3,5 |
 | ESP32-C3-MINI-1 | 1,8 |
 | LSM303AGR, 3 NTC | 1,5 |
-| MPPT-Lader, Akkuschutz, 2 Wandler, 6 Lastschalter | 4,5 |
+| MPPT-Lader (3 A), Akkuschutz, 2 Wandler, 6 Lastschalter | 6–7 |
 | Fuel Gauge (optional) | 1,5 |
 | Piezo und Treiber, Heizungs-FET, TVS | 1,5 |
 | Quarze, Passivbauteile, Stecker | 2 |
 | Hauptplatine 6 Lagen | 2,5 |
 | Bestückung inkl. Röntgenprüfung | 4 |
-| **Summe** | **ca. 41–46 €** |
+| **Summe** | **ca. 43–49 €** (GNSS-Option +5–12 €, `GNSS.md`) |
 
 ### 15.2 Funkkopf
 
@@ -593,6 +607,9 @@ Dauer etwa 60–90 s; die Kosten dafür sind in `KOSTEN.md` mit 2 € angesetzt 
 5. **LoRa-Reichweite** Knoten–Gateway; Probelauf einer Peilstation an einem Gateway-Mast.
 6. **Datensammlung** für den akustischen Klassifikator; Entscheidung PSoC Edge oder STM32U5 für die Serie.
 7. **Juristische Prüfung** (§ 5 TDDDG, Datenschutz) und Prüflabor für RED/EMV.
+8. **Vor dem Layout:** echte Pinbelegung (Ballnummern PSoC Edge), Footprints, HF-Anpassung nach Referenzdesigns,
+   Laderegler mit 32-Wp-Modul am Muster prüfen (Schwachlicht, 3 A, Wärme in FETs und Spule).
+9. **Firmware:** `FIRMWARE.md`.
 
 ## Quellen
 

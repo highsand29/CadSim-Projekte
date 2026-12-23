@@ -25,7 +25,8 @@ ein flächendeckendes, redundantes Sensornetz. Stand 16.12.2026.
 | `KAPSELN.md` | Mikrofonkapseln: Konzepte A–C (Lochkappe, Schaum, Sinterkuppel) und **D, die Rohrkapsel im Rahmen (aktuell)**, mit CAD, Schnitten, Akustikmodell und Bewertung |
 | `MIKROFON.md` | Mikrofonwahl: MEMS statt Elektret, Infineon IM72D128VV01 (Zweitquelle TDK T5838), Reichweite gegen Eigenrauschen |
 | `THERMIK.md` | Thermik der Elektronikwanne (FEM): Sommer/Winter, Nordschild, Dämmung, Hinterlüftung, Akkuheizung |
-| `ELEKTRONIK.md` | **Elektronikkonzept V2:** Platinen, Energie, Mikrofone, PSoC Edge E83, Funkkopf (2,4/5,8 GHz), Steckverbinder, Lagenaufbau, Firmware-Zustände, Energiebudget, Peilung und Ortung, LoRaWAN-Protokoll, Server, Funk-Peilstation, Stücklisten, Fertigungsprüfung, Zulassung |
+| `FIRMWARE.md` | **Firmware-Konzept:** Aufbau (C-Kern für PC und Knoten), dreistufige Erkennung, Selbsttest, Datensammlung, Tests, Fahrplan, offene Entscheidungen |
+| `ELEKTRONIK.md` | **Elektronikkonzept V3 (Rahmen-Knoten, 32 Wp, 26650, GNSS-Option):** Platinen, Energie, Mikrofone, PSoC Edge E83, Funkkopf (2,4/5,8 GHz), Steckverbinder, Lagenaufbau, Firmware-Zustände, Energiebudget, Peilung und Ortung, LoRaWAN-Protokoll, Server, Funk-Peilstation, Stücklisten, Fertigungsprüfung, Zulassung |
 | `BAUEN.md` | Mikrofonabstand und Kabellänge; was bis zum Funktionsmuster, Prototyp und Verkauf noch fehlt |
 | `fertigung/` | Funktionsmuster Rahmen-Knoten: Bestellliste, Druckteile (STL/STEP), Zuschnitt (DXF), Maßblätter (`cad/fertigung_rahmen.py`); Klapp-Knoten in `fertigung/klappknoten/` |
 | `dossier/` | Investorendossier (PDF), erzeugt aus `dossier.html` mit `bauen_pdf.py`; Bilder: `render_dossier.py`, `abbildungen.py` |

@@ -1,4 +1,4 @@
-"""Hauptplatine als Schaltplan mit Linien (Rev. B): gleiche Netzliste wie hauptplatine.py, feste Platzierung,
+"""Hauptplatine als Schaltplan mit Linien (Rev. C, Rahmen-Knoten): gleiche Netzliste wie hauptplatine.py, feste Platzierung,
 Leitungen per Router (linien.py). Ausgabe: hauptplatine_linien/ (KiCad-Projekt, PDF, ERC, Netzliste) und
 Pruefung der KiCad-Netzliste gegen die Soll-Netzliste.
 Aufruf: python hauptplatine_linien.py
@@ -9,8 +9,8 @@ import hauptplatine as HP
 from linien import Plan, write_project, verify
 
 POWER = {"GND", "VSOL", "VBAT", "V1V8", "V3V3", "V3V3_ESP", "V3V3_FK", "V1V8_MIC12", "V1V8_MIC34", "V1V8_MIC56",
-         "VBAT_PIEZO"}
-E, P, A, F = HP.blaetter
+         "VBAT_PIEZO", "V3V3_GNSS"}
+E, P, A, F, G = HP.blaetter
 
 
 # ---------------------------------------------------------------- Symbolvarianten fuer bessere Lesbarkeit
@@ -38,7 +38,7 @@ _E1 = {"J1", "F1", "Q1", "R1", "D1", "D2", "C1", "C2", "#FLG1", "#FLG2", "U1", "
        "C3", "C4", "R7", "R8", "D3", "C5", "Q3", "Q4", "L1", "R9", "C6", "C7", "C8", "R10", "R11", "J2", "#FLG3",
        "#FLG4", "#FLG5", "U2", "R12", "C9", "R13", "Q5", "Q6", "R14", "U3", "C10", "C11", "R15", "R16", "R17"}
 E1 = _Sheet("Solar, Laden, Akku", "energie_laden.kicad_sch", [x for x in E.parts if x.ref in _E1], E.notes[:2] + [
-    "Solar → Verpolschutz → MPPT-Lader BQ24650 → VBAT (1S LiFePO4, 3×18650 parallel); Akkuschutz und Fuel Gauge."])
+    "Solar 32 Wp → Verpolschutz → MPPT-Lader BQ24650 (3 A) → VBAT (1S LiFePO4, 3 oder 6 × 26650 parallel); Akkuschutz und Fuel Gauge."])
 E2 = _Sheet("Wandler und Lastschalter", "energie_wandler.kicad_sch", [x for x in E.parts if x.ref not in _E1],
             E.notes[:2] + ["1V8 (TPS62840) und 3V3 (TPS63900) immer an; Lastschalter für Verbraucher, Heizung, Messteiler."])
 
@@ -212,11 +212,26 @@ def funk():
     return p
 
 
+# ---------------------------------------------------------------- GNSS-Option (A3)
+def gnss():
+    p = Plan(G, "A3")
+    p.at("U22", 76.2, 60.96)
+    p.v("R52", 45.72, 83.82, oben="EN_GNSS")
+    p.at("U23", 182.88, 106.68)
+    p.caprow(["C61", "C62"], 109.22, 91.44)
+    p.v("C63", 137.16, 142.24, oben="V1V8")
+    p.v("R53", 124.46, 160.02, oben="V3V3_GNSS")
+    p.v("R54", 241.3, 157.48, oben="GNSS_PPS")
+    p.at("N2", 279.4, 116.84)
+    p.at("J11", 335.28, 116.84)
+    return p
+
+
 if __name__ == "__main__":
     D = os.path.join(os.path.dirname(os.path.abspath(__file__)), "hauptplatine_linien")
-    plans = [energie1(), energie2(), prozessor(), audio(), funk()]
+    plans = [energie1(), energie2(), prozessor(), audio(), funk(), gnss()]
     sch, log = write_project(D, "hauptplatine", "Drohnendetektor Hauptplatine", plans, POWER,
-                             company="Drohnendetektor Klapp-Knoten",
+                             company="Drohnendetektor Rahmen-Knoten", rev="C (Entwurf)", date="2026-12-23",
                              comments=["Entwurf, nicht geprüft", "Pinnummern ICs vorläufig"])
     print("\n".join(log))
     pdf = os.path.join(D, "hauptplatine.pdf")

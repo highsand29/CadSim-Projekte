@@ -1,4 +1,4 @@
-ERC report (2026-12-20T13:22:15+0000, Encoding UTF8)
+ERC report (2026-12-23T08:41:27+0000, Encoding UTF8)
 Report includes: Errors, Warnings, Exclusions
 
 ***** Sheet /
@@ -10,5 +10,7 @@ Report includes: Errors, Warnings, Exclusions
 ***** Sheet /Audio/
 
 ***** Sheet /Funk und Sensoren/
+
+***** Sheet /GNSS (Option)/
 
  ** ERC messages: 0  Errors 0  Warnings 0

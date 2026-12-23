@@ -5,24 +5,28 @@
   },
   "sheets": [
     [
-      "8d8de4a4-75bb-4cfa-8914-61a694a213fe",
+      "0164db98-612e-4c9e-8587-d73a6999cedb",
       ""
     ],
     [
-      "9f2bb322-8ae5-4037-8420-eb2cf429e531",
+      "cc2ec0d5-e106-46ee-92e6-a7716507e298",
       "Energie"
     ],
     [
-      "3cec6fca-8b9d-472d-8072-9fe13b0a8fa8",
+      "b0d34a0a-ca54-4749-a590-27637be227d6",
       "Prozessor"
     ],
     [
-      "c02d368d-99e3-410e-a764-d2c10f2b3c10",
+      "c20bc15d-ef57-4cc6-b3d7-d5666d72f355",
       "Audio"
     ],
     [
-      "4b698c37-5459-4c28-b2b4-d273b8ec19b4",
+      "7ccbb88b-d184-4874-93ea-d020f392f5e6",
       "Funk und Sensoren"
+    ],
+    [
+      "b0ee5a7e-8b9b-4712-b8d8-910e288d1076",
+      "GNSS (Option)"
     ]
   ]
 }
