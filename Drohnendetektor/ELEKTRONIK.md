@@ -22,7 +22,7 @@ Hintergrund zur Funkpeilung: `FUNKPEILUNG.md`.
 | Mikrofone | 6 × Infineon IM72D128VV01, paarweise an 3 PDM-Leitungen | 3 |
 | Prozessor | Infineon PSoC Edge E83 (M33 dauernd, M55 + NPU bei Verdacht); Sparvariante STM32U5 | 4 |
 | Funkkopf (Option) | 7 Sektorantennen je Band; 2,4 GHz: SX1280 als Pegelempfänger (Reichweite rechnerisch 4 km); 5,8 GHz: LNA + Pegeldetektor (0,4 km, FPV-Sender stärker bis 1,7 km); eigene kleine MCU | 5 |
-| LoRa | SX1262, LoRaWAN 1.0.4 Klasse A, λ/4-Stab auf dem Funkkopf | 6, 12 |
+| LoRa | SX1262, LoRaWAN 1.0.4 Klasse A, λ/4-Stab auf der Firstkappe (mit Funkkopf: auf dem Kopf) | 6, 12 |
 | Remote ID, Einrichtung | ESP32-C3-MINI-1, nur bei Alarm und Einrichtung an | 6 |
 | Energie | 32 Wp, MPPT 3 A, 3 oder 6 × LiFePO4 26650 (32/63 Wh); 1V8 und 3V3 dauernd, alles andere schaltbar | 2 |
 | GNSS (Option) | u-blox MAX-M10S, aktive Antenne in der Firstkappe, zeitweise an | 6, `GNSS.md` |
@@ -38,7 +38,7 @@ Hintergrund zur Funkpeilung: `FUNKPEILUNG.md`.
 |---|---|---|---|
 | Hauptplatine | Elektronikwanne unter der Platte | ca. 90 × 70 mm, 6 Lagen | PSoC Edge, Flash, Energie, LoRa, ESP32, Sensoren, Steckverbinder |
 | 6 Kapselplatinen | in den Rohrkapseln | Ø 12 mm, 2 Lagen, vergossen | Mikrofon, 1 µF, 33 Ω, Lötpads für das Kabel |
-| Funkkopf-Basis (Option) | im Kopf auf dem mittleren Scharnier | Sechseck ca. Ø 60 mm, 4 Lagen | Umschalter, Empfangsketten, Kopf-MCU |
+| Funkkopf-Basis (Option) | im Kopf über der Achsmitte (Rahmen-Knoten: auf der Firstkappe, Befestigung noch anzupassen) | Sechseck ca. Ø 60 mm, 4 Lagen | Umschalter, Empfangsketten, Kopf-MCU |
 | 7 Antennenplatinen (Option) | 6 senkrecht im Sechseck, 1 waagrecht oben | ca. 35 × 55 mm bzw. Ø 55 mm, 2 Lagen | je ein Patch 2,4 GHz und ein Patch 5,8 GHz |
 | Akkupaket | Wanne, liegend neben der Hauptplatine auf Schaum mit Heizfolie | – | 3 oder 6 × 26650 parallel, NTC an kältester und wärmster Zelle, Sicherung |
 
@@ -228,7 +228,7 @@ Kabel 6-adrig: 3V3, GND, UART TX, UART RX (1 Mbit/s), EN, IRQ.
 | Baugruppe | Bauteil | Anschluss, Hinweise |
 |---|---|---|
 | LoRa | Semtech SX1262 + 32-MHz-TCXO, Anpassnetz, U.FL | SPI an 3V3-Port; 14 dBm (25 mW ERP-Grenze). TCXO wegen SF10–12 bei Kälte. Erste Serie optional als vorzertifiziertes Modul (+3–4 €) |
-| Antenne LoRa | λ/4-Stab 86 mm auf dem Funkkopf bzw. auf dem Scharnier (Grundknoten); gleichstromgeerdet über Anpassinduktivität | Koax RG178 durch die Achse |
+| Antenne LoRa | λ/4-Stab 86 mm auf der Firstkappe (Grundknoten) bzw. auf dem Funkkopf; gleichstromgeerdet über Anpassinduktivität | Koax RG178 entlang der Achse zur Wanne |
 | Remote ID, Einrichtung | Espressif ESP32-C3-MINI-1 (Leiterplattenantenne) | UART + EN, Lastschalter; liest Remote ID (WLAN-Beacon, BLE 5 mit Long Range) und WLAN-Drohnen (Kennung, Pegel). Antennenbereich am Platinenrand freihalten |
 | GNSS (Option) | u-blox MAX-M10S, aktive Patchantenne 25 mm in der Firstkappe, U.FL, ca. 0,6 m Kabel | UART + PPS (TCPWM-Eingang) an 3V3-Port, Reset, Lastschalter; V_BCKP an 1V8 (Uhr und Bahndaten bleiben erhalten). Zeitweise an: täglicher Positionscheck, Zeitabgleich (`GNSS.md`) |
 | Lage | ST LSM303AGR (Beschleunigung + Magnetometer) | I²C; Neigung ca. 0,3°, Nord als Startwert; Abstand zu Akku und Stromschleifen > 3 cm |
@@ -607,9 +607,13 @@ Dauer etwa 60–90 s; die Kosten dafür sind in `KOSTEN.md` mit 2 € angesetzt 
 5. **LoRa-Reichweite** Knoten–Gateway; Probelauf einer Peilstation an einem Gateway-Mast.
 6. **Datensammlung** für den akustischen Klassifikator; Entscheidung PSoC Edge oder STM32U5 für die Serie.
 7. **Juristische Prüfung** (§ 5 TDDDG, Datenschutz) und Prüflabor für RED/EMV.
-8. **Vor dem Layout:** echte Pinbelegung (Ballnummern PSoC Edge), Footprints, HF-Anpassung nach Referenzdesigns,
+8. **Stufe 0, Messaufbau ohne eigene Platine:** 6 Kapseln (IM72D128 auf Kapselplatinen) in Rahmengeometrie an einem
+   USB-Interface mit PDM-Eingängen (z. B. miniDSP MCHStreamer, laut Hersteller bis 16 PDM-Kanäle über USB Audio Class 2.0;
+   Kabellängen bis 1,5 m prüfen) an Raspberry Pi 5 oder Laptop. Klärt Reichweite, Peilgenauigkeit und Fehlalarme mit
+   Python, bevor die Firmware auf dem PSoC Edge entsteht (`FIRMWARE.md`, Abschnitt 7).
+9. **Vor dem Layout:** echte Pinbelegung (Ballnummern PSoC Edge), Footprints, HF-Anpassung nach Referenzdesigns,
    Laderegler mit 32-Wp-Modul am Muster prüfen (Schwachlicht, 3 A, Wärme in FETs und Spule).
-9. **Firmware:** `FIRMWARE.md`.
+10. **Firmware:** `FIRMWARE.md`. **Stückliste mit Bestellnummern:** `elektronik/STUECKLISTE.md`.
 
 ## Quellen
 
