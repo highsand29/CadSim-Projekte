@@ -1,0 +1,50 @@
+
+@page { size: A4; margin: 17mm 17mm 18mm 17mm;
+  @bottom-left { font: 7.5pt Inter; color: #888; }
+  @bottom-right { content: counter(page) " / " counter(pages); font: 7.5pt Inter; color: #888; } }
+@page cover { margin: 0; @bottom-left { content: none; } @bottom-right { content: none; } }
+* { box-sizing: border-box; }
+body { font-family: Inter, sans-serif; font-size: 9.2pt; line-height: 1.4; color: #1d1f22; }
+h1 { font-size: 21pt; font-weight: 700; margin: 0 0 4mm 0; letter-spacing: -0.3pt; color: #10233f; }
+h2 { font-size: 15pt; font-weight: 700; color: #10233f; margin: 0 0 3mm 0; padding-bottom: 1.5mm; border-bottom: 1.5pt solid #257de0; }
+h3 { font-size: 10.5pt; font-weight: 600; color: #10233f; margin: 4.5mm 0 1.5mm 0; }
+p { margin: 0 0 2.4mm 0; }
+.seite { page-break-before: always; }
+ul { margin: 0 0 2.5mm 0; padding-left: 4.5mm; }
+li { margin-bottom: 1mm; }
+.lead { font-size: 10.6pt; color: #333; }
+.klein { font-size: 7.8pt; color: #666; }
+img { max-width: 100%; }
+figure { margin: 2mm 0 3mm 0; }
+figcaption { font-size: 7.8pt; color: #666; margin-top: 1mm; }
+table { border-collapse: collapse; width: 100%; margin: 1.5mm 0 3mm 0; font-size: 8.6pt; }
+th { text-align: left; font-weight: 600; color: #10233f; border-bottom: 1pt solid #9fb3c8; padding: 1.4mm 1.5mm; }
+td { border-bottom: 0.5pt solid #dde3ea; padding: 1.3mm 1.5mm; vertical-align: top; }
+td.z, th.z { text-align: right; white-space: nowrap; }
+.kacheln { display: flex; flex-wrap: wrap; gap: 2.5mm; margin: 2mm 0 2mm 0; }
+.kachel { width: 54mm; border: 0.6pt solid #d5dde6; border-radius: 2mm; padding: 2mm 2.6mm; background: #f7f9fb; }
+.kachel .w { font-size: 15pt; font-weight: 700; color: #257de0; line-height: 1.1; }
+.kachel .t { font-size: 8.2pt; color: #333; margin-top: 1mm; }
+.zwei { display: flex; gap: 5mm; }
+.zwei > div { flex: 1; }
+.kasten { border-left: 2.5pt solid #257de0; background: #f2f6fb; padding: 2.5mm 3.5mm; margin: 3mm 0; }
+.warn { border-left: 2.5pt solid #f47230; background: #fdf4ef; padding: 2.5mm 3.5mm; margin: 3mm 0; }
+.platzhalter { background: #fff6d6; padding: 0 1mm; }
+/* Titelseite */
+.cover { page: cover; position: relative; width: 210mm; height: 297mm; overflow: hidden; background: #f4f7fb; color: #12233d; }
+.cover .bild { position: absolute; top: 0; left: 0; width: 210mm; height: 175mm; overflow: hidden; }
+.cover .bild img { width: 210mm; }
+.cover .text { position: absolute; top: 182mm; left: 18mm; right: 18mm; }
+.cover .titel { font-size: 30pt; font-weight: 700; line-height: 1.08; letter-spacing: -0.6pt; }
+.cover .unter { font-size: 13pt; color: #3d5270; margin-top: 4mm; }
+.cover .meta { position: absolute; bottom: 12mm; left: 18mm; right: 18mm; font-size: 9pt; color: #5c6f87; border-top: 0.6pt solid #c4d0de; padding-top: 3mm; }
+.cover .band { margin-top: 7mm; display: flex; gap: 8mm; font-size: 9.5pt; color: #3d5270; }
+.cover .band b { display: block; font-size: 16pt; color: #257de0; }
+.kette { display: flex; gap: 2mm; margin: 2mm 0 3mm 0; }
+.kette > div { flex: 1; background: #f2f6fb; border-top: 2pt solid #257de0; padding: 2mm 2.2mm; font-size: 8pt; line-height: 1.32; }
+.kette b { display: block; color: #10233f; font-size: 9.2pt; margin-bottom: 0.8mm; }
+.cover .platzhalter { color: #1d1f22; }
+.cover .band { gap: 7mm; }
+.cover .band > div { flex: 1; font-size: 8.2pt; line-height: 1.3; }
+.cover .band b { font-size: 14pt; white-space: nowrap; }
+th.z { white-space: normal; }

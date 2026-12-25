@@ -171,6 +171,9 @@ Installation: 40 € je Knoten angenommen.
 
 Weitere Reichweiten (Array 6 Mics): SSE nachts 580 m, Stadtrand 160 m; Classic (2,85 kg) tagsüber 410 m.
 
+> **Korrektur (`sim/abdeckung.py`, `ergebnisse/abdeckung.md`):** 800 Geräte je 100 km² decken tagsüber (310 m) nur etwa 83 % der
+> Fläche doppelt ab, nicht 100 %. Für lückenlose Kreuzpeilung am Tag sind mehr als 1000 nötig; 1200 reichen überall für drei. Nachts (645 m) reichen 800.
+
 - **Die Reichweite bestimmt die Netzkosten.** Ein dauerhaft rechnendes Array kostet etwa 10–20 mW mehr. Das deckt das
   5–10-Wp-Modul. Es halbiert aber die Zahl der Knoten.
 - **Die Auslegungsdrohne entscheidet:** Für Drohnen unter 250 g (DJI Mini) fehlen Messdaten. Sie sind leiser, und ihre
