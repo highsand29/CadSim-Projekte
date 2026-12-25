@@ -16,6 +16,7 @@ K = os.path.dirname(os.path.abspath(__file__))
 D = os.path.dirname(K)
 OUT = os.path.join(K, f"bilder_{L}")
 os.makedirs(OUT, exist_ok=True)
+os.environ["RASTER_M"] = "380"
 
 T = {  # deutsch: (en, uk)
     "Sehr ruhig (25 dB(A))": ("Very quiet (25 dB(A))", "Дуже тихо (25 дБ(А))"),
@@ -31,7 +32,7 @@ T = {  # deutsch: (en, uk)
     "Sensorknoten (380 m Raster)": ("Detector (380 m grid)", "Детектор (сітка 380 м)"),
     "Position aus Kreuzpeilung": ("Position from crossed bearings", "Положення за перетином пеленгів"),
     "500 m": ("500 m", "500 м"),
-    "Schema. Jeder Punkt ist von mindestens zwei Knoten erfasst (Reichweite tagsüber 310 m); die Position folgt aus dem Schnitt der Peilstrahlen.":
+    "Schema. Kreise: Reichweite tagsüber 310 m; die Position folgt aus dem Schnitt der Peilstrahlen.":
         ("Schematic. Circles: daytime range of 310 m. The position follows from the intersection of the bearings.",
          "Схема. Кола: дальність удень 310 м. Положення визначається за перетином пеленгів."),
     "N": ("N", "Пн"),

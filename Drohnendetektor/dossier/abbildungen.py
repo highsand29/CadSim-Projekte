@@ -40,11 +40,11 @@ fig.tight_layout(rect=(0, 0.05, 1, 1))
 fig.savefig(os.path.join(OUT, "a_reichweite.png"), dpi=220)
 plt.close(fig)
 
-# 2) Netzschema: Dreiecksgitter 380 m, Reichweite 310 m, Drohnenspur und Peilstrahlen (Schema)
-a = 380.0
+# 2) Netzschema: Dreiecksgitter 310 m (1200 Knoten je 100 km²; Behörden-Dossier zeigt 380 m ueber RASTER_M), Reichweite 310 m, Drohnenspur und Peilstrahlen (Schema)
+a = float(os.environ.get("RASTER_M", 310))
 pts = []
-for j in range(-3, 4):
-    for i in range(-4, 5):
+for j in range(-5, 6):
+    for i in range(-6, 7):
         pts.append((i * a + (j % 2) * a / 2, j * a * np.sqrt(3) / 2))
 pts = np.array(pts)
 fig, ax = plt.subplots(figsize=(7.5, 5.2))
@@ -57,7 +57,7 @@ d = spur[120]
 nah = pts[np.argsort(np.hypot(*(pts - d).T))[:3]]
 for k, (x, yv) in enumerate(nah):
     ax.plot([x, d[0]], [yv, d[1]], color=TXT2, lw=1, ls="--", label="Peilung je Knoten" if k == 0 else None)
-ax.scatter(pts[:, 0], pts[:, 1], s=26, color=S1, zorder=3, label="Sensorknoten (380 m Raster)")
+ax.scatter(pts[:, 0], pts[:, 1], s=26, color=S1, zorder=3, label=f"Sensorknoten ({a:.0f} m Raster)")
 ax.scatter([d[0]], [d[1]], s=90, facecolor="white", edgecolor=S2, lw=2, zorder=4, label="Position aus Kreuzpeilung")
 ax.set_aspect("equal")
 ax.set_xlim(-1500, 1500); ax.set_ylim(-1000, 1000)
@@ -67,7 +67,8 @@ for s in ax.spines.values():
 ax.plot([900, 1400], [-930, -930], color=TXT, lw=2)
 ax.text(1150, -900, "500 m", ha="center", fontsize=9)
 ax.legend(loc="upper left", fontsize=8.5, frameon=True, facecolor="white", edgecolor="none", framealpha=0.9, ncol=2)
-fig.text(0.01, 0.01, "Schema. Jeder Punkt ist von mindestens zwei Knoten erfasst (Reichweite tagsüber 310 m); "
+fig.text(0.01, 0.01, ("Schema. Jeder Punkt ist von mindestens drei Knoten erfasst (Reichweite tagsüber 310 m); " if a <= 310 else
+                      "Schema. Kreise: Reichweite tagsüber 310 m; ") +
          "die Position folgt aus dem Schnitt der Peilstrahlen.", fontsize=7.5, color=TXT2)
 fig.tight_layout(rect=(0, 0.04, 1, 1))
 fig.savefig(os.path.join(OUT, "a_netz.png"), dpi=220)
