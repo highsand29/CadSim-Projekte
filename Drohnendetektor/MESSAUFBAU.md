@@ -45,6 +45,8 @@ Schaltplan: `messaufbau/schaltplan/messaufbau.pdf` (KiCad-Dateien daneben).
 
 - **Versorgung:** 3V3(OUT), Pin 36 → R19 10 Ω → VMIC, dort C1 47 µF und C2 100 nF nach GND. Masse z. B. Pin 3, 8, 13, 38.
   **Nie 5 V (VBUS) an die Mikrofone.**
+- **GP15 (Pin 20) frei lassen:** Die Firmware benutzt ihn beim USB-Anmelden kurz, um einen Fehler der frühen Chip-Revisionen
+  B0/B1 zu umgehen (Erratum RP2040-E5; Aufdruck auf dem Chip: RP2-B1).
 - **SEL (L/R)** direkt am Mikrofonmodul mit GND verbinden, bei allen sechs.
 - **Kabel:** Cat5e, höchstens 1 m; im Rahmen reichen ca. 0,7–0,8 m. Vorschlag je Adernpaar (farbig / weiß-farbig = GND):
   orange BCLK, grün WS, blau DOUT, braun VMIC.
@@ -58,7 +60,7 @@ Schaltplan: `messaufbau/schaltplan/messaufbau.pdf` (KiCad-Dateien daneben).
 | Menge | Teil | Hinweis | € ca. |
 |---|---|---|---|
 | 6 (+1 Reserve) | I2S-Mikrofonmodul ICS-43434 | z. B. Adafruit 6049 (bei Adafruit als eingestellt markiert, bei Händlern noch gelistet) | 45 |
-| 1 | Raspberry Pi Pico **H** (RP2040) | mit Stiftleisten; **nicht** Pico 2, die Firmware ist für den RP2040 gebaut | 6 |
+| 1 | Raspberry Pi Pico (RP2040) | vorhanden (Revision B1); zwei Stiftleisten 1 × 20, 2,54 mm anlöten. **Nicht** Pico 2 und kein Arduino Uno (zu langsam, 5-V-Pegel) | – |
 | 1 | Lochrasterplatine, Buchsenleisten 2 × 20 | | 5 |
 | 6 | Schraubklemme 5-polig, 2,54 oder 3,5 mm | | 5 |
 | 12 / 6 / 1 | Widerstand 68 Ω / 100 kΩ / 10 Ω | 0,25 W | 2 |
@@ -131,6 +133,7 @@ informieren, Aufnahmen mit Sprache löschen.
 | Peilung simulierter Drohnen aus 4 Richtungen | größter Fehler 0,1° bei 0 dB, 0,8° bei −9 dB (ideale Geometrie) |
 | Schwellwert | 0 von 50 Fehlalarmen bei Rauschen, 75 von 75 Drohnen bis −9 dB (simuliert) |
 | Rechenzeit | Lesen ca. 1 %, eine Schätzung 37 ms alle 500 ms auf einem Serverkern; Pi 4 geschätzt 3–5-mal langsamer, reicht |
+| **Offen: USB-Anmeldung mit Chip-Revision B1** | Umgehung aus dem Pico-SDK ist eingebaut; ob sie greift, zeigt erst der echte Pico am Pi 4 |
 | **Offen: USB-Datenrate am echten Pico** | nötig 0,59 MB/s; USB Full Speed erlaubt theoretisch ca. 1,2 MB/s. Der Emulator bildet das nicht ab. Anzeige „verloren“ beachten |
 | **Offen: alles Akustische** | Wind, Bodenreflexion, Streuung der Mikrofone |
 
