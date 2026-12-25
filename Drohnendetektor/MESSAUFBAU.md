@@ -110,6 +110,45 @@ weicht nach meiner Kenntnis von der I2S-Norm ab, damit ist die Firmware nicht ge
 „DROHNE?“ ist ein einfacher Schwellwert auf Obertonreihe und Kohärenz, eingestellt an simulierten Signalen. Auch Rasenmäher,
 Mopeds oder Flugzeuge haben Obertöne und werden ihn auslösen. Die echten Schwellen kommen aus den Aufnahmen.
 
+## 5a. Signal am USB und Auswertung am Laptop
+
+**Signal:** Der Pico meldet sich als serieller Anschluss (USB CDC), nicht als Soundkarte. Er sendet Rohdaten ohne Filterung, sobald
+ein Programm den Anschluss öffnet: 509 Pakete/s zu 1168 Byte, 0,59 MB/s. Die eingestellte Baudrate ist ohne Bedeutung.
+
+| Byte | Inhalt |
+|---|---|
+| 0–3 | Kennung `DDM1` |
+| 4–7 | laufende Blocknummer (uint32, little endian); Lücke = verlorene Daten |
+| 8–11 | Anzahl verlorener Blöcke (uint32) |
+| 12–15 | 64 Abtastwerte, 6 Kanäle (je uint16) |
+| 16–1167 | 64 × 18 Byte. Je Abtastzeitpunkt 24 Gruppen zu 6 Bit, höchstwertiges Bit zuerst; in jeder Gruppe M6 … M1 |
+
+Abtastrate 32 552,083 Hz, 24 Bit mit Vorzeichen. Beim ICS-43434 entsprechen 94 dB Schalldruckpegel −26 dBFS. `ddmess.py` packt das
+aus; `aufnahme` schreibt eine normale 6-Kanal-WAV (24 Bit, 32 552 Hz), die z. B. Audacity und MATLAB lesen.
+
+**Laptop statt Pi 4:** Python ≥ 3.11 installieren, dann
+
+```
+pip install numpy pyserial matplotlib pyroomacoustics acoular
+python demo_erzeugen.py                                  # simulierter Überflug, ohne Hardware
+python auswertung.py demo.wav --wahr demo_wahr.csv       # Spektrogramm, Richtung, Verfahrensvergleich
+python acoular_karte.py demo.wav --zeit 12 --hoehe 30    # Schallkarte in Drohnenhöhe
+python ddmess.py live                                    # mit Pico; findet ihn über die USB-Kennung
+```
+
+Findet das Programm den Pico nicht: `--port COM5` (Windows) bzw. `--port /dev/cu.usbmodem…` (macOS). Geprüft ist nur Linux.
+
+**Vergleich am simulierten Überflug** (12 m/s, nächster Punkt 50 m, 0,5 s Mittelung; ohne Bodenreflexion und Wind):
+
+| Verfahren | Fehler Median / 90 %, SNR +3 dB am nächsten Punkt | SNR −6 dB | Zeit je Schätzung |
+|---|---|---|---|
+| SRP-PHAT (eigenes, `ddmess.py`) | 0,2° / 0,5° | 0,8° / 2,8° | ca. 10 ms |
+| NormMUSIC (pyroomacoustics) | 1,1° / 1,7° | 1,3° / 2,6° | ca. 370 ms |
+| MUSIC (pyroomacoustics) | 1,2° / 2,0° | 1,5° / 3,4° | ca. 360 ms |
+
+Bei gutem SNR begrenzt das Suchraster von pyroomacoustics (6000 Richtungen, ca. 2–3°) dessen Fehler, nicht das Verfahren. Keine Ausreißer
+über 10°. Eine Entscheidung zwischen den Verfahren braucht echte Aufnahmen.
+
 ## 6. Messprogramm
 
 | Schritt | Messung | Weiter, wenn |
@@ -140,6 +179,6 @@ informieren, Aufnahmen mit Sprache löschen.
 ## 8. Dateien
 
 - `messaufbau/firmware/`: `mic6_usb.uf2` (fertig), Quellen, `bauen.sh`, `emulator_test.mts`
-- `messaufbau/pi/`: `ddmess.py`, `mikrofone.json`, `test_ddmess.py`
+- `messaufbau/pi/`: `ddmess.py`, `mikrofone.json`, `test_ddmess.py`, `demo_erzeugen.py`, `auswertung.py`, `acoular_karte.py`
 - `messaufbau/schaltplan/`: KiCad-Schaltplan, PDF, Netzliste, SPICE-Rechnung
 - `sim/messaufbau_vergleich.py` → `ergebnisse/messaufbau.md`

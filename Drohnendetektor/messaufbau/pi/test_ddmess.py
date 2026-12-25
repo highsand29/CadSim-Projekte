@@ -3,11 +3,9 @@
 python3 test_ddmess.py"""
 import json
 import os
-import pty
 import tempfile
 import threading
 import time
-import tty
 from types import SimpleNamespace as NS
 
 import numpy as np
@@ -59,6 +57,11 @@ class Feld:
 
 def test_schnittstelle():
     """Pakete durch ein Pseudo-Terminal, mit Datenmüll am Anfang und einem fehlenden Paket"""
+    if os.name == "nt":
+        print("Schnittstelle: übersprungen (Prüfung braucht Linux oder macOS)")
+        return
+    import pty
+    import tty
     x = drohne(1.0, 40, 30, 0)
     n = len(x) // 64
     strom = bytearray(b"MuellDDM1xyz")

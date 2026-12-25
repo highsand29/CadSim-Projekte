@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Drohnendetektor, Messaufbau Stufe 0: 6 Mikrofone am Pico, Auswertung auf dem Raspberry Pi.
+"""Drohnendetektor, Messaufbau Stufe 0: 6 Mikrofone am Pico, Auswertung auf Raspberry Pi oder Laptop (Linux, Windows, macOS).
 
   ddmess.py pegel                         Funktionsprüfung: Pegel und Gleichanteil je Mikrofon
   ddmess.py aufnahme --minuten 10 --name wiese_wind
@@ -8,7 +8,6 @@
 """
 import argparse
 import csv
-import glob
 import json
 import os
 import queue
@@ -47,12 +46,19 @@ def packen(x):
 class Pico:
     def __init__(self, port=None):
         import serial
+        from serial.tools import list_ports
         if port is None:
-            f = sorted(glob.glob("/dev/serial/by-id/*Mikrofon-Messaufbau*"))
+            f = [p for p in list_ports.comports() if (p.vid, p.pid) == (0x2E8A, 0x000A)]
+            genau = [p for p in f if "Mikrofon-Messaufbau" in (p.product or "")]     # Windows kennt den Namen nicht
+            f = sorted(p.device for p in genau or f)
             if not f:
-                sys.exit("Kein Pico gefunden. USB-Kabel prüfen; die LED am Pico muss blinken.")
+                sys.exit("Kein Pico gefunden. USB-Kabel prüfen; die LED am Pico muss blinken. Sonst Anschluss mit --port angeben.")
+            if len(f) > 1:
+                sys.exit(f"Mehrere Picos gefunden: {', '.join(f)}. Bitte einen mit --port wählen.")
             port = f[0]
         self.s = serial.Serial(port, timeout=1.0)
+        if hasattr(self.s, "set_buffer_size"):           # Windows: Vorgabe 4 kB sind nur 7 ms
+            self.s.set_buffer_size(rx_size=1 << 20)
         self.buf = bytearray()
         self.nr = None
         self.verloren = 0         # verlorene Blöcke zu 64 Werten (2 ms)
