@@ -610,7 +610,7 @@ Dauer etwa 60–90 s; die Kosten dafür sind in `KOSTEN.md` mit 2 € angesetzt 
 8. **Stufe 0, Messaufbau ohne eigene Platine:** 6 Kapseln (IM72D128 auf Kapselplatinen) in Rahmengeometrie an einem
    USB-Interface mit PDM-Eingängen (z. B. miniDSP MCHStreamer, laut Hersteller bis 16 PDM-Kanäle über USB Audio Class 2.0;
    Kabellängen bis 1,5 m prüfen) an Raspberry Pi 5 oder Laptop. Klärt Reichweite, Peilgenauigkeit und Fehlalarme mit
-   Python, bevor die Firmware auf dem PSoC Edge entsteht (`FIRMWARE.md`, Abschnitt 7).
+   Python (einfachere Variante mit I2S-Mikrofonen, Pico und Raspberry Pi 4: `MESSAUFBAU.md`), bevor die Firmware auf dem PSoC Edge entsteht (`FIRMWARE.md`, Abschnitt 7).
 9. **Vor dem Layout:** echte Pinbelegung (Ballnummern PSoC Edge), Footprints, HF-Anpassung nach Referenzdesigns,
    Laderegler mit 32-Wp-Modul am Muster prüfen (Schwachlicht, 3 A, Wärme in FETs und Spule).
 10. **Firmware:** `FIRMWARE.md`. **Stückliste mit Bestellnummern:** `elektronik/STUECKLISTE.md`.

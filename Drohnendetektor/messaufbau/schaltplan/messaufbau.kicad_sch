@@ -1,0 +1,6 @@
+(kicad_sch (version 20230121) (generator eeschema) (uuid 46a38a6b-5351-4649-b4f4-2a343a8ba3a1) (paper "A4")
+(title_block (title "Drohnendetektor Messaufbau Stufe 0 - Übersicht") (date "2026-12-25") (rev "A") (company "Drohnendetektor") (comment 1 "6 I2S-Mikrofone am Raspberry Pi Pico"))
+(lib_symbols)
+(sheet (at 20 60) (size 70 25) (fields_autoplaced) (stroke (width 0.1524) (type solid)) (fill (color 0 0 0 0.0000)) (uuid f48c2b34-4a07-4495-9a36-2206d9eb2713) (property "Sheetname" "Sammelplatine" (at 20 59.30 0) (effects (font (size 1.6 1.6)) (justify left bottom))) (property "Sheetfile" "sammelplatine.kicad_sch" (at 20 85.60 0) (effects (font (size 1.27 1.27)) (justify left top))) (instances (project "messaufbau" (path "/46a38a6b-5351-4649-b4f4-2a343a8ba3a1" (page "2")))))
+(sheet_instances (path "/" (page "1")))
+)

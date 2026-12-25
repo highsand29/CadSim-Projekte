@@ -1,0 +1,23 @@
+; Takterzeugung und Einlesen von 6 I2S-Mikrofonen (alle SEL = GND, linker Kanal)
+; 4 PIO-Takte je Bit, 64 Bit je Abtastwert. Side-Set: Bit 0 = BCLK, Bit 1 = WS.
+; Drei Zustandsmaschinen laufen im Gleichtakt mit je einem Taktpaar; nur die erste liefert Daten.
+.program mic6
+.side_set 2
+.wrap_target
+    set x, 23        side 0b00 [1]   ; WS faellt, Bit 0 (I2S: MSB erst einen Takt spaeter)
+    nop              side 0b01 [1]
+bit:
+    nop              side 0b00 [1]   ; Mikrofon legt Daten nach fallender Flanke an (max. 75 ns)
+    in pins, 6       side 0b01       ; alle 6 Datenleitungen gleichzeitig
+    jmp x-- bit      side 0b01
+    set x, 5         side 0b00 [1]   ; 7 ungenutzte Takte
+    nop              side 0b01 [1]
+rest:
+    nop              side 0b00 [1]
+    jmp x-- rest     side 0b01 [1]
+    set x, 30        side 0b10 [1]   ; rechte Haelfte: 32 Takte, Leitungen hochohmig
+    nop              side 0b11 [1]
+rechts:
+    nop              side 0b10 [1]
+    jmp x-- rechts   side 0b11 [1]
+.wrap

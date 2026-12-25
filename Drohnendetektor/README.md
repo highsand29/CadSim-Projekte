@@ -26,6 +26,7 @@ ein flächendeckendes, redundantes Sensornetz. Stand 16.12.2026.
 | `MIKROFON.md` | Mikrofonwahl: MEMS statt Elektret, Infineon IM72D128VV01 (Zweitquelle TDK T5838), Reichweite gegen Eigenrauschen |
 | `THERMIK.md` | Thermik der Elektronikwanne (FEM): Sommer/Winter, Nordschild, Dämmung, Hinterlüftung, Akkuheizung |
 | `FIRMWARE.md` | **Firmware-Konzept:** Aufbau (C-Kern für PC und Knoten), dreistufige Erkennung, Selbsttest, Datensammlung, Tests, Fahrplan, offene Entscheidungen |
+| `MESSAUFBAU.md` | **Messaufbau Stufe 0:** 6 I2S-Mikrofone, Raspberry Pi Pico und Pi 4; Schaltplan, Firmware, Auswertung, Einkaufsliste, Messprogramm |
 | `ELEKTRONIK.md` | **Elektronikkonzept V3 (Rahmen-Knoten, 32 Wp, 26650, GNSS-Option):** Platinen, Energie, Mikrofone, PSoC Edge E83, Funkkopf (2,4/5,8 GHz), Steckverbinder, Lagenaufbau, Firmware-Zustände, Energiebudget, Peilung und Ortung, LoRaWAN-Protokoll, Server, Funk-Peilstation, Stücklisten, Fertigungsprüfung, Zulassung |
 | `BAUEN.md` | Mikrofonabstand und Kabellänge; was bis zum Funktionsmuster, Prototyp und Verkauf noch fehlt |
 | `fertigung/` | Funktionsmuster Rahmen-Knoten: Bestellliste, Druckteile (STL/STEP), Zuschnitt (DXF), Maßblätter (`cad/fertigung_rahmen.py`); Klapp-Knoten in `fertigung/klappknoten/` |

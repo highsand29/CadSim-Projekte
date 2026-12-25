@@ -1,0 +1,9 @@
+{
+  "hinweis": "x = Ost, y = Nord, z = oben, in mm, Mitte der Schalloeffnung. Am fertigen Aufbau nachmessen (1 mm = 3 us).",
+  "positionen_mm": [[264.6, -91.6, 370.2], [-264.6, 91.6, 370.2], [264.6, -338.7, 123.0],
+                    [-264.6, -338.7, 123.0], [264.6, 338.7, 123.0], [-264.6, 338.7, 123.0]],
+  "versatz_us": [0, 0, 0, 0, 0, 0],
+  "empfindlichkeit_dbfs": -26.0,
+  "schwelle_oberton_db": 7.0,
+  "schwelle_kohaerenz": 0.06
+}
