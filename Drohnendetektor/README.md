@@ -30,7 +30,8 @@ ein flächendeckendes, redundantes Sensornetz. Stand 16.12.2026.
 | `ELEKTRONIK.md` | **Elektronikkonzept V3 (Rahmen-Knoten, 32 Wp, 26650, GNSS-Option):** Platinen, Energie, Mikrofone, PSoC Edge E83, Funkkopf (2,4/5,8 GHz), Steckverbinder, Lagenaufbau, Firmware-Zustände, Energiebudget, Peilung und Ortung, LoRaWAN-Protokoll, Server, Funk-Peilstation, Stücklisten, Fertigungsprüfung, Zulassung |
 | `BAUEN.md` | Mikrofonabstand und Kabellänge; was bis zum Funktionsmuster, Prototyp und Verkauf noch fehlt |
 | `fertigung/` | Funktionsmuster Rahmen-Knoten: Bestellliste, Druckteile (STL/STEP), Zuschnitt (DXF), Maßblätter (`cad/fertigung_rahmen.py`); Klapp-Knoten in `fertigung/klappknoten/` |
-| `dossier/` | Investorendossier (PDF), erzeugt aus `dossier.html` mit `bauen_pdf.py`; Bilder: `render_dossier.py`, `abbildungen.py` |
+| `dossier/` | Investorendossier `dossier_investor_DE.pdf`, erzeugt aus `dossier_investor_DE.html` mit `bauen_pdf.py`; Bilder: `render_dossier.py`, `abbildungen.py` |
+| `dossier/kunden/` | Dossier für Zivilschutzbehörden `dossier_civil_protection_EN.pdf` und `_UK.pdf` (Ukrainisch), erzeugt mit `diagramme.py en\|uk` und `bauen.py` |
 | `OPTIK.md` | Feinortung per Kamera, Wärmebild, Lidar: Reichweiten, Energie, Präzisionsstation mit akustischer Einweisung, Alarmkamera im Knoten |
 | `FUNKPEILUNG.md` | Funkpeilung 2,4/5,8 GHz: Reichweite, Funkkopf im Knoten (6+1 Sektoren), Peilstation am Gateway-Mast, Pilotenortung, Recht (§ 5 TDDDG) |
 
